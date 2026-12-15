@@ -3,6 +3,7 @@ layout: post
 title: "프로세스와 스레드, 뭐가 다를까"
 date: 2026-10-21 16:44:00 +0900
 categories: [개념]
+area: java
 tags: [Java, Process, Thread]
 snippet: |
   Thread t = new Thread(new Job());

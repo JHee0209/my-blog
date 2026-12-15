@@ -3,6 +3,7 @@ layout: post
 title: "flex에서 정렬하고 줄바꿈하는 방법"
 date: 2026-09-08 22:23:22 +0900
 categories: [개념]
+area: css
 tags: [CSS, flex, wrap]
 snippet: |
   .container {

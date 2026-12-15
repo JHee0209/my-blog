@@ -3,6 +3,7 @@ layout: post
 title: "클래스가 테이블이 된다 — JPA 엔티티 매핑과 @Transactional"
 date: 2026-11-03 20:00:00 +0900
 categories: [개념]
+area: jpa
 tags: [JPA, Spring, Transactional]
 snippet: |
   @Entity

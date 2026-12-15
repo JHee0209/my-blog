@@ -3,6 +3,7 @@ layout: post
 title: "Migration이란? DB 구조를 코드처럼 관리하기"
 date: 2026-09-19 22:30:00 +0900
 categories: [개념]
+area: database
 tags: [database, migration, PostgreSQL, SQL]
 snippet: |
   -- db/migrations/0012_machine_memo.sql

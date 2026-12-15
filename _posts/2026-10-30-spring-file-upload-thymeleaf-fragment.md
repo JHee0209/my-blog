@@ -3,6 +3,7 @@ layout: post
 title: "Spring Boot로 파일 업로드하기, 그리고 타임리프 프래그먼트"
 date: 2026-10-30 20:00:00 +0900
 categories: [개념]
+area: spring
 tags: [Spring, SpringBoot, Thymeleaf]
 snippet: |
   @Value("${file.upload-dir}")

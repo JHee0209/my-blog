@@ -34,6 +34,7 @@ layout: post
 title: "[OO 문제를 OO로 해결하기]"
 date: YYYY-MM-DD HH:MM:SS +0900
 categories: [트러블슈팅]
+area: java   # java · spring · jpa · web · database · css · git 중 하나
 tags: [태그1, 태그2, 태그3]
 snippet: |
   에러 메시지 또는 해결 코드

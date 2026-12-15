@@ -3,6 +3,7 @@ layout: post
 title: "자바 코드는 왜 바로 실행되지 않을까"
 date: 2026-09-28 17:00:00 +0900
 categories: [개념]
+area: java
 tags: [Java, JDK, JVM]
 snippet: |
   javac Application.java

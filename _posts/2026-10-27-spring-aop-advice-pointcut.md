@@ -3,6 +3,7 @@ layout: post
 title: "로그 코드를 옆에서 끼워 넣는 법, 스프링 AOP"
 date: 2026-10-27 20:00:00 +0900
 categories: [개념]
+area: spring
 tags: [Java, Spring, AOP]
 snippet: |
   @Component

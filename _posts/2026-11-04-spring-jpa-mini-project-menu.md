@@ -3,6 +3,7 @@ layout: post
 title: "메뉴 미니 프로젝트로 배운 Spring 조회 기능"
 date: 2026-11-04 14:00:00 +0900
 categories: [개념]
+area: spring
 tags: [Spring, JPA, ResponseBody]
 snippet: |
   @GetMapping(value = {"/", "/main"})

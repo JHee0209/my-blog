@@ -3,6 +3,7 @@ layout: post
 title: "Git 기본 명령어, 어디에 쓰는 걸까"
 date: 2026-08-31
 categories: [개념]
+area: git
 tags: [git, github]
 ---
 

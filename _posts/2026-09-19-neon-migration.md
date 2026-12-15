@@ -3,6 +3,7 @@ layout: post
 title: "Vercel Preview에서만 테이블이 없다고 나올 때"
 date: 2026-09-19 21:40:00 +0900
 categories: [트러블슈팅]
+area: database
 tags: [migration, database]
 snippet: |
   relation "facility_status" does not exist

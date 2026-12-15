@@ -3,6 +3,7 @@ layout: post
 title: "JDBC의 불편함을 JPA는 어떻게 풀까 — 엔티티, 영속성 컨텍스트, CRUD"
 date: 2026-11-02 20:00:00 +0900
 categories: [개념]
+area: jpa
 tags: [Java, JPA, Hibernate]
 snippet: |
   @ManyToOne

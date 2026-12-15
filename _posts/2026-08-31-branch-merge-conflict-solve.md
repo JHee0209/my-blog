@@ -3,6 +3,7 @@ layout: post
 title: "merge 충돌이 났을 때 해결하는 방법"
 date: 2026-08-31
 categories: [트러블슈팅]
+area: git
 tags: [branch, merge, conflict]
 ---
 

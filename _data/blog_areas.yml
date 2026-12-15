@@ -1,0 +1,30 @@
+# Tech Blog 영역. 글의 Front Matter `area:` 값이 아래 id 중 하나여야 한다.
+# 화면에는 최근에 글을 쓴 영역부터 나온다. color는 영역 태그 색이다.
+- id: java
+  name: Java
+  desc: 자료형, 컬렉션, 스레드
+  color: "#EF6F5E"
+- id: spring
+  name: Spring
+  desc: IoC · AOP · MVC · Security
+  color: "#22A57A"
+- id: jpa
+  name: JPA
+  desc: 엔티티, 영속성 컨텍스트
+  color: "#3B82F6"
+- id: web
+  name: Servlet · Web
+  desc: 톰캣, 서블릿, 쿠키와 세션
+  color: "#8B5CF6"
+- id: database
+  name: Database
+  desc: SQL, JDBC, 마이그레이션
+  color: "#F59E0B"
+- id: css
+  name: CSS
+  desc: 박스, 선택자, flex · grid
+  color: "#06B6D4"
+- id: git
+  name: Git · Tools
+  desc: Git 명령어, 브랜치, 마크다운
+  color: "#64748B"

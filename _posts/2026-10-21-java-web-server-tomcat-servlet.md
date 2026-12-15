@@ -3,6 +3,7 @@ layout: post
 title: "웹 서버, Tomcat, 서블릿은 각각 뭘 할까"
 date: 2026-10-21 16:30:00 +0900
 categories: [개념]
+area: web
 tags: [Java, Tomcat, Servlet]
 snippet: |
   @WebServlet(value="/request-service")

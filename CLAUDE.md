@@ -204,6 +204,7 @@ layout: post
 title: "브랜치와 merge, 그리고 충돌 해결"
 date: 2026-09-04 14:00:00 +0900
 categories: [트러블슈팅]
+area: git
 tags: [Git, branch, merge]
 snippet: |
   git checkout -b feature/login
@@ -218,6 +219,7 @@ snippet: |
 | `title` | 필수 | 콜론 등 특수문자가 있으면 반드시 따옴표로 감싼다 |
 | `date` | 필수 | 파일명 날짜와 일치. `HH:MM:SS`와 `+0900`까지 반드시 쓴다 |
 | `categories` | 필수 | `개념` 또는 `트러블슈팅` 중 **하나만**. 다른 값을 쓰면 홈 배지 색이 잘못 나온다 |
+| `area` | 필수 | 큰 영역. `_data/blog_areas.yml`의 `id` 중 하나 (`java` · `spring` · `jpa` · `web` · `database` · `css` · `git`). Tech Blog에서 이 값으로 글을 묶는다. 새 영역이 필요하면 그 파일에 먼저 추가한다 |
 | `tags` | 권장 | 3개 내외. 대소문자를 매번 같게 (`Git`과 `git`을 섞지 않는다) |
 | `snippet` | 필수 | 모든 글에 넣는다 |
 

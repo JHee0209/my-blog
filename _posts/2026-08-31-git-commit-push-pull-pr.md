@@ -3,6 +3,7 @@ layout: post
 title: "commit, push, pull, PR은 뭐가 다를까"
 date: 2026-08-31
 categories: [개념]
+area: git
 tags: [commit, PR]
 mermaid: true
 ---

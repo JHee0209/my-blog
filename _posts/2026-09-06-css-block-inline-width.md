@@ -3,6 +3,7 @@ layout: post
 title: "block과 inline의 차이"
 date: 2026-09-06 22:07:16 +0900
 categories: [개념]
+area: css
 tags: [CSS, block, inline]
 snippet: |
   <span style="width: 200px">

@@ -3,6 +3,7 @@ layout: post
 title: "DB의 NULL이 0.0으로 읽힐 때 해결하기"
 date: 2026-10-17 14:00:00 +0900
 categories: [트러블슈팅]
+area: database
 tags: [Java, JDBC, NULL]
 snippet: |
   // getFloat는 NULL을 0.0으로 바꾼다

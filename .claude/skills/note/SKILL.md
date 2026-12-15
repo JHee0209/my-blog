@@ -28,6 +28,7 @@ layout: post
 title: "[OO은 왜 필요한가 — 'OO 정리'보다 이 쪽이 좋다]"
 date: YYYY-MM-DD HH:MM:SS +0900
 categories: [개념]
+area: java   # java · spring · jpa · web · database · css · git 중 하나
 tags: [태그1, 태그2, 태그3]
 snippet: |
   핵심 코드 3~10줄

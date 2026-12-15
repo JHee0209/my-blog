@@ -3,6 +3,7 @@ layout: post
 title: "grid는 왜 필요할까? flex와 비교하기"
 date: 2026-09-08 23:53:42 +0900
 categories: [개념]
+area: css
 tags: [CSS, grid, layout]
 snippet: |
   .container {

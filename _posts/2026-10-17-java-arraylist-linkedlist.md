@@ -3,6 +3,7 @@ layout: post
 title: "ArrayList와 LinkedList, 뭐가 다를까"
 date: 2026-10-17 13:00:00 +0900
 categories: [개념]
+area: java
 tags: [Java, ArrayList, LinkedList]
 snippet: |
   List<String> menu = new ArrayList<>();

@@ -3,6 +3,7 @@ layout: post
 title: "JDBC란? 연결부터 JDBCTemplate, DTO까지"
 date: 2026-10-15 20:00:00 +0900
 categories: [개념]
+area: database
 tags: [Java, JDBC, DTO]
 snippet: |
   stmt = conn.createStatement();

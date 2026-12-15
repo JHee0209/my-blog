@@ -3,6 +3,7 @@ layout: post
 title: "ViewResolver부터 예외 처리, 인터셉터까지 — 요청이 화면이 되는 길"
 date: 2026-10-29 20:00:00 +0900
 categories: [개념]
+area: spring
 tags: [Spring, SpringMVC, Thymeleaf]
 snippet: |
   @GetMapping("/string")

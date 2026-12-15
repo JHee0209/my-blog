@@ -3,6 +3,7 @@ layout: post
 title: "메뉴 등록·수정·삭제로 배운 책임 나누기"
 date: 2026-11-05 20:00:00 +0900
 categories: [개념]
+area: spring
 tags: [Spring, JPA, Validation]
 snippet: |
   Menu menu = Menu.create(

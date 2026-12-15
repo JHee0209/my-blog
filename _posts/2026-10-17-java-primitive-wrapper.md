@@ -3,6 +3,7 @@ layout: post
 title: "기본 자료형과 래퍼 클래스, 뭐가 다를까"
 date: 2026-10-17 14:30:00 +0900
 categories: [개념]
+area: java
 tags: [Java, primitive, wrapper]
 snippet: |
   int score1 = 80;

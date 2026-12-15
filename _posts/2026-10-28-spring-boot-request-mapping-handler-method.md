@@ -3,6 +3,7 @@ layout: post
 title: "Spring Boot 컨트롤러는 요청을 어떻게 받을까 — 요청 매핑과 핸들러 메서드"
 date: 2026-10-28 20:00:00 +0900
 categories: [개념]
+area: spring
 tags: [Java, Spring, SpringBoot]
 snippet: |
   @RequestMapping("/order/*")

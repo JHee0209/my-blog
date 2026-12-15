@@ -3,6 +3,7 @@ layout: post
 title: "SELECT부터 트랜잭션까지, MySQL로 데이터 다루기"
 date: 2026-10-12 20:00:00 +0900
 categories: [개념]
+area: database
 tags: [SQL, MySQL, Database]
 snippet: |
   SELECT menu_name, menu_price

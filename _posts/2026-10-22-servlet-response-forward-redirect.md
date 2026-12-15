@@ -3,6 +3,7 @@ layout: post
 title: "서블릿으로 응답하기, 그리고 forward와 redirect는 뭐가 다를까"
 date: 2026-10-22 20:00:00 +0900
 categories: [개념]
+area: web
 tags: [Java, Servlet, Tomcat]
 snippet: |
   out.print(response);

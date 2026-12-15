@@ -3,6 +3,7 @@ layout: post
 title: "git add, commit, push는 왜 나뉘어 있을까"
 date: 2026-08-28
 categories: [개념]
+area: git
 tags: [git]
 ---
 

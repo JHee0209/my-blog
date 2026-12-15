@@ -3,6 +3,7 @@ layout: post
 title: "IoC 컨테이너와 의존성 주입, 결제 예제로 이해하기"
 date: 2026-10-26 20:00:00 +0900
 categories: [개념]
+area: spring
 tags: [Spring, IoC, DI]
 snippet: |
   @Bean("single")

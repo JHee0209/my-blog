@@ -3,6 +3,7 @@ layout: post
 title: "쿠키, 세션, 필터 — 서버는 나를 어떻게 기억할까"
 date: 2026-10-23 20:00:00 +0900
 categories: [개념]
+area: web
 tags: [Servlet, Cookie, Session]
 snippet: |
   cookie.setMaxAge(60 * 60);

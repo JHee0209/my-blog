@@ -99,3 +99,9 @@
   .thread { margin-top: -50px; padding: 36px 16px 22px; border-radius: 18px; }
   .thread::before { left: 16px; right: 16px; background-size: 34px 27px; }
 }
+
+/* PC에서 방명록 본문만 80% (전체 90%는 site.css). 메뉴는 다른 페이지와 같은 크기로 두고,
+   줄어든 만큼 폭을 되돌려 로고 · 메뉴와 양 끝을 맞춘다 */
+@media (min-width: 1025px) {
+  .zh-guest { zoom: .8889; max-width: 1327.5px; padding-left: 27px; padding-right: 27px; }
+}

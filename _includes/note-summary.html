@@ -1,3 +1,3 @@
-{%- comment -%} 한 줄 요약: summary → description → 첫 문단(태그 제거) 순서. {%- endcomment -%}
-{%- assign ns = include.post.summary | default: include.post.description -%}
+{%- comment -%} 한 줄 요약: note_summaries.yml → summary → description → 첫 문단(태그 제거) 순서. {%- endcomment -%}
+{%- assign ns = site.data.note_summaries[include.post.slug] | default: include.post.summary | default: include.post.description -%}
 {%- if ns -%}{{ ns | strip_html | strip_newlines | truncate: include.size }}{%- else -%}{{ include.post.excerpt | strip_html | strip_newlines | truncate: include.size }}{%- endif -%}

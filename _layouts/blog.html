@@ -40,23 +40,28 @@ layout: default
 
   <p class="sr-only" id="resultNote" aria-live="polite"></p>
 
-  {% comment %} 모든 글을 쓴 달별로 묶어 한 화면에 보여 준다 {% endcomment %}
-  {% assign months = site.posts | group_by_exp: "p", "p.date | date: '%Y-%m'" %}
-  <div id="results">
-    {% for g in months %}
-    {% assign ym = g.name | split: "-" %}
-    <section class="month" aria-label="{{ ym[0] }}년 {{ ym[1] | plus: 0 }}월">
-      <h2><span class="month-dot" aria-hidden="true"></span>{{ ym[0] }}년 {{ ym[1] | plus: 0 }}월 <small>{{ g.items | size }}편</small></h2>
-      <div class="results">
-        {% for post in g.items %}
+  {% comment %} 영역마다 판 하나. 판 안에 그 영역의 글을 모두 보여 준다 {% endcomment %}
+  <div class="board" id="results">
+    {% for aid in area_order %}
+    {% if aid == "" %}{% continue %}{% endif %}
+    {% assign a = site.data.blog_areas | where: "id", aid | first %}
+    {% assign a_posts = site.posts | where: "area", aid %}
+    {% assign pal_key = a.palette | default: "lavender" %}
+    {% assign pal = site.data.note_icons.palettes[pal_key] %}
+    <section class="panel" data-area="{{ aid }}" style="--bg: {{ pal.bg }}; --fg: {{ pal.fg }};" aria-labelledby="area-{{ aid }}-h">
+      <header>
+        <div>
+          <h2 id="area-{{ aid }}-h">{{ a.label | default: a.name | default: aid }}</h2>
+          <p>{{ a.desc }}</p>
+        </div>
+        <span class="count"><b>{{ a_posts.size }}</b>편</span>
+      </header>
+      <div class="rows">
+        {% for post in a_posts %}
         {% include note-meta.html post=post %}
-        <a class="item" href="{{ post.url | relative_url }}" data-area="{{ post.area }}" style="--bg: {{ nm_pal.bg }}; --fg: {{ nm_pal.fg }};"
-           data-find="{{ post.title | downcase | escape }}{% for t in post.tags %} {{ t | downcase | escape }}{% endfor %}">
-          <span class="art3"><img src="{{ nm_icon | relative_url }}" alt="" width="100" height="92" loading="lazy"></span>
-          <span class="item-text">
-            <span class="topic">{{ nm_label }}<time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%m.%d" }}</time></span>
-            <h3>{{ post.title }}</h3>
-          </span>
+        <a class="item" href="{{ post.url | relative_url }}" data-find="{{ post.title | downcase | escape }}{% for t in post.tags %} {{ t | downcase | escape }}{% endfor %}">
+          <img src="{{ nm_icon | relative_url }}" alt="" width="50" height="46" loading="lazy">
+          <span><b>{{ post.title }}</b><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y.%m.%d" }}</time></span>
         </a>
         {% endfor %}
       </div>
@@ -74,7 +79,8 @@ layout: default
 <script>
 (function () {
   var q = document.getElementById('q');
-  var months = Array.prototype.slice.call(document.querySelectorAll('.month'));
+  var board = document.getElementById('results');
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
   var btns = Array.prototype.slice.call(document.querySelectorAll('.filters button'));
   var empty = document.getElementById('empty');
   var note = document.getElementById('resultNote');
@@ -98,24 +104,25 @@ layout: default
 
   function render() {
     var query = state.q.trim().toLowerCase();
-    var total = 0;
+    var total = 0, open = 0;
     btns.forEach(function (b) {
       var on = b.getAttribute('data-area') === state.area;
       b.classList.toggle('chosen', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
-    months.forEach(function (m) {
-      var n = 0;
-      m.querySelectorAll('.item').forEach(function (it) {
-        var ok = (!state.area || it.getAttribute('data-area') === state.area) &&
-                 (!query || it.getAttribute('data-find').indexOf(query) !== -1);
+    panels.forEach(function (p) {
+      var n = 0, mine = !state.area || p.getAttribute('data-area') === state.area;
+      p.querySelectorAll('.item').forEach(function (it) {
+        var ok = mine && (!query || it.getAttribute('data-find').indexOf(query) !== -1);
         it.hidden = !ok;
         if (ok) n++;
       });
-      m.hidden = !n;
-      m.querySelector('h2 small').textContent = n + '편';
+      p.hidden = !n;
+      p.querySelector('.count b').textContent = n;
       total += n;
+      if (n) open++;
     });
+    board.classList.toggle('is-one', open === 1);   // 영역 하나만 보일 때는 판을 넓게 편다
     empty.hidden = total > 0;
     note.textContent = '글 ' + total + '편';
   }

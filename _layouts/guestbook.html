@@ -17,11 +17,15 @@ layout: default
       <p class="desc">공부하다 궁금했던 점이나 글을 읽고 떠오른 생각을 남겨주세요.</p>
       <p class="how"><b>1</b>GitHub 로그인<i aria-hidden="true">→</i><b>2</b>아래 칸에 쓰기</p>
     </div>
-    {% comment %} 꾸밈: 웃는 노트와 예시 말풍선 {% endcomment %}
+    {% comment %} 꾸밈: 웃는 노트와 쪽지 두 장, 별 (글자 없음) {% endcomment %}
     <div class="buddy" aria-hidden="true">
-      <span class="bubble b1">이 부분이 궁금해요</span>
-      <span class="bubble b2">글 잘 읽고 가요!</span>
-      <span class="bubble b3">이렇게 해도 좋아요</span>
+      <svg viewBox="0 0 400 250" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M40 206C92 236 120 150 84 134S30 172 82 178 330 214 352 92" stroke="#a99bf3" stroke-width="2.5" stroke-dasharray="1 9"/>
+        <g transform="translate(62 38) rotate(-11 55 42)"><rect width="112" height="84" rx="14" fill="#fff"/><path d="M18 26h52M18 43h76M18 60h40" stroke="#bfe9da" stroke-width="7"/><path d="M92 17c4-5 11 0 6 6l-6 6-6-6c-5-6 2-11 6-6z" fill="#0f9d75"/></g>
+        <g transform="translate(246 96) rotate(9 55 42)"><rect width="112" height="84" rx="14" fill="#fff"/><path d="M18 26h38M18 43h70M18 60h52" stroke="#c6dcff" stroke-width="7"/><path d="M92 15l2.7 7.3 7.3 2.7-7.3 2.7-2.7 7.3-2.7-7.3-7.3-2.7 7.3-2.7z" fill="#3b7ae0"/></g>
+        <path d="M340 92l40-34-14 48-12-10z" fill="#fff" stroke="#7648ed" stroke-width="3"/><path d="M354 96l26-38" stroke="#7648ed" stroke-width="3"/>
+        <path d="M262 24l4 11 11 4-11 4-4 11-4-11-11-4 11-4zM38 150l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#7a62f0"/>
+      </svg>
       <img src="{{ '/favicon.svg' | relative_url }}" alt="" width="150" height="150">
     </div>
   </header>

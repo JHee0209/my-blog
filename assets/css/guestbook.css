@@ -26,11 +26,8 @@
 .how i { margin: 0 3px; font-style: normal; color: #a195ea; }
 
 .buddy { position: relative; height: 250px; }
-.buddy img { position: absolute; left: 50%; bottom: 4px; width: 148px; height: 148px; margin-left: -74px; transform: rotate(5deg); filter: drop-shadow(0 14px 16px rgba(70, 50, 170, .22)); }
-.bubble { position: absolute; padding: 11px 17px; border-radius: 19px; background: #fff; font-size: 14px; font-weight: 700; white-space: nowrap; box-shadow: 0 7px 18px rgba(70, 50, 170, .12); }
-.b1 { left: 0; top: 34px; border-bottom-right-radius: 5px; color: #5b3bd0; transform: rotate(-4deg); }
-.b2 { right: 22px; top: 6px; border-bottom-left-radius: 5px; color: #087959; transform: rotate(3deg); }
-.b3 { right: 0; top: 116px; border-bottom-left-radius: 5px; color: #235ac2; transform: rotate(-2deg); }
+.buddy svg { position: absolute; left: 50%; bottom: 0; width: 400px; height: 250px; margin-left: -200px; filter: drop-shadow(0 8px 14px rgba(70, 50, 170, .1)); }
+.buddy img { position: absolute; left: 50%; bottom: 0; width: 152px; height: 152px; margin-left: -80px; transform: rotate(5deg); filter: drop-shadow(0 14px 16px rgba(70, 50, 170, .22)); }
 .minor { margin-top: 14px; font-size: 13px; line-height: 1.75; color: #767584; word-break: keep-all; }
 .zh-guest .link { color: #6251e5; }
 .zh-guest .link:hover { color: #3f2fc0; }
@@ -86,7 +83,8 @@
 
 @media (max-width: 960px) {
   .gb-hero { grid-template-columns: minmax(0, 1fr) 330px; padding: 30px 28px 88px; }
-  .bubble { padding: 9px 13px; font-size: 13px; }
+  .buddy svg { width: 330px; height: 206px; margin-left: -165px; }
+  .buddy img { width: 128px; height: 128px; margin-left: -67px; }
 }
 
 @media (max-width: 760px) {
@@ -95,15 +93,9 @@
   .hi { width: 112px; }
   .zh-guest h1 { font-size: 40px; letter-spacing: -2px; }
   .desc { margin: 10px 0 14px; font-size: 15px; }
-  .buddy { width: 100%; max-width: 310px; height: 172px; margin: 20px auto 0; }
-  .buddy img { width: 100px; height: 100px; margin-left: -78px; bottom: 0; }
-  .b1 { top: 14px; }
-  .b2 { right: 6px; top: 0; }
-  .b3 { top: 82px; }
+  .buddy { height: 160px; margin-top: 14px; }
+  .buddy svg { width: 256px; height: 160px; margin-left: -128px; }
+  .buddy img { width: 98px; height: 98px; margin-left: -51px; }
   .thread { margin-top: -50px; padding: 36px 16px 22px; border-radius: 18px; }
   .thread::before { left: 16px; right: 16px; background-size: 34px 27px; }
-}
-
-@media (max-width: 360px) {
-  .bubble { padding: 8px 11px; font-size: 12px; }
 }

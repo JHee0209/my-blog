@@ -3,8 +3,8 @@
    ========================================================= */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
-/* 기본 크기 90%: 브라우저를 90%로 볼 때와 같은 크기 (PC 화면만, 휴대폰은 글자가 작아져 100%) */
-@media (min-width: 1025px) { :root { zoom: 0.9; } }
+/* 기본 크기 95%: 브라우저를 95%로 볼 때와 같은 크기 (PC 화면만, 휴대폰은 글자가 작아져 100%) */
+@media (min-width: 1025px) { :root { zoom: 0.95; } }
 
 body {
   font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,

@@ -100,8 +100,5 @@
   .thread::before { left: 16px; right: 16px; background-size: 34px 27px; }
 }
 
-/* PC에서 방명록 본문만 90% (전체 95%는 site.css). 메뉴는 다른 페이지와 같은 크기로 두고,
-   줄어든 만큼 폭을 되돌려 로고 · 메뉴와 양 끝을 맞춘다 */
-@media (min-width: 1025px) {
-  .zh-guest { zoom: .9474; max-width: 1245.6px; padding-left: 25.3px; padding-right: 25.3px; }
-}
+/* 방명록은 메뉴까지 화면 전체를 90%로 (다른 페이지는 site.css의 95%). 휴대폰은 원래 크기 */
+@media (min-width: 721px) { :root { zoom: .9; } }

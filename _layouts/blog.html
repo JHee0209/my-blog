@@ -19,7 +19,7 @@ layout: default
 <main class="zh-notes">
   <div class="notes-head">
     <h1>Study Notes<b>.</b></h1>
-    <p>{{ area_count }}개 영역에서 공부한 글 {{ site.posts.size }}편을 모았어요.</p>
+    <p>{{ area_count }}개 영역 · 글 {{ site.posts.size }}편</p>
   </div>
 
   <div class="tools" role="search">
@@ -40,8 +40,67 @@ layout: default
 
   <p class="sr-only" id="resultNote" aria-live="polite"></p>
 
+  {% comment %}
+    전체 화면: 배운 순서와 이유를 잇는 학습 지도. 내용은 _data/learning_path.yml
+  {% endcomment %}
+  {% assign path = site.data.learning_path %}
+  {% assign pulled = "|" %}
+  {% for st in path %}{% for sl in st.posts %}{% assign pulled = pulled | append: sl | append: "|" %}{% endfor %}{% endfor %}
+  <div class="journey" id="journey">
+    <section class="map" aria-labelledby="mapTitle">
+      <div class="map-text">
+        <h2 id="mapTitle">왜 이 순서로 배웠을까?</h2>
+        <p>식당 메뉴판 사이트를 하나 만든다고 생각해 보세요. 만들다 막힐 때마다 다음에 배울 것이 생겨요.</p>
+      </div>
+      <ol class="stops">
+        {% for st in path %}
+        <li><a href="#step-{{ st.id }}"><span class="stop-ic"><img src="{{ '/assets/images/study/notes/' | append: st.icon | append: '.svg' | relative_url }}" alt="" width="64" height="59"></span><b>{{ st.name }}</b></a></li>
+        {% endfor %}
+      </ol>
+      <svg class="map-line" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M62.500 30C105 30 145 72 187.500 72S270 30 312.500 30 395 72 437.500 72 520 30 562.500 30 645 72 687.500 72 770 30 812.500 30 895 72 937.500 72"/></svg>
+    </section>
+
+    {% for st in path %}
+    {% assign st_area = site.data.blog_areas | where: "id", st.area | first %}
+    {% assign st_pal_key = st.palette | default: st_area.palette | default: "lavender" %}
+    {% assign st_pal = site.data.note_icons.palettes[st_pal_key] %}
+    <section class="step" id="step-{{ st.id }}" style="--bg: {{ st_pal.bg }}; --fg: {{ st_pal.fg }};" aria-labelledby="step-{{ st.id }}-h">
+      <div class="step-why">
+        <span class="step-no">{{ forloop.index }}</span>
+        <p class="step-name">{{ st.name }}</p>
+        <h2 id="step-{{ st.id }}-h">{{ st.title }}</h2>
+        <p class="step-text">{{ st.why }}</p>
+      </div>
+      <div class="step-posts">
+        {% for post in site.posts reversed %}
+        {% assign sl_key = "|" | append: post.slug | append: "|" %}
+        {% assign show = false %}
+        {% if st.posts %}{% if st.posts contains post.slug %}{% assign show = true %}{% endif %}
+        {% elsif post.area == st.area %}{% unless pulled contains sl_key %}{% assign show = true %}{% endunless %}{% endif %}
+        {% if st.later contains post.slug %}{% assign show = false %}{% endif %}
+        {% if show %}
+        {% include note-meta.html post=post %}
+        <a class="item" href="{{ post.url | relative_url }}">
+          <img src="{{ nm_icon | relative_url }}" alt="" width="50" height="46" loading="lazy">
+          <span><b>{{ post.title }}</b></span>
+        </a>
+        {% endif %}
+        {% endfor %}
+        {% for sl in st.later %}{% for post in site.posts %}{% if post.slug == sl %}
+        {% include note-meta.html post=post %}
+        <a class="item" href="{{ post.url | relative_url }}">
+          <img src="{{ nm_icon | relative_url }}" alt="" width="50" height="46" loading="lazy">
+          <span><b>{{ post.title }}</b></span>
+        </a>
+        {% endif %}{% endfor %}{% endfor %}
+      </div>
+    </section>
+    {% if st.next %}<p class="bridge"><span>{{ st.say | default: "그런데" }}</span>{{ st.next }}</p>{% endif %}
+    {% endfor %}
+  </div>
+
   {% comment %} 영역마다 판 하나. 판 안에 그 영역의 글을 모두 보여 준다 {% endcomment %}
-  <div class="board" id="results">
+  <div class="board" id="results" hidden>
     {% for aid in area_order %}
     {% if aid == "" %}{% continue %}{% endif %}
     {% assign a = site.data.blog_areas | where: "id", aid | first %}
@@ -56,6 +115,13 @@ layout: default
         </div>
         <span class="count"><b>{{ a_posts.size }}</b>편</span>
       </header>
+      {% assign me = path | where: "area", aid | first %}
+      {% if me %}
+      <div class="why-line">
+        <p><b>왜 배웠을까?</b>{{ me.why }}</p>
+        {% if me.next %}<p><b>그다음은?</b>{{ me.next }}</p>{% endif %}
+      </div>
+      {% endif %}
       <div class="rows">
         {% for post in a_posts %}
         {% include note-meta.html post=post %}
@@ -80,6 +146,7 @@ layout: default
 (function () {
   var q = document.getElementById('q');
   var board = document.getElementById('results');
+  var journey = document.getElementById('journey');
   var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
   var btns = Array.prototype.slice.call(document.querySelectorAll('.filters button'));
   var empty = document.getElementById('empty');
@@ -105,6 +172,9 @@ layout: default
   function render() {
     var query = state.q.trim().toLowerCase();
     var total = 0, open = 0;
+    var all = !state.area && !query;          // 전체 화면은 학습 지도, 고르거나 검색하면 영역 판
+    journey.hidden = !all;
+    board.hidden = all;
     btns.forEach(function (b) {
       var on = b.getAttribute('data-area') === state.area;
       b.classList.toggle('chosen', on);
@@ -153,7 +223,7 @@ layout: default
   });
 
   readUrl();
-  if (location.hash) writeUrl(false);
+  if (/^#area-/.test(location.hash)) writeUrl(false);
   render();
 })();
 </script>

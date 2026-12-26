@@ -1,0 +1,68 @@
+# Study Notes 「학습 지도」. 배운 순서와 이유를 식당 메뉴판 사이트를 만드는 이야기 하나로 잇는다.
+# - area: 이 영역의 글이 자동으로 들어간다. 새 글을 써도 고칠 필요 없다.
+# - posts: 적으면 그 글(slug)만 넣고, 해당 영역 단계에서는 뺀다.
+# - later: 배운 날짜는 빨라도 단계 맨 뒤에 보여 줄 글 (slug)
+# - say: 다음 단계로 잇는 말머리 (없으면 「그런데」)
+# - why: 이 단계가 왜 필요한지 / next: 다음 단계로 넘어가는 이유 (마지막 단계는 비움)
+- id: git
+  area: git
+  name: Git
+  icon: lavender-tree
+  title: 코드를 안전하게 저장하기
+  why: 코드를 고치다 망가지면 되돌릴 곳이 필요해요. Git은 게임의 저장 지점처럼 그때그때 코드를 남겨 줘요.
+  say: 이제
+  next: 저장할 준비가 됐으니, 눈에 보이는 화면을 만들어 봐요.
+- id: css
+  area: css
+  name: CSS
+  icon: sky-browser
+  title: 메뉴판을 보기 좋게 배치하기
+  why: 글자만 있으면 메뉴판이 읽기 어려워요. CSS로 색과 크기를 정하고, 메뉴를 가지런히 놓아요.
+  next: 화면은 예쁜데 가격 계산은 못 해요. 일을 시킬 언어가 필요해요.
+- id: java
+  area: java
+  name: Java
+  icon: mint-controls
+  title: 계산하고 판단하는 일 시키기
+  why: 메뉴 가격을 더하고 조건에 따라 다르게 움직이려면 프로그램이 필요해요. 그 프로그램을 쓰는 언어가 Java예요.
+  next: 프로그램을 끄면 메뉴와 주문이 모두 사라져요.
+- id: database
+  area: database
+  name: Database
+  icon: lavender-database
+  title: 꺼도 사라지지 않게 보관하기
+  why: 메뉴와 주문을 오래 남기려면 창고가 필요해요. 그 창고가 DB이고, Java에서 DB로 말을 거는 방법이 JDBC예요.
+  later: [concepts-migration, neon-migration]
+  next: 저장까지 되는데 아직 내 컴퓨터에서만 돌아가요. 손님이 접속할 수 있어야 해요.
+- id: web
+  area: web
+  name: Web
+  icon: sky-arrows
+  title: 손님의 요청을 받고 대답하기
+  why: 손님이 브라우저로 주소를 열면 누군가 받아서 화면을 돌려줘야 해요. 그 일을 하는 Java 프로그램이 서블릿이에요.
+  next: 주소가 늘 때마다 비슷한 코드를 계속 새로 써야 했어요.
+- id: spring
+  area: spring
+  name: Spring
+  icon: mint-browser
+  title: 반복되는 일을 맡기기
+  why: 요청 받기, 객체 만들기, 로그 남기기처럼 매번 하던 일을 Spring이 대신해 줘요. 나는 메뉴 기능에만 집중하면 돼요.
+  next: 요청은 편해졌는데, DB에 보낼 SQL은 아직 하나하나 직접 써야 해요.
+- id: jpa
+  area: jpa
+  name: JPA
+  icon: lavender-table
+  title: SQL 쓰는 일도 줄이기
+  why: Java 객체를 DB 표에 옮겨 담는 일은 지루하고 실수하기 쉬워요. JPA가 그 사이를 이어 줘요.
+  say: 이제
+  next: 필요한 조각이 다 모였으니, 하나로 합쳐 봐요.
+- id: project
+  name: 미니 프로젝트
+  icon: mint-lock
+  palette: mint
+  title: 배운 걸 합쳐 메뉴 관리 만들기
+  why: 메뉴를 조회하고 등록하고, 로그인한 사람만 들어오게 했어요. 앞에서 배운 것이 여기서 한 번에 쓰여요.
+  posts:
+    - spring-jpa-mini-project-menu
+    - spring-menu-crud-policy
+    - spring-security-login

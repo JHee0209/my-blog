@@ -143,9 +143,8 @@
   height: 46px;
   border-radius: 50%;
   background: #eeeaff;
-  color: #6251e7;
-  font: italic bold 25px Georgia, serif;
 }
+.avatar img { display: block; width: 32px; height: 32px; }
 .profile strong { font-weight: 700; }
 .profile small { display: block; margin-top: 3px; font-size: 13.33px; color: #79778b; }
 .profile p,

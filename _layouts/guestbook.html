@@ -14,8 +14,14 @@ layout: default
     <img class="hi" src="{{ '/assets/images/study/say-hi.svg' | relative_url }}" alt="say hi!" width="215" height="83">
     <h1>Guestbook<b>.</b></h1>
     <p class="desc">공부하다 궁금했던 점이나 글을 읽고 떠오른 생각을 남겨주세요.</p>
-    <a class="btn-write" id="gbWrite" href="#gbThread">글 남기기　→</a>
-    <p class="minor" id="gbHow">GitHub 계정으로 로그인하면 바로 글을 쓸 수 있어요.</p>
+    {% comment %} 꾸밈: 이런 글을 남겨도 좋다는 예시 말풍선 {% endcomment %}
+    <div class="bubbles">
+      <p class="bubble b1">이 부분이 궁금해요</p>
+      <p class="bubble b2">글 잘 읽고 가요!</p>
+      <p class="bubble b3">여기는 이렇게 하면 더 좋아요</p>
+      <img src="{{ '/favicon.svg' | relative_url }}" alt="" width="74" height="74">
+    </div>
+    <p class="minor">GitHub 계정으로 로그인하면 바로 쓸 수 있어요.</p>
   </aside>
 
   <section class="thread" id="gbThread" tabindex="-1" aria-labelledby="gbHead">
@@ -51,7 +57,6 @@ layout: default
   var ready = document.getElementById('gbReady');
   var note = document.getElementById('gbNote');
   var count = document.getElementById('gbCount');
-  var write = document.getElementById('gbWrite');
   var settled = false;
   var frameUp = false;
 
@@ -62,10 +67,6 @@ layout: default
     frame.hidden = true;
     note.hidden = true;
     ready.hidden = false;
-    write.textContent = 'GitHub Discussions에서 보기　↗';
-    write.href = {{ gb_discussions | jsonify }};
-    write.target = '_blank';
-    write.rel = 'noopener';
   }
   function showFrame() {
     if (settled) return;
@@ -94,28 +95,6 @@ layout: default
 
   // 오래 응답이 없으면: 화면이 떴으면 그대로 두고, 아예 안 떴으면(차단 · 오프라인) 준비 중 안내로 바꾼다
   setTimeout(function () { if (!settled) (frameUp ? showFrame : showReady)(); }, 12000);
-
-  /* 로그인 전: GitHub 로그인으로 바로 보낸다(giscus 입력창의 로그인 버튼과 같은 주소). 끝나면 이 페이지로 돌아온다.
-     로그인 후: 입력창으로 내려가 테두리를 잠깐 밝혀 어디에 쓰는지 알려 준다. */
-  var signedIn = /[?&]giscus=/.test(location.search);
-  try { signedIn = signedIn || !!localStorage.getItem('giscus-session'); } catch (e) {}
-  var how = document.getElementById('gbHow');
-  if (signedIn) {
-    how.textContent = '로그인되어 있어요. 버튼을 누르면 글 쓰는 칸을 알려 드려요.';
-  } else {
-    write.textContent = 'GitHub 로그인하고 글 남기기　→';
-    write.href = 'https://giscus.app/api/oauth/authorize?redirect_uri=' + encodeURIComponent(location.origin + location.pathname);
-  }
-  write.addEventListener('click', function (e) {
-    if (write.target === '_blank' || !signedIn) return;
-    e.preventDefault();
-    frame.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
-    frame.classList.remove('is-here');
-    void frame.offsetWidth;
-    frame.classList.add('is-here');
-    var f = frame.querySelector('iframe');
-    if (f) f.focus({ preventScroll: true });
-  });
 
   var s = document.createElement('script');
   s.src = 'https://giscus.app/client.js';

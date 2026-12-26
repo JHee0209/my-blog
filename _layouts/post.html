@@ -343,6 +343,15 @@ layout: default
   .toc summary { margin-bottom: 0.6rem; pointer-events: none; }
 }
 
+/* ===== 학습 지도에서 이 글의 위치 ===== */
+.where { margin: 0 0 2.5rem; padding: 1.1rem 1.3rem; border-radius: 14px; background: #f7f5ff; color: #4f4d63; font-size: 0.93rem; line-height: 1.7; word-break: keep-all; }
+.where-path { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; color: #85839a; font-size: 0.85rem; }
+.where-path b { padding: 0.15rem 0.7rem; border-radius: 999px; background: #6350e9; color: #fff; }
+.where-path i { font-style: normal; color: #b3abdc; }
+.where-path a { margin-left: auto; color: #6251e5; font-weight: 600; text-decoration: none; }
+.where-path a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.where strong { margin-right: 0.5rem; color: #5d46d9; }
+
 /* ===== 이전 글 · 다음 글 ===== */
 .post-move { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 2.5rem; }
 .post-move a { display: block; padding: 1.1rem 1.2rem; border: 1px solid #e9e7f2; border-radius: 14px; color: #19182b; text-decoration: none; transition: border-color .2s, background .2s; }
@@ -377,6 +386,21 @@ layout: default
       {% endif %}
     </div>
   </div>
+
+  {% comment %} 이 글이 학습 지도의 어디쯤인지: _data/learning_path.yml {% endcomment %}
+  {% assign lp = site.data.learning_path %}
+  {% assign lp_i = -1 %}
+  {% for st in lp %}{% if st.area and st.area == page.area %}{% assign lp_i = forloop.index0 %}{% endif %}{% endfor %}
+  {% for st in lp %}{% if st.posts contains page.slug %}{% assign lp_i = forloop.index0 %}{% endif %}{% endfor %}
+  {% if lp_i >= 0 %}
+  {% assign lp_now = lp[lp_i] %}
+  {% assign lp_p = lp_i | minus: 1 %}
+  {% assign lp_n = lp_i | plus: 1 %}
+  <aside class="where" aria-label="학습 지도에서 이 글의 위치">
+    <p class="where-path">{% if lp_i > 0 %}<span>{{ lp[lp_p].name }}</span><i>→</i>{% endif %}<b>{{ lp_now.name }}</b>{% if lp_now.next %}<i>→</i><span>{{ lp[lp_n].name }}</span>{% endif %}<a href="{{ '/blog/' | relative_url }}#step-{{ lp_now.id }}">학습 지도 보기</a></p>
+    <p><strong>왜 배웠을까?</strong>{{ lp_now.why }}</p>
+  </aside>
+  {% endif %}
 
   <div class="post-content">
     {{ content }}

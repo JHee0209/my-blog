@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="desk7" viewBox="0 0 530 390" aria-hidden="true">
+<defs>
+<filter id="sh" x="-60%" y="-60%" width="220%" height="240%"><feDropShadow dx="0" dy="15" stdDeviation="15" flood-color="#372973" flood-opacity=".16"/></filter>
+<linearGradient id="cover" x2=".8" y2="1"><stop stop-color="#9485ff"/><stop offset="1" stop-color="#5140cd"/></linearGradient>
+<linearGradient id="ring" x2="0" y2="1"><stop stop-color="#9595b3"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#77748b"/></linearGradient>
+<pattern id="rule" width="10" height="24" patternUnits="userSpaceOnUse"><path d="M0 23.5H10" stroke="#e6e5f2"/></pattern>
+</defs>
+<ellipse cx="272" cy="210" rx="227" ry="105" transform="rotate(-22 272 210)" stroke="#cbc4fa" fill="none" stroke-dasharray="4 6"/>
+<g transform="translate(140 29) rotate(10 128 161)" filter="url(#sh)">
+<rect x="3" y="9" width="249" height="312" rx="17" fill="url(#cover)"/><rect x="6" y="5" width="239" height="308" rx="14" fill="#ccc9e4"/>
+<rect x="231" y="39" width="38" height="40" rx="6" fill="#8973ff"/><rect x="231" y="86" width="38" height="40" rx="6" fill="#87daca"/><rect x="231" y="133" width="38" height="40" rx="6" fill="#ffcc81"/>
+<rect width="243" height="308" rx="14" fill="white" stroke="#e4e0f8"/><rect x="31" y="10" width="199" height="280" fill="url(#rule)"/>
+<path d="M39 15V291" stroke="#ffdadd"/>
+<g transform="translate(0 26)"><circle cx="14" r="5.5" fill="#48445b"/><rect x="-10" y="-3" width="27" height="6" rx="3" fill="url(#ring)"/></g><g transform="translate(0 51)"><circle cx="14" r="5.5" fill="#48445b"/><rect x="-10" y="-3" width="27" height="6" rx="3" fill="url(#ring)"/></g><g transform="translate(0 76)"><circle cx="14" r="5.5" fill="#48445b"/><rect x="-10" y="-3" width="27" height="6" rx="3" fill="url(#ring)"/></g><g transform="translate(0 101)"><circle cx="14" r="5.5" fill="#48445b"/><rect x="-10" y="-3" width="27" height="6" rx="3" fill="url(#ring)"/></g><g transform="translate(0 126)"><circle cx="14" r="5.5" fill="#48445b"/><rect x="-10" y="-3" width="27" height="6" rx="3" fill="url(#ring)"/></g><g transform="translate(0 151)"><circle cx="14" r="5.5" fill="#48445b"/><rect x="-10" y="-3" width="27" height="6" rx="3" fill="url(#ring)"/></g><g transform="translate(0 176)"><circle cx="14" r="5.5" fill="#48445b"/><rect x="-10" y="-3" width="27" height="6" rx="3" fill="url(#ring)"/></g><g transform="translate(0 201)"><circle cx="14" r="5.5" fill="#48445b"/><rect x="-10" y="-3" width="27" height="6" rx="3" fill="url(#ring)"/></g><g transform="translate(0 226)"><circle cx="14" r="5.5" fill="#48445b"/><rect x="-10" y="-3" width="27" height="6" rx="3" fill="url(#ring)"/></g><g transform="translate(0 251)"><circle cx="14" r="5.5" fill="#48445b"/><rect x="-10" y="-3" width="27" height="6" rx="3" fill="url(#ring)"/></g><g transform="translate(0 276)"><circle cx="14" r="5.5" fill="#48445b"/><rect x="-10" y="-3" width="27" height="6" rx="3" fill="url(#ring)"/></g>
+<text x="57" y="65" font-family="Georgia" font-size="26" font-weight="bold" font-style="italic" fill="#25223e">Study Notes</text>
+<path d="M58 71Q131 64 193 69" fill="none" stroke="#8670ff" stroke-width="3" stroke-linecap="round"/>
+<g stroke-linecap="round" fill="none" stroke-width="4"><path d="M60 108l5 5 9-11M60 132l5 5 9-11" stroke="#7965ee"/><path d="M86 109h101M86 133h75M86 157h114" stroke="#cbc9df"/></g><rect x="59" y="149" width="13" height="13" rx="3" stroke="#9892c5" fill="none"/>
+<path d="M190 253v78l13-11 13 11v-78Z" fill="#7866eb"/></g>
+<g transform="translate(62 202) rotate(-8 104 66)" filter="url(#sh)"><rect width="210" height="124" rx="15" fill="#242139"/><circle cx="19" cy="18" r="4" fill="#ff8888"/><circle cx="32" cy="18" r="4" fill="#ffd381"/><circle cx="45" cy="18" r="4" fill="#81dfbf"/><g stroke-linecap="round" stroke-width="6"><path d="M21 46h36m12 0h52M35 88h26" stroke="#b49afd"/><path d="M36 67h60m-23 21h100" stroke="#75d6c2"/><path d="M109 67h42M21 107h12" stroke="#fafaff"/></g></g>
+<g fill="#6e56eb"><path d="M95 64q0 23 23 23-23 0-23 23 0-23-23-23 23 0 23-23"/><path d="M440 237q0 15 15 15-15 0-15 15 0-15-15-15 15 0 15-15"/></g>
+<g transform="translate(399 248) rotate(10)" filter="url(#sh)"><path d="M0 0L9 61 24 47 41 70 56 59 38 37 58 31Z" fill="#7054f5" stroke="white" stroke-width="5" stroke-linejoin="round"/></g>
+</svg>

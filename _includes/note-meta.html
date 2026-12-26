@@ -1,0 +1,11 @@
+{%- comment -%}
+  글 하나의 영역 이름 · 색 · 아이콘을 정한다. (include.post)
+  결과: nm_label, nm_pal(bg · fg · text), nm_icon(파일 경로), nm_info(note_icons.yml 항목)
+{%- endcomment -%}
+{%- assign nm_area = site.data.blog_areas | where: "id", include.post.area | first -%}
+{%- assign nm_info = site.data.note_icons.posts[include.post.slug] -%}
+{%- assign nm_label = nm_area.label | default: nm_area.name | default: "Note" -%}
+{%- assign nm_pal_key = nm_area.palette | default: "lavender" -%}
+{%- assign nm_pal = site.data.note_icons.palettes[nm_pal_key] -%}
+{%- assign nm_shape = nm_info.icon | default: nm_area.icon | default: "edit" -%}
+{%- capture nm_icon -%}/assets/images/study/notes/{{ nm_pal_key }}-{{ nm_shape }}.svg{%- endcapture -%}

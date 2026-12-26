@@ -1,0 +1,77 @@
+/* =========================================================
+   Guestbook (/guestbook/)
+   ========================================================= */
+.zh-guest {
+  display: grid;
+  grid-template-columns: 36% 1fr;
+  gap: 7%;
+  max-width: 1180px;
+  margin: auto;
+  padding: 68px 24px;
+  color: #19182b;
+  letter-spacing: -.04em;
+}
+.zh-guest a { color: inherit; text-decoration: none; }
+
+.gb-intro { padding-right: 12px; }
+.hi { display: block; width: 156px; height: auto; margin: 0 0 6px -8px; }
+.zh-guest h1 {
+  font: 750 56px/1.1 Arial, "Pretendard Variable", sans-serif;
+  letter-spacing: -3px;
+}
+.zh-guest h1 b { color: #6652e6; font-weight: 900; }
+.desc { margin: 14px 0 28px; line-height: 1.75; color: #656475; word-break: keep-all; }
+
+.zh-guest .btn-write {
+  display: inline-block;
+  padding: 15px 22px;
+  border-radius: 10px;
+  background: #211f31;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+.zh-guest .btn-write:hover { background: #6049d8; }
+.minor { margin-top: 14px; font-size: 13px; line-height: 1.75; color: #767584; word-break: keep-all; }
+.zh-guest .link { color: #6251e5; }
+.zh-guest .link:hover { color: #3f2fc0; }
+
+.thread { padding-top: 24px; outline: none; min-width: 0; }
+.thread .sec-head {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  padding-bottom: 20px;
+  border-bottom: 1.5px solid #282437;
+}
+.sec-dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #6b5aff;
+  box-shadow: 0 0 0 4px rgba(107, 90, 255, .12);
+}
+.thread .sec-head h2 { font-size: 16.8px; font-weight: 700; letter-spacing: -.02em; color: #1a1a2e; }
+.count { margin-left: 1em; color: #6652e6; }
+
+.gb-loading { padding: 26px 0; font-size: 14px; color: #8b899b; }
+.gb-ready { padding: 26px 0; border-bottom: 1px solid #ededf3; line-height: 1.75; color: #434151; word-break: keep-all; }
+.gb-ready p { margin-bottom: 10px; font-size: 15px; }
+.gb-ready .gb-ready-title { font-size: 16px; font-weight: 700; color: #19182b; }
+.gb-ready .link { font-size: 14px; font-weight: 600; }
+.gb-frame { padding-top: 22px; }
+.gb-frame:empty { padding: 0; }
+
+@media (max-width: 760px) {
+  .zh-guest { display: block; padding: 34px 20px; }
+  .gb-intro { padding-right: 12px; }
+  .hi { float: right; width: 29%; margin: 0; }
+  .zh-guest h1 { font-size: 39px; letter-spacing: -2px; }
+  .desc { margin: 15px 0 20px; font-size: 15px; }
+  .thread { padding-top: 42px; }
+}
+
+@media (max-width: 360px) {
+  .zh-guest h1 { font-size: 34px; }
+}

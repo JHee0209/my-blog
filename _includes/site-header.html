@@ -1,0 +1,15 @@
+{%- comment -%}
+  공통 헤더. 현재 메뉴는 page.nav(home · notes · guestbook)로 정하고,
+  글 상세(layout: post)는 Study Notes를 켠다.
+{%- endcomment -%}
+{%- assign nav_now = page.nav -%}
+{%- if page.layout == 'post' -%}{%- assign nav_now = 'notes' -%}{%- endif -%}
+<header class="site-header">
+  <nav class="site-nav" aria-label="주요 메뉴">
+    <a class="site-brand" href="{{ '/' | relative_url }}" aria-label="zoohi 홈">{% include zoohi-logo.html %}</a>
+    <a href="{{ '/' | relative_url }}"{% if nav_now == 'home' %} class="on" aria-current="page"{% endif %}>Home</a>
+    <a href="{{ '/blog/' | relative_url }}"{% if nav_now == 'notes' %} class="on"{% unless page.layout == 'post' %} aria-current="page"{% endunless %}{% endif %}>Study Notes</a>
+    <a href="{{ '/guestbook/' | relative_url }}"{% if nav_now == 'guestbook' %} class="on" aria-current="page"{% endif %}>Guestbook</a>
+    <a class="site-ext" href="https://jhee0209.github.io/" target="_blank" rel="noopener">Portfolio ↗<span class="sr-only"> (새 창)</span></a>
+  </nav>
+</header>

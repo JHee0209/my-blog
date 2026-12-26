@@ -1,5 +1,6 @@
 ---
 layout: blog
-title: Tech Blog
+title: Study Notes
 permalink: /blog/
+nav: notes
 ---

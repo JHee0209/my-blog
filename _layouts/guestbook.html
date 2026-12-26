@@ -1,0 +1,127 @@
+---
+layout: default
+---
+{%- comment -%}
+  방명록: GitHub Discussions(giscus)를 그대로 불러온다.
+  확인된 설정만 쓴다 — 저장소 JHee0209/my-blog, Announcements 분류, 'guestbook' 글 하나에 모은다.
+  giscus 앱이 설치되지 않았거나 불러오지 못하면 빈 상자 대신 준비 중 안내와 Discussions 링크를 보인다.
+{%- endcomment -%}
+{%- assign gb_discussions = "https://github.com/JHee0209/my-blog/discussions" -%}
+<link rel="stylesheet" href="{{ '/assets/css/guestbook.css' | relative_url }}">
+
+<main class="zh-guest">
+  <aside class="gb-intro">
+    <img class="hi" src="{{ '/assets/images/study/say-hi.svg' | relative_url }}" alt="say hi!" width="215" height="83">
+    <h1>Guestbook<b>.</b></h1>
+    <p class="desc">공부하다 궁금했던 점이나 글을 읽고 떠오른 생각을 남겨주세요.</p>
+    <a class="btn-write" id="gbWrite" href="#gbThread">글 남기기　↗</a>
+    <p class="minor">GitHub 계정으로 참여할 수 있어요.</p>
+  </aside>
+
+  <section class="thread" id="gbThread" tabindex="-1" aria-labelledby="gbHead">
+    <div class="sec-head">
+      <span class="sec-dot" aria-hidden="true"></span>
+      <h2 id="gbHead">방명록<span class="count" id="gbCount" hidden></span></h2>
+    </div>
+
+    <p class="gb-loading" id="gbLoading">방명록을 불러오고 있어요…</p>
+
+    <div class="gb-ready" id="gbReady" hidden>
+      <p class="gb-ready-title">방명록을 준비하고 있어요.</p>
+      <p>준비가 끝나면 이곳에서 GitHub 계정으로 바로 글을 남길 수 있어요. 그동안은 GitHub Discussions에서 이야기를 볼 수 있어요.</p>
+      <a class="link" href="{{ gb_discussions }}" target="_blank" rel="noopener">GitHub Discussions 열기 ↗</a>
+    </div>
+    <noscript>
+      <div class="gb-ready">
+        <p class="gb-ready-title">방명록은 JavaScript가 켜져 있어야 보여요.</p>
+        <a class="link" href="{{ gb_discussions }}">GitHub Discussions에서 보기 ↗</a>
+      </div>
+    </noscript>
+
+    <div class="gb-frame giscus" id="giscus"></div>
+
+    <p class="minor" id="gbNote" hidden>글 수정과 삭제는 <a class="link" href="{{ gb_discussions }}" target="_blank" rel="noopener">GitHub Discussions ↗</a>에서 할 수 있어요.</p>
+  </section>
+</main>
+
+<script>
+(function () {
+  var frame = document.getElementById('giscus');
+  var loading = document.getElementById('gbLoading');
+  var ready = document.getElementById('gbReady');
+  var note = document.getElementById('gbNote');
+  var count = document.getElementById('gbCount');
+  var write = document.getElementById('gbWrite');
+  var settled = false;
+  var frameUp = false;
+
+  function showReady() {
+    if (settled) return;
+    settled = true;
+    loading.hidden = true;
+    frame.hidden = true;
+    note.hidden = true;
+    ready.hidden = false;
+    write.href = {{ gb_discussions | jsonify }};
+    write.target = '_blank';
+    write.rel = 'noopener';
+  }
+  function showFrame() {
+    if (settled) return;
+    settled = true;
+    loading.hidden = true;
+    note.hidden = false;
+  }
+
+  window.addEventListener('message', function (e) {
+    if (e.origin !== 'https://giscus.app' || !e.data || typeof e.data !== 'object' || !e.data.giscus) return;
+    var g = e.data.giscus;
+    if (g.error) {
+      // 아직 글이 없어서 생기는 'Discussion not found'는 정상 상태(첫 글을 쓰면 만들어진다)
+      if (/discussion not found/i.test(g.error)) showFrame();
+      else showReady();
+      return;
+    }
+    if (g.discussion) {
+      showFrame();
+      var n = g.discussion.totalCommentCount;
+      if (typeof n === 'number') { count.textContent = n; count.hidden = false; }
+      return;
+    }
+    if (g.resizeHeight) { frameUp = true; loading.hidden = true; }
+  });
+
+  // 오래 응답이 없으면: 화면이 떴으면 그대로 두고, 아예 안 떴으면(차단 · 오프라인) 준비 중 안내로 바꾼다
+  setTimeout(function () { if (!settled) (frameUp ? showFrame : showReady)(); }, 12000);
+
+  write.addEventListener('click', function (e) {
+    if (write.target === '_blank') return;
+    e.preventDefault();
+    var t = document.getElementById('gbThread');
+    t.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    t.focus({ preventScroll: true });
+  });
+
+  var s = document.createElement('script');
+  s.src = 'https://giscus.app/client.js';
+  s.async = true;
+  s.crossOrigin = 'anonymous';
+  var attrs = {
+    'data-repo': 'JHee0209/my-blog',
+    'data-repo-id': 'R_kgDOUGl_Iw',
+    'data-category': 'Announcements',
+    'data-category-id': 'DIC_kwDOUGl_I84DOW9F',
+    'data-mapping': 'specific',
+    'data-term': 'guestbook',
+    'data-strict': '1',
+    'data-reactions-enabled': '1',
+    'data-emit-metadata': '1',
+    'data-input-position': 'top',
+    'data-theme': 'light',
+    'data-lang': 'ko'
+  };
+  for (var k in attrs) s.setAttribute(k, attrs[k]);
+  s.onerror = showReady;
+  frame.appendChild(s);
+})();
+</script>

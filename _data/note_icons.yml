@@ -1,0 +1,55 @@
+# Study Notes 글 아이콘 연결표
+# - 글 파일은 고치지 않고 여기서만 연결한다. 키는 글 파일 이름에서 날짜를 뺀 부분(slug)이다.
+# - icon: assets/images/study/notes/<palette>-<icon>.svg 를 쓴다.
+#   arrows · browser · controls · database · edit · lock · search · table · tree · upload
+# - 여기에 없는 새 글은 blog_areas.yml의 영역 기본 아이콘을 쓴다.
+# - topic: 최신 글 배너에 보일 짧은 주제 이름 (없으면 영역 이름)
+# - badge: security 이면 최신 글 배너 오른쪽 아래에 보안 방패를 붙인다.
+
+palettes:
+  mint:     { bg: "#e2f7ef", fg: "#087959", text: "#087959" }
+  lavender: { bg: "#eee9ff", fg: "#6b43de", text: "#6b43de" }
+  sky:      { bg: "#e3efff", fg: "#3168bf", text: "#235ac2" }
+
+posts:
+  # Spring
+  spring-security-login: { icon: lock, topic: Spring Security, badge: security }
+  spring-menu-crud-policy: { icon: edit }
+  spring-jpa-mini-project-menu: { icon: search }
+  spring-file-upload-thymeleaf-fragment: { icon: upload }
+  spring-view-resolver-exception-interceptor: { icon: browser }
+  spring-boot-request-mapping-handler-method: { icon: arrows }
+  spring-aop-advice-pointcut: { icon: controls }
+  spring-ioc-container-di: { icon: tree }
+  # JPA
+  jpa-entity-mapping-transactional: { icon: table }
+  jpa-entity-persistence-context: { icon: database }
+  # Web
+  servlet-cookie-session-filter: { icon: lock }
+  servlet-response-forward-redirect: { icon: arrows }
+  java-web-server-tomcat-servlet: { icon: browser }
+  # Java
+  java-process-thread: { icon: controls }
+  java-primitive-wrapper: { icon: edit }
+  java-arraylist-linkedlist: { icon: tree }
+  java-prefix-postfix-operator: { icon: arrows }
+  java-jdk-compile: { icon: upload }
+  java-data-types: { icon: table }
+  java-byte-overflow: { icon: search }
+  # Database
+  java-jdbc-getfloat-null: { icon: search }
+  java-jdbc-basics: { icon: arrows }
+  mysql-select-view-index-transaction: { icon: table }
+  neon-migration: { icon: upload }
+  concepts-migration: { icon: database }
+  # CSS
+  css-grid-vs-flex: { icon: table }
+  css-flexbox-justify-align: { icon: arrows }
+  css-descendant-selector-inheritance: { icon: tree }
+  css-block-inline-width: { icon: browser }
+  # Git
+  git-github-command-study: { icon: search }
+  git-commit-push-pull-pr: { icon: arrows }
+  branch-merge-conflict-solve: { icon: tree }
+  markdown: { icon: edit }
+  git-github: { icon: upload }

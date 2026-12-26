@@ -1,130 +1,94 @@
-<div class="card cal-card">
-
+{%- comment -%}
+  사이드바 달력: 실제 글 날짜로 표시. 처음에는 가장 최근 글이 있는 달을 보여 준다.
+  한 날에 글이 하나면 바로 글로, 여러 개면 달력 아래에 목록을 연다.
+{%- endcomment -%}
+<section class="card cal-card" aria-labelledby="calTitle">
+  <div class="sec-head"><span class="sec-dot" aria-hidden="true"></span><h2 id="calTitle">이번 달의 기록</h2></div>
   <div class="cal-nav">
-    <button type="button" id="calPrev" aria-label="이전 달">&lsaquo;</button>
-    <span class="cal-month" id="calMonth"></span>
-    <button type="button" id="calNext" aria-label="다음 달">&rsaquo;</button>
+    <button type="button" id="calPrev" aria-label="이전 달">‹</button>
+    <strong id="calMonth" aria-live="polite"></strong>
+    <button type="button" id="calNext" aria-label="다음 달">›</button>
   </div>
-
-  <div class="cal-weekdays" aria-hidden="true">
-    <span>일</span><span>월</span><span>화</span><span>수</span>
-    <span>목</span><span>금</span><span>토</span>
+  <div class="cal" id="calGrid">
+    <b>일</b><b>월</b><b>화</b><b>수</b><b>목</b><b>금</b><b>토</b>
   </div>
-
-  <div class="cal-grid" id="calGrid"></div>
-
-  <div class="cal-day-panel" id="calPanel">
-    <div class="cal-panel-date" id="calDate"></div>
-    <div class="cal-panel-list" id="calList"></div>
-  </div>
-
-</div>
-
+  <div class="cal-list" id="calList" hidden></div>
+  <script type="application/json" id="calData">{
+    {%- assign grouped = site.posts | group_by_exp: "p", "p.date | date: '%Y-%m-%d'" -%}
+    {%- for g in grouped -%}
+    {{ g.name | jsonify }}: [{% for p in g.items %}{"t": {{ p.title | jsonify }}, "u": {{ p.url | relative_url | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  }</script>
+</section>
 <script>
 (function () {
-  var BY_DATE = {
-    {% assign grouped = site.posts | group_by_exp: "p", "p.date | date: '%Y-%m-%d'" %}
-    {% for g in grouped %}
-    "{{ g.name }}": [
-      {% for p in g.items %}
-      { title: {{ p.title | jsonify }}, url: {{ p.url | relative_url | jsonify }} }{% unless forloop.last %},{% endunless %}
-      {% endfor %}
-    ]{% unless forloop.last %},{% endunless %}
-    {% endfor %}
-  };
-
   var grid = document.getElementById('calGrid');
-  var monthLabel = document.getElementById('calMonth');
-  var dateLabel = document.getElementById('calDate');
+  var data = {};
+  try { data = JSON.parse(document.getElementById('calData').textContent); } catch (e) {}
+  var label = document.getElementById('calMonth');
   var list = document.getElementById('calList');
-  if (!grid) return;
-
-  function pad(n) { return n < 10 ? '0' + n : '' + n; }
-  function keyOf(y, m, d) { return y + '-' + pad(m + 1) + '-' + pad(d); }
-
-  // 항상 오늘 날짜에서 시작한다
+  var keys = Object.keys(data).sort();
+  var start = keys.length ? keys[keys.length - 1].split('-') : null;
   var now = new Date();
-  var today = keyOf(now.getFullYear(), now.getMonth(), now.getDate());
+  var y = start ? +start[0] : now.getFullYear();
+  var m = start ? +start[1] - 1 : now.getMonth();
+  var heads = Array.prototype.slice.call(grid.children, 0, 7);
 
-  var selected = today;
-  var view = new Date(now.getFullYear(), now.getMonth(), 1);
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
 
-  function renderPanel() {
+  function openList(key, posts) {
     list.innerHTML = '';
-    if (!selected) { dateLabel.textContent = ''; return; }
-
-    dateLabel.textContent = selected.replace(/-/g, '.');
-    var posts = BY_DATE[selected];
-
-    if (!posts || !posts.length) {
-      var none = document.createElement('span');
-      none.className = 'cal-none';
-      none.textContent = '이날은 기록이 없습니다.';
-      list.appendChild(none);
-      return;
-    }
-
+    var d = key.split('-');
+    var h = document.createElement('p');
+    h.className = 'cal-list-date';
+    h.textContent = (+d[1]) + '월 ' + (+d[2]) + '일 · ' + posts.length + '편';
+    list.appendChild(h);
     posts.forEach(function (p) {
       var a = document.createElement('a');
-      a.className = 'cal-post';
-      a.href = p.url;
-      a.textContent = p.title;
+      a.href = p.u;
+      a.textContent = p.t;
       list.appendChild(a);
     });
+    list.hidden = false;
   }
 
-  function renderGrid() {
-    var y = view.getFullYear(), m = view.getMonth();
-    monthLabel.textContent = y + '. ' + pad(m + 1);
+  function render() {
+    label.textContent = y + '년 ' + (m + 1) + '월';
     grid.innerHTML = '';
-
-    var offset = new Date(y, m, 1).getDay();
-    var total = new Date(y, m + 1, 0).getDate();
-
-    for (var i = 0; i < offset; i++) {
-      grid.appendChild(document.createElement('div'));
-    }
-
-    for (var d = 1; d <= total; d++) {
-      (function (d) {
-        var k = keyOf(y, m, d);
-        var cell = document.createElement('div');
-        cell.className = 'cal-day';
-        if (BY_DATE[k]) cell.classList.add('has-post');
-        if (k === today) cell.classList.add('is-today');
-        if (k === selected) cell.classList.add('is-selected');
-
-        var num = document.createElement('span');
-        num.className = 'cal-num';
-        num.textContent = d;
-
-        var dot = document.createElement('span');
-        dot.className = 'cal-dot';
-
-        cell.appendChild(num);
-        cell.appendChild(dot);
-        cell.addEventListener('click', function () {
-          selected = k;
-          renderGrid();
-          renderPanel();
-        });
-
-        grid.appendChild(cell);
-      })(d);
+    heads.forEach(function (b) { grid.appendChild(b); });
+    list.hidden = true;
+    var first = new Date(y, m, 1).getDay();
+    var last = new Date(y, m + 1, 0).getDate();
+    for (var i = 0; i < first; i++) grid.appendChild(document.createElement('span'));
+    for (var d = 1; d <= last; d++) {
+      var key = y + '-' + pad(m + 1) + '-' + pad(d);
+      var posts = data[key];
+      var el;
+      if (!posts) {
+        el = document.createElement('span');
+      } else if (posts.length === 1) {
+        el = document.createElement('a');
+        el.href = posts[0].u;
+        el.className = 'day';
+        el.setAttribute('aria-label', (m + 1) + '월 ' + d + '일 글: ' + posts[0].t);
+      } else {
+        el = document.createElement('button');
+        el.type = 'button';
+        el.className = 'day is-multi';
+        el.setAttribute('aria-label', (m + 1) + '월 ' + d + '일 글 ' + posts.length + '편 보기');
+        el.addEventListener('click', (function (k, p) { return function () { openList(k, p); }; })(key, posts));
+      }
+      el.textContent = d;
+      grid.appendChild(el);
     }
   }
 
   document.getElementById('calPrev').addEventListener('click', function () {
-    view = new Date(view.getFullYear(), view.getMonth() - 1, 1);
-    renderGrid();
+    m--; if (m < 0) { m = 11; y--; } render();
   });
-
   document.getElementById('calNext').addEventListener('click', function () {
-    view = new Date(view.getFullYear(), view.getMonth() + 1, 1);
-    renderGrid();
+    m++; if (m > 11) { m = 0; y++; } render();
   });
-
-  renderGrid();
-  renderPanel();
+  render();
 })();
 </script>

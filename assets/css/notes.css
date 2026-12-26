@@ -87,6 +87,9 @@
   scroll-margin-top: 16px;
 }
 .map + .step { margin-top: 26px; }
+.step + .step { position: relative; margin-top: 22px; overflow: visible; }
+.step + .step::before { content: ""; position: absolute; left: 36px; top: -23px; height: 22px; border-left: 2.5px dotted #a99bf3; }
+.step + .step .step-why { border-radius: 19px 0 0 19px; }
 .step-why { position: relative; padding: 22px 24px 22px 66px; background: var(--bg); }
 .step-no { position: absolute; left: 22px; top: 22px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--fg); color: #fff; font-size: 14px; font-weight: 800; letter-spacing: 0; }
 .step-name { font-size: 14px; font-weight: 800; color: var(--fg); }
@@ -173,6 +176,8 @@
   .stops a { font-size: 12.5px; }
   .step { grid-template-columns: 1fr; }
   .step-why { padding: 18px 18px 18px 58px; }
+  .step + .step .step-why { border-radius: 19px 19px 0 0; }
+  .step + .step::before { left: 30px; }
   .step-no { left: 16px; top: 18px; }
   .bridge { padding: 12px 10px 12px 58px; font-size: 14px; }
   .bridge::before { left: 30px; }

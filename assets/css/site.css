@@ -45,7 +45,7 @@ body {
 .site-nav a:hover { color: #6251e5; }
 
 .site-brand { display: flex; align-items: center; margin-right: auto; }
-.site-brand .word { display: block; width: 102px; height: auto; }
+.site-brand .word { display: block; width: 158px; height: auto; aspect-ratio: 251 / 72; }
 .site-brand .pupil { transition: none; }
 
 .site-nav .on {
@@ -59,7 +59,7 @@ body {
 @media (max-width: 760px) {
   .site-nav { height: auto; flex-wrap: wrap; gap: 13px; padding: 16px; font-size: 13px; }
   .site-brand { width: 100%; }
-  .site-brand .word { width: 82px; }
+  .site-brand .word { width: 127px; }
   .site-ext { padding-left: 9px; }
   .site-nav .on { line-height: 26px; }
 }

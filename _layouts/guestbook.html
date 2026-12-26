@@ -3,10 +3,10 @@ layout: default
 ---
 {%- comment -%}
   방명록: GitHub Discussions(giscus)를 그대로 불러온다.
-  확인된 설정만 쓴다 — 저장소 JHee0209/my-blog, Announcements 분류, 'guestbook' 글 하나에 모은다.
+  확인된 설정만 쓴다 — 저장소 zoohiz/TIL, Announcements 분류, 'guestbook' 글 하나에 모은다.
   giscus 앱이 설치되지 않았거나 불러오지 못하면 빈 상자 대신 준비 중 안내와 Discussions 링크를 보인다.
 {%- endcomment -%}
-{%- assign gb_discussions = "https://github.com/JHee0209/my-blog/discussions" -%}
+{%- assign gb_discussions = "https://github.com/zoohiz/TIL/discussions" -%}
 <link rel="stylesheet" href="{{ '/assets/css/guestbook.css' | relative_url }}">
 
 <main class="zh-guest">
@@ -107,7 +107,7 @@ layout: default
   s.async = true;
   s.crossOrigin = 'anonymous';
   var attrs = {
-    'data-repo': 'JHee0209/my-blog',
+    'data-repo': 'zoohiz/TIL',
     'data-repo-id': 'R_kgDOUGl_Iw',
     'data-category': 'Announcements',
     'data-category-id': 'DIC_kwDOUGl_I84DOW9F',

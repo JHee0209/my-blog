@@ -14,35 +14,13 @@ layout: default
   {% endif %}
 {% endfor %}
 {% assign area_order = recent_ids | split: "|" %}
-{% assign latest = site.posts.first %}
+{% assign area_count = area_order | size | minus: 1 %}
 
 <main class="zh-notes">
-  <h1>Study Notes<b>.</b></h1>
-
-  {% if latest %}
-  {% include note-meta.html post=latest %}
-  <a class="spot" id="spot" href="{{ latest.url | relative_url }}">
-    <div class="intro3">
-      <small>최신 글　/　{{ nm_info.topic | default: nm_label }}</small>
-      <h2>{{ latest.title }}</h2>
-      <p>{% include note-summary.html post=latest size=110 %}</p>
-      <footer>글 읽기　→</footer>
-    </div>
-    <div class="visual{% unless latest.snippet %} is-icon{% endunless %}{% if latest.snippet and nm_info.badge == "security" %} has-seal{% endif %}" aria-hidden="true">
-      {% if latest.snippet %}
-      <div class="editor">
-        <header><span class="lights"></span>{{ nm_info.topic | default: nm_label }}</header>
-        <pre class="code" data-hl>{{ latest.snippet | strip | escape }}</pre>
-      </div>
-      {% if nm_info.badge == "security" %}
-      <img class="seal" src="{{ '/assets/images/study/security-shield.svg' | relative_url }}" alt="" width="100" height="108">
-      {% endif %}
-      {% else %}
-      <img class="spot-icon" src="{{ nm_icon | relative_url }}" alt="" width="100" height="92">
-      {% endif %}
-    </div>
-  </a>
-  {% endif %}
+  <div class="notes-head">
+    <h1>Study Notes<b>.</b></h1>
+    <p>{{ area_count }}개 영역에서 공부한 글 {{ site.posts.size }}편을 모았어요.</p>
+  </div>
 
   <div class="tools" role="search">
     <div class="filters" role="group" aria-label="영역으로 거르기">
@@ -60,20 +38,29 @@ layout: default
     </div>
   </div>
 
-  <p class="result-note" id="resultNote" aria-live="polite"></p>
+  <p class="sr-only" id="resultNote" aria-live="polite"></p>
 
-  <div class="results" id="results">
-    {% for post in site.posts %}
-    {% include note-meta.html post=post %}
-    <a class="item" href="{{ post.url | relative_url }}" data-area="{{ post.area }}"
-       data-find="{{ post.title | downcase | escape }}{% for t in post.tags %} {{ t | downcase | escape }}{% endfor %}"{% if forloop.first %} data-latest{% endif %}>
-      <div class="art3"><img src="{{ nm_icon | relative_url }}" alt="" width="128" height="118" loading="lazy"></div>
-      <div>
-        <span class="topic" style="color: {{ nm_pal.fg }};">{{ nm_label }}</span>
-        <h3>{{ post.title }}</h3>
-        <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+  {% comment %} 모든 글을 쓴 달별로 묶어 한 화면에 보여 준다 {% endcomment %}
+  {% assign months = site.posts | group_by_exp: "p", "p.date | date: '%Y-%m'" %}
+  <div id="results">
+    {% for g in months %}
+    {% assign ym = g.name | split: "-" %}
+    <section class="month" aria-label="{{ ym[0] }}년 {{ ym[1] | plus: 0 }}월">
+      <h2><span class="month-dot" aria-hidden="true"></span>{{ ym[0] }}년 {{ ym[1] | plus: 0 }}월 <small>{{ g.items | size }}편</small></h2>
+      <div class="results">
+        {% for post in g.items %}
+        {% include note-meta.html post=post %}
+        <a class="item" href="{{ post.url | relative_url }}" data-area="{{ post.area }}" style="--bg: {{ nm_pal.bg }}; --fg: {{ nm_pal.fg }};"
+           data-find="{{ post.title | downcase | escape }}{% for t in post.tags %} {{ t | downcase | escape }}{% endfor %}">
+          <span class="art3"><img src="{{ nm_icon | relative_url }}" alt="" width="100" height="92" loading="lazy"></span>
+          <span class="item-text">
+            <span class="topic">{{ nm_label }}<time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%m.%d" }}</time></span>
+            <h3>{{ post.title }}</h3>
+          </span>
+        </a>
+        {% endfor %}
       </div>
-    </a>
+    </section>
     {% endfor %}
   </div>
 
@@ -82,44 +69,22 @@ layout: default
     <button type="button" id="reset">전체 글 보기</button>
   </div>
 
-  <nav class="pager" id="pager" aria-label="페이지" hidden></nav>
 </main>
 
 <script>
 (function () {
-  var PER_PAGE = 10;
-  var spot = document.getElementById('spot');
   var q = document.getElementById('q');
-  var items = Array.prototype.slice.call(document.querySelectorAll('#results .item'));
+  var months = Array.prototype.slice.call(document.querySelectorAll('.month'));
   var btns = Array.prototype.slice.call(document.querySelectorAll('.filters button'));
-  var pager = document.getElementById('pager');
   var empty = document.getElementById('empty');
   var note = document.getElementById('resultNote');
-  var state = { area: '', q: '', page: 1 };
-
-  /* 코드 강조: 텍스트를 그대로 두고 키워드 · 클래스 이름 · 문자열만 감싼다 */
-  var KEY = /^(if|else|for|while|return|new|public|private|protected|class|interface|extends|implements|instanceof|try|catch|finally|throw|throws|static|final|void|this|null|true|false|import|package|var|let|const|function|select|from|where|insert|update|delete|into|values)$/i;
-  document.querySelectorAll('pre[data-hl]').forEach(function (pre) {
-    var text = pre.textContent;
-    pre.textContent = '';
-    var re = /("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|([A-Za-z_$][\w$]*)|([\s\S])/g, m;
-    while ((m = re.exec(text))) {
-      var tag = null, s = m[0];
-      if (m[1]) tag = 'i';
-      else if (m[2] && KEY.test(s) && !/^[A-Z][a-z]/.test(s)) tag = 'em';
-      else if (m[2] && /^[A-Z][a-z0-9]+[A-Z]/.test(s)) tag = 'b';
-      if (tag) { var el = document.createElement(tag); el.textContent = s; pre.appendChild(el); }
-      else pre.appendChild(document.createTextNode(s));
-    }
-    pre.normalize();
-  });
+  var state = { area: '', q: '' };
 
   function readUrl() {
     var p = new URLSearchParams(location.search);
     var hash = location.hash.match(/^#area-(.+)$/);       // 예전 주소(#area-...) 호환
     state.area = p.get('area') || (hash ? decodeURIComponent(hash[1]) : '');
     state.q = p.get('q') || '';
-    state.page = Math.max(1, parseInt(p.get('page'), 10) || 1);
     if (!btns.some(function (b) { return b.getAttribute('data-area') === state.area; })) state.area = '';
     q.value = state.q;
   }
@@ -128,79 +93,56 @@ layout: default
     var p = new URLSearchParams();
     if (state.area) p.set('area', state.area);
     if (state.q) p.set('q', state.q);
-    if (state.page > 1) p.set('page', state.page);
-    var url = location.pathname + (p.toString() ? '?' + p.toString() : '');
-    history[push ? 'pushState' : 'replaceState'](null, '', url);
+    history[push ? 'pushState' : 'replaceState'](null, '', location.pathname + (p.toString() ? '?' + p.toString() : ''));
   }
 
   function render() {
     var query = state.q.trim().toLowerCase();
-    var featured = !state.area && !query;
-    if (spot) spot.hidden = !featured;
+    var total = 0;
     btns.forEach(function (b) {
       var on = b.getAttribute('data-area') === state.area;
       b.classList.toggle('chosen', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
-    var matched = items.filter(function (it) {
-      if (featured && it.hasAttribute('data-latest')) return false;
-      if (state.area && it.getAttribute('data-area') !== state.area) return false;
-      if (query && it.getAttribute('data-find').indexOf(query) === -1) return false;
-      return true;
+    months.forEach(function (m) {
+      var n = 0;
+      m.querySelectorAll('.item').forEach(function (it) {
+        var ok = (!state.area || it.getAttribute('data-area') === state.area) &&
+                 (!query || it.getAttribute('data-find').indexOf(query) !== -1);
+        it.hidden = !ok;
+        if (ok) n++;
+      });
+      m.hidden = !n;
+      m.querySelector('h2 small').textContent = n + '편';
+      total += n;
     });
-    var pages = Math.max(1, Math.ceil(matched.length / PER_PAGE));
-    if (state.page > pages) state.page = pages;
-    var start = (state.page - 1) * PER_PAGE;
-    items.forEach(function (it) { it.hidden = true; });
-    matched.slice(start, start + PER_PAGE).forEach(function (it) { it.hidden = false; });
-    empty.hidden = matched.length > 0;
-    note.textContent = featured ? '' : '글 ' + matched.length + '편';
-    renderPager(pages);
-  }
-
-  function renderPager(pages) {
-    pager.innerHTML = '';
-    pager.hidden = pages < 2;
-    if (pages < 2) return;
-    function add(label, page, opts) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.textContent = label;
-      if (opts && opts.aria) b.setAttribute('aria-label', opts.aria);
-      if (page === state.page && !(opts && opts.nav)) { b.className = 'on'; b.setAttribute('aria-current', 'page'); }
-      if (opts && opts.disabled) b.disabled = true;
-      b.addEventListener('click', function () { go({ page: page }, true); });
-      pager.appendChild(b);
-    }
-    add('‹', state.page - 1, { nav: true, aria: '이전 페이지', disabled: state.page === 1 });
-    for (var i = 1; i <= pages; i++) add(String(i), i, { aria: i + '페이지' });
-    add('›', state.page + 1, { nav: true, aria: '다음 페이지', disabled: state.page === pages });
+    empty.hidden = total > 0;
+    note.textContent = '글 ' + total + '편';
   }
 
   function go(change, push) {
     for (var k in change) state[k] = change[k];
     writeUrl(push);
     render();
-    if (change.page) document.querySelector('.tools').scrollIntoView({ block: 'start' });
   }
 
   btns.forEach(function (b) {
-    b.addEventListener('click', function () { go({ area: b.getAttribute('data-area'), page: 1 }, true); });
+    b.addEventListener('click', function () { go({ area: b.getAttribute('data-area') }, true); });
   });
   var typing;
   q.addEventListener('input', function () {
     clearTimeout(typing);
-    state.q = q.value; state.page = 1; render();
+    state.q = q.value; render();
     typing = setTimeout(function () { writeUrl(false); }, 250);
   });
   document.getElementById('reset').addEventListener('click', function () {
     q.value = '';
-    go({ area: '', q: '', page: 1 }, true);
+    go({ area: '', q: '' }, true);
     q.focus();
   });
   window.addEventListener('popstate', function () { readUrl(); render(); });
   window.addEventListener('hashchange', function () {
-    if (/^#area-/.test(location.hash)) { readUrl(); state.page = 1; writeUrl(false); render(); }
+    if (/^#area-/.test(location.hash)) { readUrl(); writeUrl(false); render(); }
   });
 
   readUrl();

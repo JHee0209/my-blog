@@ -202,7 +202,7 @@
   font-size: 12px;
   line-height: 26px;
 }
-.zh-home .cal .day:hover { background: #6651ed; color: #fff; }
+.zh-home .cal .day:hover, .zh-home .cal .day.is-open { background: #6651ed; color: #fff; }
 .cal-list {
   display: flex;
   flex-direction: column;
@@ -213,6 +213,7 @@
   font-size: 13px;
   line-height: 1.5;
 }
+.cal-hint { color: #8b899b; font-size: 12px; word-break: keep-all; }
 .cal-list-date { color: #79778b; font-size: 12px; }
 .zh-home .cal-list a { color: #4b4855; word-break: keep-all; }
 .zh-home .cal-list a:hover { color: #6251e5; }

@@ -75,3 +75,10 @@
 @media (max-width: 360px) {
   .zh-guest h1 { font-size: 34px; }
 }
+
+/* 글 남기기를 누르면 입력 영역을 잠깐 밝힌다 */
+.gb-frame.is-here { border-radius: 12px; animation: gbHere 2.4s ease-out; }
+@keyframes gbHere {
+  0%, 60% { box-shadow: 0 0 0 10px #f1eeff, 0 0 0 12px #6856ed; }
+  100% { box-shadow: 0 0 0 10px transparent, 0 0 0 12px transparent; }
+}

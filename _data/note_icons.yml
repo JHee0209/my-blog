@@ -3,8 +3,6 @@
 # - icon: assets/images/study/notes/<palette>-<icon>.svg 를 쓴다.
 #   arrows · browser · controls · database · edit · lock · search · table · tree · upload
 # - 여기에 없는 새 글은 blog_areas.yml의 영역 기본 아이콘을 쓴다.
-# - topic: 최신 글 배너에 보일 짧은 주제 이름 (없으면 영역 이름)
-# - badge: security 이면 최신 글 배너 오른쪽 아래에 보안 방패를 붙인다.
 
 palettes:
   mint:     { bg: "#e2f7ef", fg: "#087959", text: "#087959" }
@@ -13,7 +11,7 @@ palettes:
 
 posts:
   # Spring
-  spring-security-login: { icon: lock, topic: Spring Security, badge: security }
+  spring-security-login: { icon: lock }
   spring-menu-crud-policy: { icon: edit }
   spring-jpa-mini-project-menu: { icon: search }
   spring-file-upload-thymeleaf-fragment: { icon: upload }

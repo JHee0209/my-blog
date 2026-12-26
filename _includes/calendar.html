@@ -1,6 +1,6 @@
 {%- comment -%}
   사이드바 달력: 실제 글 날짜로 표시. 처음에는 가장 최근 글이 있는 달을 보여 준다.
-  한 날에 글이 하나면 바로 글로, 여러 개면 달력 아래에 목록을 연다.
+  날짜를 누르면 그날 쓴 글 목록이 달력 아래에 나온다.
 {%- endcomment -%}
 <section class="card cal-card" aria-labelledby="calTitle">
   <div class="sec-head"><span class="sec-dot" aria-hidden="true"></span><h2 id="calTitle">이번 달의 기록</h2></div>
@@ -12,7 +12,7 @@
   <div class="cal" id="calGrid">
     <b>일</b><b>월</b><b>화</b><b>수</b><b>목</b><b>금</b><b>토</b>
   </div>
-  <div class="cal-list" id="calList" hidden></div>
+  <div class="cal-list" id="calList" aria-live="polite"></div>
   <script type="application/json" id="calData">{
     {%- assign grouped = site.posts | group_by_exp: "p", "p.date | date: '%Y-%m-%d'" -%}
     {%- for g in grouped -%}
@@ -36,7 +36,11 @@
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
 
-  function openList(key, posts) {
+  function openList(key, posts, btn) {
+    grid.querySelectorAll('.day').forEach(function (b) {
+      b.classList.toggle('is-open', b === btn);
+      b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+    });
     list.innerHTML = '';
     var d = key.split('-');
     var h = document.createElement('p');
@@ -49,14 +53,13 @@
       a.textContent = p.t;
       list.appendChild(a);
     });
-    list.hidden = false;
   }
 
   function render() {
     label.textContent = y + '년 ' + (m + 1) + '월';
     grid.innerHTML = '';
     heads.forEach(function (b) { grid.appendChild(b); });
-    list.hidden = true;
+    list.innerHTML = '<p class="cal-hint">색칠된 날짜를 누르면 그날 쓴 글이 여기에 나와요.</p>';
     var first = new Date(y, m, 1).getDay();
     var last = new Date(y, m + 1, 0).getDate();
     for (var i = 0; i < first; i++) grid.appendChild(document.createElement('span'));
@@ -66,17 +69,13 @@
       var el;
       if (!posts) {
         el = document.createElement('span');
-      } else if (posts.length === 1) {
-        el = document.createElement('a');
-        el.href = posts[0].u;
-        el.className = 'day';
-        el.setAttribute('aria-label', (m + 1) + '월 ' + d + '일 글: ' + posts[0].t);
       } else {
         el = document.createElement('button');
         el.type = 'button';
-        el.className = 'day is-multi';
+        el.className = 'day';
+        el.setAttribute('aria-pressed', 'false');
         el.setAttribute('aria-label', (m + 1) + '월 ' + d + '일 글 ' + posts.length + '편 보기');
-        el.addEventListener('click', (function (k, p) { return function () { openList(k, p); }; })(key, posts));
+        el.addEventListener('click', (function (k, p, b) { return function () { openList(k, p, b); }; })(key, posts, el));
       }
       el.textContent = d;
       grid.appendChild(el);

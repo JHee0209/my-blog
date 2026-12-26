@@ -324,14 +324,19 @@ layout: default
 .toc a.is-on { color: #6251e5; font-weight: 700; }
 .toc summary { cursor: pointer; list-style: none; }
 .toc summary::-webkit-details-marker { display: none; }
-@media (max-width: 1199px) {
-  .toc { margin: 0 0 2.5rem; padding: 1rem 1.2rem; border-radius: 14px; background: #f7f5ff; }
+@media (max-width: 1024px) {
+  /* 좁은 화면: 목차 띠가 화면 위에 붙어 남는다. 누르면 펼쳐지고, 항목을 고르면 접힌다 */
+  .post-content h2 { scroll-margin-top: 78px; }
+  .toc { position: sticky; top: 8px; z-index: 20; box-shadow: 0 6px 18px rgba(60, 45, 140, .1); margin: 0 0 2.5rem; padding: 1rem 1.2rem; border-radius: 14px; background: #f7f5ff; }
   .toc summary { display: flex; justify-content: space-between; }
   .toc summary::after { content: "펼치기 ＋"; color: #6251e5; font-weight: 600; }
   .toc[open] summary::after { content: "접기 －"; }
-  .toc[open] ol { margin-top: 0.6rem; }
+  .toc[open] ol { max-height: 60vh; margin-top: 0.6rem; overflow-y: auto; overscroll-behavior: contain; }
+  .toc summary span { flex: 1; min-width: 0; margin: 0 0.8rem; overflow: hidden; color: #6f6d83; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+  .toc[open] summary span { visibility: hidden; }
 }
-@media (min-width: 1200px) {
+@media (min-width: 1025px) {
+  .toc summary span { display: none; }
   .post-page { display: grid; grid-template-columns: minmax(0, 820px) 230px; justify-content: center; gap: 36px; }
   .post-container { width: 100%; margin: 0; }
   .toc { position: sticky; top: 40px; align-self: start; max-height: calc(100vh / 0.9 - 80px); margin-top: 3rem; padding-left: 1.1rem; overflow-y: auto; border-left: 1px solid #e6e5ee; scrollbar-width: thin; }
@@ -391,7 +396,7 @@ layout: default
   </nav>
   <a class="post-back" href="{{ '/blog/' | relative_url }}">Study Notes 전체 보기 →</a>
 </div>
-<details class="toc" id="toc" hidden><summary class="toc-title">목차</summary><ol id="tocList"></ol></details>
+<details class="toc" id="toc" hidden><summary class="toc-title">목차<span id="tocNow"></span></summary><ol id="tocList"></ol></details>
 </div>
 
 <script>
@@ -410,18 +415,19 @@ document.querySelectorAll('.post-content table').forEach(function (t) {
   var toc = document.getElementById('toc');
   var hs = Array.prototype.slice.call(document.querySelectorAll('.post-content h2'));
   if (hs.length < 3) return;
+  var wide = window.matchMedia('(min-width: 1025px)');
   var list = document.getElementById('tocList');
   var links = hs.map(function (h, i) {
     if (!h.id) h.id = 'sec-' + (i + 1);
     var li = document.createElement('li'), a = document.createElement('a');
     a.href = '#' + encodeURIComponent(h.id);
     a.textContent = h.textContent;
+    a.addEventListener('click', function () { if (!wide.matches) toc.open = false; });
     li.appendChild(a); list.appendChild(li);
     return a;
   });
   toc.hidden = false;
   var page = document.querySelector('.post-page'), content = document.querySelector('.post-content');
-  var wide = window.matchMedia('(min-width: 1200px)');
   function place() {
     if (wide.matches) { page.appendChild(toc); toc.open = true; }
     else { content.parentNode.insertBefore(toc, content); toc.open = false; }
@@ -436,6 +442,7 @@ document.querySelectorAll('.post-content table').forEach(function (t) {
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = hs.length - 1;
     if (cur === now) return;
     now = cur;
+    document.getElementById('tocNow').textContent = hs[cur].textContent;
     links.forEach(function (a, i) { a.classList.toggle('is-on', i === cur); });
     if (wide.matches) {
       var top = links[cur].offsetTop;

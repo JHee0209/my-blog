@@ -1,0 +1,4 @@
+<nav class="notes-tabs" aria-label="Study Notes 보기">
+  <a href="{{ '/blog/' | relative_url }}"{% unless page.sub == 'flow' %} class="on" aria-current="page"{% endunless %}>글 목록</a>
+  <a href="{{ '/blog/flow/' | relative_url }}"{% if page.sub == 'flow' %} class="on" aria-current="page"{% endif %}>학습 흐름</a>
+</nav>

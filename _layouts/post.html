@@ -345,12 +345,14 @@ layout: default
 
 /* ===== 학습 지도에서 이 글의 위치 ===== */
 .where { margin: 0 0 2.5rem; padding: 1.1rem 1.3rem; border-radius: 14px; background: #f7f5ff; color: #4f4d63; font-size: 0.93rem; line-height: 1.7; word-break: keep-all; }
-.where-path { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; color: #85839a; font-size: 0.85rem; }
+.where-path { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; color: #a3a1b3; font-size: 0.8rem; }
 .where-path b { padding: 0.15rem 0.7rem; border-radius: 999px; background: #6350e9; color: #fff; }
 .where-path i { font-style: normal; color: #b3abdc; }
-.where-path a { margin-left: auto; color: #6251e5; font-weight: 600; text-decoration: none; }
-.where-path a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.where strong { margin-right: 0.5rem; color: #5d46d9; }
+.where p { margin: 0; }
+.where .where-path { margin-bottom: 0.7rem; }
+.where .where-q { color: #19182b; font-size: 1.08rem; font-weight: 700; }
+.where a { color: #6251e5; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.where a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* ===== 이전 글 · 다음 글 ===== */
 .post-move { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 2.5rem; }
@@ -387,18 +389,20 @@ layout: default
     </div>
   </div>
 
-  {% comment %} 이 글이 학습 지도의 어디쯤인지: _data/learning_path.yml {% endcomment %}
-  {% assign lp = site.data.learning_path %}
-  {% assign lp_i = -1 %}
-  {% for st in lp %}{% if st.area and st.area == page.area %}{% assign lp_i = forloop.index0 %}{% endif %}{% endfor %}
-  {% for st in lp %}{% if st.posts contains page.slug %}{% assign lp_i = forloop.index0 %}{% endif %}{% endfor %}
-  {% if lp_i >= 0 %}
-  {% assign lp_now = lp[lp_i] %}
-  {% assign lp_p = lp_i | minus: 1 %}
-  {% assign lp_n = lp_i | plus: 1 %}
-  <aside class="where" aria-label="학습 지도에서 이 글의 위치">
-    <p class="where-path">{% if lp_i > 0 %}<span>{{ lp[lp_p].name }}</span><i>→</i>{% endif %}<b>{{ lp_now.name }}</b>{% if lp_now.next %}<i>→</i><span>{{ lp[lp_n].name }}</span>{% endif %}<a href="{{ '/blog/' | relative_url }}#step-{{ lp_now.id }}">학습 지도 보기</a></p>
-    <p><strong>왜 배웠을까?</strong>{{ lp_now.why }}</p>
+  {% comment %} 이 글이 학습 흐름의 어디쯤인지, 앞뒤로 무엇을 읽으면 좋은지: _data/learning_path.yml {% endcomment %}
+  {% assign lp_now = nil %}{% assign lp_note = nil %}{% assign lp_prev = nil %}{% assign lp_next = nil %}{% assign lp_last = nil %}
+  {% for st in site.data.learning_path %}
+    {% for n in st.notes %}
+      {% if lp_note and lp_next == nil %}{% assign lp_next = n %}{% endif %}
+      {% if n.slug == page.slug %}{% assign lp_now = st %}{% assign lp_note = n %}{% assign lp_prev = lp_last %}{% endif %}
+      {% assign lp_last = n %}
+    {% endfor %}
+  {% endfor %}
+  {% if lp_note %}
+  <aside class="where" aria-label="학습 흐름에서 이 글의 위치">
+    <p class="where-path">{% for st in site.data.learning_path %}{% if st.id == lp_now.id %}<b>{{ st.name }}</b>{% else %}<span>{{ st.name }}</span>{% endif %}{% unless forloop.last %}<i>→</i>{% endunless %}{% endfor %}</p>
+    <p class="where-q">{{ lp_note.q }}</p>
+    <p>{{ lp_note.a }} <a href="{{ '/blog/flow/' | relative_url }}#{{ lp_now.id }}">학습 흐름 보기 →</a></p>
   </aside>
   {% endif %}
 
@@ -415,8 +419,13 @@ layout: default
   {% endif %}
 
   <nav class="post-move" aria-label="이전 글과 다음 글">
+    {% if lp_note %}
+    {% for post in site.posts %}{% if lp_prev and post.slug == lp_prev.slug %}<a class="prev" href="{{ post.url | relative_url }}"><small>← 먼저 읽으면 좋은 글</small><b>{{ post.title }}</b></a>{% endif %}{% endfor %}
+    {% for post in site.posts %}{% if lp_next and post.slug == lp_next.slug %}<a class="next" href="{{ post.url | relative_url }}"><small>이어서 읽을 글 →</small><b>{{ post.title }}</b></a>{% endif %}{% endfor %}
+    {% else %}
     {% if page.previous %}<a class="prev" href="{{ page.previous.url | relative_url }}"><small>← 이전 글</small><b>{{ page.previous.title }}</b></a>{% endif %}
     {% if page.next %}<a class="next" href="{{ page.next.url | relative_url }}"><small>다음 글 →</small><b>{{ page.next.title }}</b></a>{% endif %}
+    {% endif %}
   </nav>
   <a class="post-back" href="{{ '/blog/' | relative_url }}">Study Notes 전체 보기 →</a>
 </div>

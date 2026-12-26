@@ -1,0 +1,105 @@
+---
+layout: default
+---
+<link rel="stylesheet" href="{{ '/assets/css/notes.css' | relative_url }}">
+{% comment %} 내용은 _data/learning_path.yml. 지도에서 고른 단계 하나만 보인다 (JavaScript가 꺼져 있으면 전부) {% endcomment %}
+{% assign path = site.data.learning_path %}
+{% assign listed = "|" %}
+{% for st in path %}{% for n in st.notes %}{% assign listed = listed | append: n.slug | append: "|" %}{% endfor %}{% endfor %}
+
+<main class="zh-notes">
+  <div class="notes-head">
+    <h1>Study Notes<b>.</b></h1>
+    {% include notes-tabs.html %}
+  </div>
+
+  <section class="map" aria-labelledby="mapTitle">
+    <div class="map-text">
+      <h2 id="mapTitle">궁금한 걸 하나씩 풀다 보니</h2>
+      <p>질문 하나를 풀면 다음 질문이 생겼어요. 순서대로 눌러 보세요.</p>
+    </div>
+    <ol class="stops">
+      {% for st in path %}
+      <li><a href="#{{ st.id }}" data-step="{{ st.id }}"><span class="stop-ic"><img src="{{ '/assets/images/study/notes/' | append: st.icon | append: '.svg' | relative_url }}" alt="" width="64" height="59"></span><b>{{ st.name }}</b></a></li>
+      {% endfor %}
+    </ol>
+    <svg class="map-line" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M62.5 30C105 30 145 72 187.5 72S270 30 312.5 30 395 72 437.5 72 520 30 562.5 30 645 72 687.5 72 770 30 812.5 30 895 72 937.5 72"/></svg>
+  </section>
+
+  <div id="steps">
+    {% for st in path %}
+    {% assign st_area = site.data.blog_areas | where: "id", st.area | first %}
+    {% assign st_pal_key = st.palette | default: st_area.palette | default: "lavender" %}
+    {% assign st_pal = site.data.note_icons.palettes[st_pal_key] %}
+    <section class="step" id="{{ st.id }}" tabindex="-1" style="--bg: {{ st_pal.bg }}; --fg: {{ st_pal.fg }};" aria-labelledby="{{ st.id }}-h">
+      <div class="step-why">
+        <p class="step-name"><span>{{ forloop.index }}</span>{{ st.name }}</p>
+        <h2 id="{{ st.id }}-h">{{ st.q }}</h2>
+        <p class="step-text">{{ st.a }}</p>
+        <img class="step-pic" src="{{ '/assets/images/study/notes/' | append: st.icon | append: '.svg' | relative_url }}" alt="" width="100" height="92">
+      </div>
+      <div class="step-list">
+        <p class="step-guide">이 순서로 읽으면 쉬워요</p>
+        <div class="q-list">
+          {% for n in st.notes %}{% for post in site.posts %}{% if post.slug == n.slug %}
+          {% include note-meta.html post=post %}
+          <a class="q-item" href="{{ post.url | relative_url }}">
+            <span class="q-no" aria-hidden="true"></span>
+            <span class="q-text"><b>{{ n.q }}</b><span>{{ n.a }}</span><small>{{ post.title }}</small></span>
+            <img src="{{ nm_icon | relative_url }}" alt="" width="50" height="46">
+          </a>
+          {% endif %}{% endfor %}{% endfor %}
+          {% if st.area %}{% for post in site.posts reversed %}{% if post.area == st.area %}
+          {% assign sl_key = "|" | append: post.slug | append: "|" %}
+          {% unless listed contains sl_key %}
+          {% include note-meta.html post=post %}
+          <a class="q-item" href="{{ post.url | relative_url }}">
+            <span class="q-no" aria-hidden="true"></span>
+            <span class="q-text"><b>{{ post.title }}</b><span>{% include note-summary.html post=post size=70 %}</span><small>{{ post.title }}</small></span>
+            <img src="{{ nm_icon | relative_url }}" alt="" width="50" height="46">
+          </a>
+          {% endunless %}{% endif %}{% endfor %}{% endif %}
+        </div>
+      </div>
+      {% unless forloop.last %}
+      {% assign nx = forloop.index %}
+      <a class="step-next" href="#{{ path[nx].id }}" data-step="{{ path[nx].id }}"><small>그러다 생긴 다음 질문</small><b>{{ path[nx].q }}</b><i aria-hidden="true">→</i></a>
+      {% endunless %}
+    </section>
+    {% endfor %}
+  </div>
+</main>
+
+<script>
+(function () {
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.step'));
+  var stops = Array.prototype.slice.call(document.querySelectorAll('.stops a'));
+  function show(id) {
+    if (!steps.some(function (s) { return s.id === id; })) id = steps[0].id;
+    var now = 0;
+    steps.forEach(function (s, i) { s.hidden = s.id !== id; if (!s.hidden) now = i; });
+    stops.forEach(function (a, i) {
+      a.classList.toggle('is-on', i === now);
+      a.classList.toggle('is-done', i < now);
+      if (i === now) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current');
+    });
+  }
+  document.querySelectorAll('[data-step]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      var id = a.getAttribute('data-step');
+      history.pushState(null, '', '#' + id);
+      show(id);
+      var s = document.getElementById(id);
+      s.focus({ preventScroll: true });
+      if (a.classList.contains('step-next') || s.getBoundingClientRect().top > window.innerHeight * 0.75) {
+        s.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      }
+    });
+  });
+  function fromUrl() { show(location.hash.slice(1)); }
+  window.addEventListener('popstate', fromUrl);
+  fromUrl();
+})();
+</script>

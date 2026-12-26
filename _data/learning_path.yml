@@ -1,68 +1,102 @@
-# Study Notes 「학습 지도」. 배운 순서와 이유를 식당 메뉴판 사이트를 만드는 이야기 하나로 잇는다.
-# - area: 이 영역의 글이 자동으로 들어간다. 새 글을 써도 고칠 필요 없다.
-# - posts: 적으면 그 글(slug)만 넣고, 해당 영역 단계에서는 뺀다.
-# - later: 배운 날짜는 빨라도 단계 맨 뒤에 보여 줄 글 (slug)
-# - say: 다음 단계로 잇는 말머리 (없으면 「그런데」)
-# - why: 이 단계가 왜 필요한지 / next: 다음 단계로 넘어가는 이유 (마지막 단계는 비움)
+# Study Notes 「학습 흐름」(/blog/flow/)
+# - 단계마다 질문(q)과 답(a) 하나. notes는 이해하기 쉬운 순서로 적는다 (쓴 날짜 순서가 아님).
+# - notes의 q: 이 글을 왜 읽는지 / a: 읽으면 알게 되는 것. 글 맨 위 「왜 배웠을까?」에도 나온다.
+# - 새 글은 여기 한 줄 추가한다. 추가하지 않으면 그 영역 단계의 맨 끝에 제목과 요약으로 나온다.
+
 - id: git
   area: git
   name: Git
   icon: lavender-tree
-  title: 코드를 안전하게 저장하기
-  why: 코드를 고치다 망가지면 되돌릴 곳이 필요해요. Git은 게임의 저장 지점처럼 그때그때 코드를 남겨 줘요.
-  say: 이제
-  next: 저장할 준비가 됐으니, 눈에 보이는 화면을 만들어 봐요.
+  q: "코드를 망치면 어떻게 되돌리지?"
+  a: "Git으로 저장해 둔 때로 돌아가면 돼요."
+  notes:
+    - { slug: git-github, q: "저장은 왜 두 번에 나눠서 하지?", a: "고친 파일 중 원하는 것만 골라 담고(add), 그다음 저장 지점을 남겨요(commit)." }
+    - { slug: git-github-command-study, q: "저장소를 만들고 올리는 순서는?", a: "폴더를 저장소로 만들고, 기록하고, GitHub에 올리고 받아 와요. 명령어를 순서대로 모았어요." }
+    - { slug: git-commit-push-pull-pr, q: "팀원이 생기면 뭐가 달라지지?", a: "팀원이 올린 걸 먼저 받고(pull), 합쳐도 되는지 검토를 받아요(PR)." }
+    - { slug: branch-merge-conflict-solve, q: "둘이 같은 곳을 고치면 어떡하지?", a: "Git은 어느 쪽이 맞는지 몰라서 멈춰요. 남길 코드를 사람이 골라 주면 돼요." }
+    - { slug: markdown, q: "작업한 내용은 어떻게 적어 두지?", a: "제목, 목록, 굵은 글씨를 기호 몇 개로 쓰는 방법이에요. 이 블로그 글도 이걸로 써요." }
+
 - id: css
   area: css
   name: CSS
   icon: sky-browser
-  title: 메뉴판을 보기 좋게 배치하기
-  why: 글자만 있으면 메뉴판이 읽기 어려워요. CSS로 색과 크기를 정하고, 메뉴를 가지런히 놓아요.
-  next: 화면은 예쁜데 가격 계산은 못 해요. 일을 시킬 언어가 필요해요.
+  q: "화면은 어떻게 예쁘게 만들지?"
+  a: "CSS로 색과 크기, 자리를 정하면 돼요."
+  notes:
+    - { slug: css-block-inline-width, q: "상자가 왜 자꾸 아래로 쌓이지?", a: "div는 한 줄을 다 차지하고, span은 글자만큼만 차지해서 그래요." }
+    - { slug: css-descendant-selector-inheritance, q: "고르지 않은 글자까지 왜 색이 바뀌지?", a: "안쪽에 있는 글자는 바깥에서 정한 색을 물려받아요." }
+    - { slug: css-flexbox-justify-align, q: "상자를 나란히 놓고 가운데로 맞추려면?", a: "flex를 쓰면 한 줄로 세울 수 있어요. 어느 방향으로 맞추는지만 구분하면 돼요." }
+    - { slug: css-grid-vs-flex, q: "가로세로를 한꺼번에 맞추려면?", a: "flex는 한 방향만 잘해요. 페이지 전체를 칸으로 나눌 때는 grid가 편해요." }
+
 - id: java
   area: java
   name: Java
   icon: mint-controls
-  title: 계산하고 판단하는 일 시키기
-  why: 메뉴 가격을 더하고 조건에 따라 다르게 움직이려면 프로그램이 필요해요. 그 프로그램을 쓰는 언어가 Java예요.
-  next: 프로그램을 끄면 메뉴와 주문이 모두 사라져요.
+  q: "계산은 누가 하지?"
+  a: "Java로 할 일을 적어 두면 컴퓨터가 그대로 해요."
+  notes:
+    - { slug: java-jdk-compile, q: "내가 쓴 코드를 컴퓨터가 바로 읽을 수 있을까?", a: "못 읽어요. 실행하기 전에 컴퓨터가 알아듣는 말로 한 번 번역해요." }
+    - { slug: java-data-types, q: "숫자 하나 담는데 왜 종류를 골라야 하지?", a: "그릇 크기를 고르는 것과 같아요. 담을 값에 맞는 크기를 미리 정해요." }
+    - { slug: java-byte-overflow, q: "작은 그릇에 큰 수를 담으면?", a: "넘친 값은 반대편 끝으로 돌아가요. 그래서 byte는 127 다음이 -128이에요." }
+    - { slug: java-prefix-postfix-operator, q: "1을 더하는 방법이 왜 두 가지지?", a: "더하기 전 값을 쓰는지, 더한 뒤 값을 쓰는지가 달라요." }
+    - { slug: java-arraylist-linkedlist, q: "값을 여러 개 담으려면?", a: "List에 담아요. 번호로 바로 꺼내는 ArrayList와, 앞뒤가 이어진 LinkedList를 비교했어요." }
+    - { slug: java-primitive-wrapper, q: "값이 없다는 건 어떻게 담지?", a: "int는 비워 둘 수 없어요. 상자에 담은 Integer는 비워 둘 수 있어요." }
+    - { slug: java-process-thread, q: "여러 일을 한꺼번에 하려면?", a: "프로그램이 가게라면 스레드는 직원이에요. 직원이 여럿이면 동시에 일할 수 있어요." }
+
 - id: database
   area: database
   name: Database
   icon: lavender-database
-  title: 꺼도 사라지지 않게 보관하기
-  why: 메뉴와 주문을 오래 남기려면 창고가 필요해요. 그 창고가 DB이고, Java에서 DB로 말을 거는 방법이 JDBC예요.
-  later: [concepts-migration, neon-migration]
-  next: 저장까지 되는데 아직 내 컴퓨터에서만 돌아가요. 손님이 접속할 수 있어야 해요.
+  q: "껐다 켜도 남아 있으려면?"
+  a: "Database에 넣어 두면 꺼도 사라지지 않아요."
+  notes:
+    - { slug: mysql-select-view-index-transaction, q: "저장한 것 중에서 원하는 것만 꺼내려면?", a: "SQL이라는 말로 부탁해요. 고르고, 줄 세우고, 안전하게 바꾸는 방법을 모았어요." }
+    - { slug: java-jdbc-basics, q: "Java에서 DB에 말을 걸려면?", a: "JDBC로 연결하고, SQL을 보내고, 결과를 받아요." }
+    - { slug: java-jdbc-getfloat-null, q: "보너스가 없는 직원이 왜 0.0으로 나오지?", a: "DB의 빈칸을 숫자로 읽으면 0이 돼요. 빈칸 그대로 받는 방법으로 바꿨어요." }
+    - { slug: concepts-migration, q: "내가 바꾼 DB 구조를 팀원도 똑같이 쓰려면?", a: "바꾼 내용을 코드처럼 파일로 남겨 모두 같은 순서로 실행해요. 이걸 Migration이라고 해요." }
+    - { slug: neon-migration, q: "내 컴퓨터에서는 되는데 왜 배포하면 안 되지?", a: "배포한 곳의 DB 구조가 예전 것이었어요. 빠진 Migration을 실행해서 고쳤어요." }
+
 - id: web
   area: web
   name: Web
   icon: sky-arrows
-  title: 손님의 요청을 받고 대답하기
-  why: 손님이 브라우저로 주소를 열면 누군가 받아서 화면을 돌려줘야 해요. 그 일을 하는 Java 프로그램이 서블릿이에요.
-  next: 주소가 늘 때마다 비슷한 코드를 계속 새로 써야 했어요.
+  q: "다른 사람도 들어오게 하려면?"
+  a: "서버가 요청을 받고 화면을 돌려주면 돼요."
+  notes:
+    - { slug: java-web-server-tomcat-servlet, q: "주소를 열면 누가 화면을 만들어 주지?", a: "만들어 둔 파일은 웹 서버가 주고, 사람마다 다른 화면은 Tomcat이 서블릿을 실행해 만들어요." }
+    - { slug: servlet-response-forward-redirect, q: "만든 화면은 어떻게 돌려주지?", a: "서블릿이 HTML로 대답해요. 다른 곳에 일을 넘기는 두 가지 방법도 비교했어요." }
+    - { slug: servlet-cookie-session-filter, q: "서버는 나를 어떻게 기억하지?", a: "서버는 원래 방금 온 사람도 몰라봐요. 쿠키와 세션으로 같은 사람인지 알아봐요." }
+
 - id: spring
   area: spring
   name: Spring
   icon: mint-browser
-  title: 반복되는 일을 맡기기
-  why: 요청 받기, 객체 만들기, 로그 남기기처럼 매번 하던 일을 Spring이 대신해 줘요. 나는 메뉴 기능에만 집중하면 돼요.
-  next: 요청은 편해졌는데, DB에 보낼 SQL은 아직 하나하나 직접 써야 해요.
+  q: "똑같은 코드를 또 써야 해?"
+  a: "Spring이 반복되는 일을 대신해 줘요."
+  notes:
+    - { slug: spring-ioc-container-di, q: "부품 하나 바꾸는데 왜 여러 곳을 고쳐야 하지?", a: "객체를 직접 만들면 쓰는 곳마다 고쳐야 해요. Spring이 대신 만들어 넣어 주면 그 수고가 줄어요." }
+    - { slug: spring-boot-request-mapping-handler-method, q: "주소마다 클래스를 또 만들어야 해?", a: "주소와 메서드를 표시 한 줄로 연결해요. 사용자가 보낸 값도 바로 받아요." }
+    - { slug: spring-view-resolver-exception-interceptor, q: "일을 끝낸 뒤 어떤 화면을 보여 주지?", a: "돌려준 이름으로 화면을 찾아 줘요. 문제가 생겼을 때 보여 줄 화면도 정해요." }
+    - { slug: spring-aop-advice-pointcut, q: "모든 기능에 같은 코드를 넣어야 할까?", a: "기록 남기기, 시간 재기처럼 똑같은 코드는 한곳에 모아 두고 끼워 넣어요." }
+    - { slug: spring-file-upload-thymeleaf-fragment, q: "글자 말고 사진도 보내려면?", a: "사진을 받아 겹치지 않는 이름으로 저장하고, 화면에 다시 보여 줘요." }
+
 - id: jpa
   area: jpa
   name: JPA
   icon: lavender-table
-  title: SQL 쓰는 일도 줄이기
-  why: Java 객체를 DB 표에 옮겨 담는 일은 지루하고 실수하기 쉬워요. JPA가 그 사이를 이어 줘요.
-  say: 이제
-  next: 필요한 조각이 다 모였으니, 하나로 합쳐 봐요.
+  q: "SQL도 매번 써야 해?"
+  a: "JPA가 자주 쓰는 SQL을 대신 만들어 줘요."
+  notes:
+    - { slug: jpa-entity-persistence-context, q: "SQL과 옮겨 담는 코드를 줄일 수 없을까?", a: "JDBC로 할 때 불편한 네 가지를 먼저 보고, JPA가 어떻게 덜어 주는지 따라가요." }
+    - { slug: jpa-entity-mapping-transactional, q: "테이블도 Java로 만들 수 있을까?", a: "클래스를 만들면 JPA가 그 모양대로 테이블을 만들어요. 회원 등록을 한 덩어리로 묶는 법도 배워요." }
+
 - id: project
-  name: 미니 프로젝트
-  icon: mint-lock
   palette: mint
-  title: 배운 걸 합쳐 메뉴 관리 만들기
-  why: 메뉴를 조회하고 등록하고, 로그인한 사람만 들어오게 했어요. 앞에서 배운 것이 여기서 한 번에 쓰여요.
-  posts:
-    - spring-jpa-mini-project-menu
-    - spring-menu-crud-policy
-    - spring-security-login
+  name: 합쳐 보기
+  icon: mint-lock
+  q: "다 합치면 뭘 만들 수 있지?"
+  a: "메뉴를 조회하고 등록하는 기능과, 로그인을 만들어 봤어요."
+  notes:
+    - { slug: spring-jpa-mini-project-menu, q: "따로 배운 기능은 어떻게 이어지지?", a: "메뉴 하나를 보여 달라는 요청이 주소부터 DB, 화면까지 지나가는 길을 이었어요." }
+    - { slug: spring-menu-crud-policy, q: "메뉴를 등록할 때 규칙은 누가 확인하지?", a: "입력 검사, 규칙 확인, 저장을 한곳에 몰지 않고 나눠 맡겼어요." }
+    - { slug: spring-security-login, q: "아무나 들어오면 안 되는 화면은?", a: "로그인한 사람인지, 그 일을 해도 되는 사람인지 차례로 확인해요." }

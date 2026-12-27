@@ -15,7 +15,7 @@ layout: default
           <a href="{{ '/guestbook/' | relative_url }}">방명록 남기기</a>
         </div>
       </div>
-      <img class="desk7" src="{{ '/assets/images/study/home-notebook.svg' | relative_url }}" alt="" width="530" height="390">
+      {% include home-notebook.svg %}
     </div>
   </section>
 
@@ -112,4 +112,17 @@ layout: default
     if (next) next.querySelector('a').focus({ preventScroll: true });
   });
 })();
+</script>
+
+<script>
+  /* 노트 그림: 화면에 보이면 연필이 글씨를 쓰고, 화면 밖으로 완전히 나갔다가 다시 보이면 처음부터 다시 쓴다 */
+  (function () {
+    var art = document.querySelector('.desk7');
+    if (!art || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (list) {
+      var e = list[list.length - 1];
+      if (!e.isIntersecting) art.classList.remove('nb-play');
+      else if (e.intersectionRatio >= 0.4) art.classList.add('nb-play');
+    }, { threshold: [0, 0.4] }).observe(art);
+  })();
 </script>

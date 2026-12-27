@@ -327,7 +327,7 @@ layout: default
 @media (max-width: 1024px) {
   /* 좁은 화면: 목차 띠가 화면 위에 붙어 남는다. 누르면 펼쳐지고, 항목을 고르면 접힌다 */
   .post-content h2 { scroll-margin-top: 78px; }
-  .toc { position: sticky; top: 8px; z-index: 20; box-shadow: 0 6px 18px rgba(60, 45, 140, .1); margin: 0 0 2.5rem; padding: 1rem 1.2rem; border-radius: 14px; background: #f7f5ff; }
+  .toc { position: sticky; top: 56px; z-index: 20; box-shadow: 0 6px 18px rgba(60, 45, 140, .1); margin: 0 0 2.5rem; padding: 1rem 1.2rem; border-radius: 14px; background: #f7f5ff; }
   .toc summary { display: flex; justify-content: space-between; }
   .toc summary::after { content: "펼치기 ＋"; color: #6251e5; font-weight: 600; }
   .toc[open] summary::after { content: "접기 －"; }
@@ -339,7 +339,7 @@ layout: default
   .toc summary span { display: none; }
   .post-page { display: grid; grid-template-columns: minmax(0, 820px) 230px; justify-content: center; gap: 36px; }
   .post-container { width: 100%; margin: 0; }
-  .toc { position: sticky; top: 40px; align-self: start; max-height: calc(100vh / 0.95 - 80px); margin-top: 3rem; padding-left: 1.1rem; overflow-y: auto; border-left: 1px solid #e6e5ee; scrollbar-width: thin; }
+  .toc { position: sticky; top: 104px; align-self: start; max-height: calc(100vh / 0.95 - 140px); margin-top: 3rem; padding-left: 1.1rem; overflow-y: auto; border-left: 1px solid #e6e5ee; scrollbar-width: thin; }
   .toc summary { margin-bottom: 0.6rem; pointer-events: none; }
 }
 

@@ -14,17 +14,20 @@ body {
   background: #fff;
 }
 
-/* ---- 스크롤바: 화살표 없이 얇고 둥글게 (마우스를 쓰는 기기만, 휴대폰은 기본 그대로) ----
-   overflow-y: scroll은 스크롤이 없는 페이지에서도 상단바 위치가 옆으로 밀리지 않게 한다 */
+/* ---- 스크롤바 ----
+   마우스를 쓰는 기기: 기본 스크롤바를 숨기고 얇은 막대를 직접 그린다 (assets/js/scroll-thumb.js)
+   글 안의 코드 · 표처럼 안쪽에서 움직이는 곳은 얇은 회색으로만 바꾼다. 휴대폰은 기본 그대로 */
 @media (hover: hover) and (pointer: fine) {
-  html { overflow-y: scroll; }
-  ::-webkit-scrollbar { width: 10px; height: 10px; background: transparent; }
-  ::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
-  ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
-  ::-webkit-scrollbar-thumb { min-height: 48px; border: 3px solid transparent; border-radius: 99px; background: #d3cdec; background-clip: padding-box; }
-  ::-webkit-scrollbar-thumb:hover { border-width: 2px; background: #b3a8e2; background-clip: padding-box; }
+  * { scrollbar-width: thin; scrollbar-color: rgba(0, 29, 58, .2) transparent; }
+  .has-thumb, .has-thumb .pj-list { scrollbar-width: none; }
 }
-@supports not selector(::-webkit-scrollbar) { * { scrollbar-width: thin; scrollbar-color: #d3cdec transparent; } }
+.scroll-rail { position: absolute; z-index: 5; top: 0; bottom: 0; right: 0; width: 14px; pointer-events: none; }
+.scroll-rail.is-page { position: fixed; z-index: 1100; top: 3px; bottom: 3px; right: 0; }
+.scroll-rail[hidden] { display: none; }
+.scroll-rail i { position: absolute; right: 0; width: 14px; opacity: 0; transition: opacity .35s; pointer-events: auto; touch-action: none; }
+.scroll-rail i::after { content: ""; position: absolute; top: 0; bottom: 0; right: 4px; width: 5px; border-radius: 9px; background: rgba(0, 29, 58, .28); transition: width .15s, background .15s; }
+.scroll-rail.is-on i, .scroll-rail i:hover, .scroll-rail.is-grab i { opacity: 1; transition-duration: .12s; }
+.scroll-rail i:hover::after, .scroll-rail.is-grab i::after { width: 7px; background: rgba(0, 29, 58, .45); }
 
 [hidden] { display: none !important; }
 
@@ -42,7 +45,12 @@ body {
   color: #19182b;
   letter-spacing: -.04em;
   zoom: calc(var(--bar) / var(--z));
+  /* 스크롤해도 맨 위에 그대로 있는다 */
+  position: sticky;
+  top: 0;
+  z-index: 1000;
 }
+html { scroll-padding-top: 90px; }
 
 .site-nav {
   display: flex;
@@ -77,6 +85,8 @@ body {
 }
 
 @media (max-width: 760px) {
+  .site-header { top: -60px; }   /* 휴대폰은 두 줄이라 로고 줄은 올라가고 메뉴 줄만 남는다 */
+  html { scroll-padding-top: 64px; }
   .site-nav { height: auto; flex-wrap: wrap; gap: 13px; padding: 16px; font-size: 13px; }
   .site-brand { width: 100%; }
   .site-brand .word { width: 127px; }

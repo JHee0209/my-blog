@@ -32,7 +32,7 @@ look: new
 <figure class="fig">
 <div class="duo">
 <div class="pane"><small>기억할 방법이 없으면</small><div class="flow down"><span class="node">로그인 <small>저 홍길동이에요</small></span><i class="ar">↓</i><span class="node">서버 <small>확인했어요</small></span><i class="ar">↓</i><span class="node">내 정보 보기</span><i class="ar">↓</i><span class="node off">서버 <small>누구세요?</small></span></div><span class="big bad">페이지마다 다시 로그인해야 한다</span></div>
-<div class="pane"><small>표시를 들고 다니면</small><div class="flow down"><span class="node">로그인 <small>저 홍길동이에요</small></span><i class="ar">↓</i><span class="node">서버 <small>이 표를 갖고 다니세요</small></span><i class="ar">↓</i><span class="node">내 정보 보기 <small>+ 표</small></span><i class="ar">↓</i><span class="node key">서버 <small>홍길동님이네요</small></span></div><span class="big ok">한 번만 로그인하면 된다</span></div>
+<div class="pane good"><small>표시를 들고 다니면</small><div class="flow down"><span class="node">로그인 <small>저 홍길동이에요</small></span><i class="ar">↓</i><span class="node">서버 <small>이 표를 갖고 다니세요</small></span><i class="ar">↓</i><span class="node">내 정보 보기 <small>+ 표</small></span><i class="ar">↓</i><span class="node key">서버 <small>홍길동님이네요</small></span></div><span class="big ok">한 번만 로그인하면 된다</span></div>
 </div>
 </figure>
 
@@ -45,7 +45,7 @@ look: new
 <figure class="fig">
 <div class="duo">
 <div class="pane"><small>쿠키: 직접 들고 다닌다</small><div class="flow"><span class="node key">브라우저 <small>아이디 = 홍길동</small></span><i class="ar">↔</i><span class="node">서버 <small>저장한 것 없음</small></span></div><span class="big">내용이 브라우저에 있어서 사용자가 보고 <b>고칠 수 있다</b></span></div>
-<div class="pane"><small>세션: 맡기고 번호표만 든다</small><div class="flow"><span class="node">브라우저 <small>번호표 A1</small></span><i class="ar">↔</i><span class="node key">서버 <small>A1 = 홍길동</small></span></div><span class="big">진짜 정보는 서버에 있다</span></div>
+<div class="pane good"><small>세션: 맡기고 번호표만 든다</small><div class="flow"><span class="node">브라우저 <small>번호표 A1</small></span><i class="ar">↔</i><span class="node key">서버 <small>A1 = 홍길동</small></span></div><span class="big">진짜 정보는 서버에 있다</span></div>
 </div>
 <figcaption>세션의 번호표(세션 ID)도 <code>JSESSIONID</code>라는 쿠키에 담겨 오간다. 그래서 세션은 쿠키 없이 혼자 일하는 것이 아니다.</figcaption>
 </figure>
@@ -123,7 +123,7 @@ if (session == null || session.getAttribute("loggedInUser") == null) {
 <figure class="fig">
 <div class="duo">
 <div class="pane"><small>필터가 없으면</small><div class="flow"><span class="node">마이페이지 <small>검사 + 할 일</small></span></div><div class="flow"><span class="node">주문 <small>검사 + 할 일</small></span></div><div class="flow"><span class="node off">관리자 <small>검사를 빠뜨림!</small></span></div><span class="big bad">페이지마다 검사 코드가 있다</span></div>
-<div class="pane"><small>필터가 있으면</small><div class="flow down"><span class="node key">로그인 필터 <small>검사는 여기서 한 번</small></span><i class="ar">↓</i><span class="node">마이페이지 <small>할 일만</small></span><span class="node">주문 <small>할 일만</small></span><span class="node">관리자 <small>할 일만</small></span></div><span class="big ok">서블릿은 자기 일만 한다</span></div>
+<div class="pane good"><small>필터가 있으면</small><div class="flow down"><span class="node key">로그인 필터 <small>검사는 여기서 한 번</small></span><i class="ar">↓</i><span class="node">마이페이지 <small>할 일만</small></span><span class="node">주문 <small>할 일만</small></span><span class="node">관리자 <small>할 일만</small></span></div><span class="big ok">서블릿은 자기 일만 한다</span></div>
 </div>
 </figure>
 

@@ -25,7 +25,7 @@ look: new
 <figure class="fig">
 <div class="duo">
 <div class="pane"><small>int</small><div class="flow"><span class="node">80 <small>숫자 그대로</small></span></div><ul class="chk"><li class="y">비워 둘 수 없다. 항상 숫자가 있다</li><li class="y"><code>==</code>로 비교한다</li></ul></div>
-<div class="pane"><small>Integer</small><div class="flow"><span class="node key">80 <small>상자에 담겨 있다</small></span><span class="node off">null <small>빈 상자</small></span></div><ul class="chk"><li class="y">비워 둘 수 있다</li><li class="y"><code>List&lt;Integer&gt;</code>에 담을 수 있다</li></ul></div>
+<div class="pane good"><small>Integer</small><div class="flow"><span class="node key">80 <small>상자에 담겨 있다</small></span><span class="node off">null <small>빈 상자</small></span></div><ul class="chk"><li class="y">비워 둘 수 있다</li><li class="y"><code>List&lt;Integer&gt;</code>에 담을 수 있다</li></ul></div>
 </div>
 </figure>
 

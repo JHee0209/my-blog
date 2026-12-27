@@ -32,7 +32,7 @@ look: new
 <figure class="fig">
 <div class="cards n3">
 <div class="card"><h4>SELECT</h4><p>어떤 <b>열</b>을 볼까? 이름과 가격만</p></div>
-<div class="card"><h4>WHERE</h4><p>어떤 <b>행</b>을 볼까? 13,000원 이하만</p></div>
+<div class="card pick"><h4>WHERE</h4><p>어떤 <b>행</b>을 볼까? 13,000원 이하만</p></div>
 <div class="card"><h4>ORDER BY</h4><p>어떤 <b>순서</b>로 볼까? 비싼 것부터</p></div>
 </div>
 </figure>
@@ -103,7 +103,7 @@ VIEW에는 **데이터가 들어 있지 않다**. 조회문만 저장해 두고,
 <figure class="fig">
 <div class="duo">
 <div class="pane"><small>인덱스가 없으면</small><div class="flow"><span class="node">1행</span><i class="ar">→</i><span class="node">2행</span><i class="ar">→</i><span class="node">3행</span><i class="ar">→</i><span class="node">… 끝까지</span></div><span class="big bad">처음부터 하나씩 본다. 실습에서는 <b>120행</b>을 모두 봤다</span></div>
-<div class="pane"><small>인덱스가 있으면</small><div class="flow"><span class="node key">찾아보기 <small>홍길동은 352쪽</small></span><i class="ar">→</i><span class="node">그 행으로</span></div><span class="big ok">같은 조회가 <b>1행</b>만 봤다</span></div>
+<div class="pane good"><small>인덱스가 있으면</small><div class="flow"><span class="node key">찾아보기 <small>홍길동은 352쪽</small></span><i class="ar">→</i><span class="node">그 행으로</span></div><span class="big ok">같은 조회가 <b>1행</b>만 봤다</span></div>
 </div>
 <figcaption>책 맨 뒤의 "찾아보기"와 같다. 배열의 몇 번째 칸을 뜻하는 인덱스와는 다른 말이다.</figcaption>
 </figure>
@@ -130,7 +130,7 @@ EXPLAIN SELECT * FROM users WHERE name = '홍길동';    -- 몇 행을 볼지 �
 <figure class="fig">
 <div class="duo">
 <div class="pane"><small>묶지 않으면</small><div class="flow down"><span class="node">홍길동 -3000</span><i class="ar">↓</i><span class="node off">김짱구 +3000 <small>실패</small></span></div><span class="big bad">3,000원이 사라졌다</span></div>
-<div class="pane"><small>트랜잭션으로 묶으면</small><div class="flow down"><span class="node">홍길동 -3000</span><i class="ar">↓</i><span class="node off">김짱구 +3000 <small>실패</small></span><i class="ar">↓</i><span class="node key">ROLLBACK</span></div><span class="big ok">홍길동의 3,000원도 돌아온다</span></div>
+<div class="pane good"><small>트랜잭션으로 묶으면</small><div class="flow down"><span class="node">홍길동 -3000</span><i class="ar">↓</i><span class="node off">김짱구 +3000 <small>실패</small></span><i class="ar">↓</i><span class="node key">ROLLBACK</span></div><span class="big ok">홍길동의 3,000원도 돌아온다</span></div>
 </div>
 </figure>
 

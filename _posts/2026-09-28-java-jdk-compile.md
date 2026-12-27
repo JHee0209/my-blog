@@ -53,7 +53,7 @@ IntelliJ에서는 초록 버튼을 누르면 두 줄을 대신 해 준다. 그�
 <div class="cards n3">
 <div class="card"><h4>JVM</h4><p>바이트코드를 <b>실행</b>한다</p></div>
 <div class="card"><h4>JRE</h4><p>JVM + 실행에 필요한 기본 기능</p></div>
-<div class="card"><h4>JDK</h4><p>JRE + <b>만드는 도구</b>(<code>javac</code> 등)</p></div>
+<div class="card pick"><h4>JDK</h4><p>JRE + <b>만드는 도구</b>(<code>javac</code> 등)</p></div>
 </div>
 </figure>
 

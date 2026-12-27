@@ -11,27 +11,20 @@ snippet: |
 
   div p { border: 1px solid red; }
   /* p만 테두리, span은 그대로 */
+look: new
 ---
 
-자손 선택자를 써보다가, 선택하지도 않은 요소까지 스타일이 적용되는 걸 보고 선택자가 어디까지 영향을 주는지 헷갈렸다.
+`div p`에만 빨간색을 줬는데 그 안의 `span`까지 빨개졌다. 그런데 테두리를 주니 `span`에는 안 생겼다. 선택자가 어디까지 닿는 걸까?
 
-## 이게 없으면 뭐가 불편할까
+<dl class="gist">
+<div><dt>왜 알아야 하나</dt><dd><b>내가 고른 것</b>과 <b>따라서 바뀐 것</b>을 구분해야 원하지 않는 곳이 바뀌는 이유를 찾는다.</dd></div>
+<div><dt>어떻게 쓰나</dt><dd>띄어쓰기, <code>&gt;</code>, <code>+</code>, <code>~</code>로 태그 사이의 관계를 적는다.</dd></div>
+<div><dt>뭐가 다른가</dt><dd><code>div p</code>는 <b>안에 있는 모두</b>, <code>div &gt; p</code>는 <b>바로 아래만</b>. 글자 모양은 물려주고 상자 모양은 안 물려준다.</dd></div>
+</dl>
 
-`div p { color: red; }`처럼 자손 선택자를 쓰고 나서, `p` 안에 있는 `span`까지 빨갛게 변한 걸 봤다. 분명 `div p`라고만 썼는데 `span`까지 영향을 받으니, 이 선택자가 실제로 어디까지 적용되는 건지 알 수가 없었다. 선택자의 적용 범위와, 그 결과로 보이는 범위가 다를 수 있다는 걸 모르면 계속 헷갈리게 된다.
+## 고른 적 없는 span이 왜 빨개졌을까?
 
-## 한 문장으로 말하면
-
-자손 선택자는 두 선택자 사이에 띄어쓰기만 넣어서, 앞의 요소 안에 몇 단계를 거쳐 들어가 있든 상관없이 뒤의 요소를 전부 찾아 스타일을 적용하는 선택자다.
-
-MDN은 자손 결합자(descendant combinator)를 이렇게 설명한다. 공백 하나로 이어붙인 두 선택자에서, 뒤 선택자와 일치하는 요소는 그 조상(부모, 부모의 부모, ...) 중에 앞 선택자와 일치하는 요소가 있으면 선택된다.
-
-풀어 쓰면, `div p`는 `div`의 자식이든, 자식의 자식이든, 몇 대를 내려가든 상관없이 `div` 안에 있는 모든 `p`를 찾는다는 뜻이다.
-
-자손 선택자는 "우리 집안 사람 전부"를 부르는 것과 비슷하다. 몇 대를 내려가든 상관없이 그 집안 사람이면 다 해당된다. 다만 실제 집안은 촌수가 멀어질수록 관계가 약해지지만, 자손 선택자는 몇 단계를 내려가든 똑같이 적용된다는 점이 다르다.
-
-## 직접 해보기
-
-이렇게 중첩된 요소를 만들고
+<p class="code-file"><b>index.html</b></p>
 
 ```html
 <div>
@@ -39,105 +32,79 @@ MDN은 자손 결합자(descendant combinator)를 이렇게 설명한다. 공백
 </div>
 ```
 
-자손 선택자로 색을 줘봤다.
+<figure class="fig">
+<div class="duo">
+<div class="pane"><small>div p { color: red }</small><p style="color:#d43c3c;margin:.4rem 0">텍스트 <span style="font-weight:700">span 텍스트</span></p><ul class="chk"><li class="y"><code>span</code>도 빨갛다</li></ul></div>
+<div class="pane"><small>div p { border: 1px solid red }</small><p style="border:1.5px solid #d43c3c;margin:.4rem 0;padding:.2rem .5rem">텍스트 <span style="font-weight:700">span 텍스트</span></p><ul class="chk"><li class="y"><code>span</code>에는 테두리가 없다</li></ul></div>
+</div>
+</figure>
 
-```css
-div p {
-  color: red;
-}
-```
+처음에는 선택자가 `span`까지 닿은 줄 알았다. 그랬다면 테두리도 생겼어야 한다. 선택자가 고른 것은 **둘 다 `p`뿐**이다.
 
-결과: `p`뿐만 아니라 `span`까지 빨간색이 됐다. `div p`는 `span`을 선택한 적이 없는데도 그랬다.
+색은 **부모에게서 물려받은** 것이다. 이것을 **상속**이라고 부른다. 테두리는 물려주지 않는 속성이다.
 
-## 헷갈렸던 점
+<figure class="fig">
+<div class="cards n2">
+<div class="card pick"><h4>물려준다: 글자 모양</h4><p><code>color</code>, <code>font-size</code>, <code>font-family</code>, <code>line-height</code>, <code>text-align</code>, <code>list-style</code></p></div>
+<div class="card"><h4>안 물려준다: 상자 모양</h4><p><code>border</code>, <code>margin</code>, <code>padding</code>, <code>background</code>, <code>width</code>, <code>height</code>, <code>display</code></p></div>
+</div>
+</figure>
 
-처음엔 "`span`이 `p`의 자식이니까 자손 선택자가 거기까지 걸리나 보다"라고 생각했다. 그런데 이번엔 자식한테 저절로 안 물려지는 속성으로 같은 실험을 해봤다.
+테두리까지 물려주면 안에 있는 모든 태그에 상자가 생긴다. 반대로 글씨체를 안 물려주면 태그마다 다시 적어야 한다. 그래서 `body`에 `font-family`를 한 번만 적으면 된다. 물려받게 하고 싶으면 `border: inherit`처럼 적는다.
 
-```css
-div p {
-  border: 1px solid red;
-}
-```
+<div class="note"><b>배경은 물려준 것처럼 보인다</b><p>부모에 배경색을 주면 자식 뒤도 그 색이다. 물려받은 것이 아니라 자식의 배경이 <b>투명해서 비치는</b> 것이다.</p></div>
 
-결과: `p`에만 테두리가 생기고 `span`에는 안 생겼다. 이걸 보고서야 `color`와 `border`가 다르게 동작한 이유가 선택자가 아니라 **상속**(inheritance, 부모에게 적용된 스타일 값이 자식에게 자동으로 넘어가는 것) 때문이라는 걸 알았다.
+## 관계로 고르는 네 가지 방법
 
-MDN은 CSS 속성을 상속 여부로 두 가지로 나눈다고 설명한다. 상속되는 속성은 기본값이 부모 요소의 계산된 값으로 정해지고, 상속되지 않는 속성은 기본값이 그 속성 자체의 초기값으로 정해진다.
+<figure class="fig">
+<div class="duo">
+<div class="pane"><small>div p (띄어쓰기)</small><div class="flow"><span class="node key">p</span><span class="node">section 안의 *p</span></div><ul class="chk"><li class="y">몇 겹 안에 있어도 모두</li></ul></div>
+<div class="pane"><small>div > p</small><div class="flow"><span class="node key">p</span><span class="node off">section 안의 p</span></div><ul class="chk"><li class="y"><b>바로 한 단계 아래</b>만</li></ul></div>
+</div>
+</figure>
 
-`color`는 상속되는 속성이라서 부모 `p`의 빨간색이 자식 `span`에게 그대로 넘어갔다. `border`는 상속되지 않는 속성이라서 `p`에서 멈췄다.
+<figure class="fig">
+<div class="duo">
+<div class="pane"><small>p + code</small><div class="flow"><span class="node">p</span><i class="ar">→</i><span class="node key">code</span><i class="ar">→</i><span class="node off">code</span></div><ul class="chk"><li class="y">p <b>바로 다음</b> 하나</li></ul></div>
+<div class="pane"><small>p ~ code</small><div class="flow"><span class="node">p</span><i class="ar">→</i><span class="node key">code</span><i class="ar">→</i><span class="node">span</span><i class="ar">→</i><span class="node key">code</span></div><ul class="chk"><li class="y">p <b>뒤에 오는</b> 모두</li></ul></div>
+</div>
+</figure>
 
-즉 `div p { }`가 실제로 스타일을 "적용"하는 대상은 조건에 맞는 `p`뿐이다. `span`까지 빨개진 건 선택자가 거기까지 미쳐서가 아니라, `p`에 적용된 색이 상속을 타고 내려간 것이다.
+`+`와 `~`는 부모가 같은 태그끼리만 된다. **앞에 있는 것은 못 고른다.**
 
-여기서 자식 선택자(child selector)와도 비교가 됐다. `div p`는 몇 단계든 다 찾지만, `div > p`처럼 `>`를 쓰면 바로 한 단계 아래 자식만 찾는다.
+<div class="choose"><b>언제 무엇을 쓸까</b><ul>
+<li><span>글 안의 모든 링크 색</span><b><code>.post a</code></b></li>
+<li><span>메뉴의 첫 단계만, 하위 메뉴는 빼고</span><b><code>.menu &gt; li</code></b></li>
+<li><span>제목 바로 아래 문단만 간격을 줄일 때</span><b><code>h2 + p</code></b></li>
+<li><span>체크박스를 누르면 뒤의 것들을 바꿀 때</span><b><code>input:checked ~ .panel</code></b></li>
+</ul></div>
 
-| 선택자 | 문법 | 찾는 범위 |
-|--------|------|-----------|
-| 자손 선택자 | `div p` | 깊이 상관없이 안에 있는 모든 `p` |
-| 자식 선택자 | `div > p` | `div` 바로 한 단계 아래 `p`만 |
+<section class="recap">
+<h2>한 번에 정리하면</h2>
+<p>선택자는 <b>고르고</b>, 상속은 <b>물려준다</b>. 둘은 다른 일이다.</p>
+<ol>
+<li><span>고르지 않은 태그의 색이 바뀐다</span><b>부모에게 물려받았는지 본다</b></li>
+<li><span>너무 깊은 곳까지 바뀐다</span><b><code>&gt;</code>로 바로 아래만 고른다</b></li>
+<li><span>옆에 있는 것을 고르고 싶다</span><b><code>+</code>는 하나, <code>~</code>는 모두</b></li>
+</ol>
+</section>
 
-### 상속되는 속성, 안 되는 속성
+<div class="quiz">
+<b>스스로 확인해 보기</b>
+<details><summary><span><code>div</code>에 <code>padding</code>을 줬다. 안의 <code>p</code>에도 <code>padding</code>이 생길까?</span></summary><p>안 생긴다. 상자 모양은 물려주지 않는다.</p></details>
+<details><summary><span><code>ul &gt; li</code>와 <code>ul li</code>는 언제 달라질까?</span></summary><p>목록 안에 또 목록이 있을 때다. <code>ul li</code>는 바깥 <code>ul</code> 기준으로 안쪽 <code>li</code>까지 모두 고른다.</p></details>
+</div>
 
-`color`와 `border`로 상속을 확인해봤는데, 다른 속성은 어떤지 궁금해서 자주 쓰는 속성 위주로 최대한 정리해봤다. CSS 속성은 수백 개라 이게 진짜 전체는 아니고, 정확한 여부는 각 속성의 MDN 문서 하단 "적용 대상" 옆의 Inherited 항목에서 확인할 수 있다.
-
-**상속되는 속성 (자주 쓰는 것 기준)**
-
-| 분류 | 속성 |
-|------|------|
-| 글자 | `color`, `font`, `font-family`, `font-size`, `font-weight`, `font-style`, `line-height`, `letter-spacing`, `word-spacing` |
-| 텍스트 정렬/모양 | `text-align`, `text-indent`, `text-transform`, `text-shadow`, `white-space`, `direction` |
-| 목록 | `list-style`, `list-style-type`, `list-style-position`, `list-style-image` |
-| 기타 | `cursor`, `visibility`, `quotes` |
-
-**상속되지 않는 속성 (자주 쓰는 것 기준)**
-
-| 분류 | 속성 |
-|------|------|
-| 여백/테두리 | `margin`, `padding`, `border`, `border-radius` |
-| 배경 | `background`, `background-color`, `background-image` |
-| 크기 | `width`, `height`, `min-width`, `max-width`, `min-height`, `max-height` |
-| 배치 | `display`, `position`, `top`, `right`, `bottom`, `left`, `float`, `clear`, `z-index`, `vertical-align` |
-| 기타 | `box-shadow`, `box-sizing`, `overflow`, `opacity`, `outline` |
-
-대략 "글자와 관련된 속성"은 상속되고, "박스의 크기나 배치와 관련된 속성"은 상속되지 않는 경우가 많았다. 다만 이건 지금까지 확인한 것들에서 느낀 경향이고, 모든 속성에 그대로 적용되는 규칙인지는 확신할 수 없다.
-
-## 형제 선택자도 있다 — 인접 형제(+), 일반 형제(~)
-
-지금까지는 부모-자식, 부모-자손 관계로만 요소를 골랐다. 그런데 "이미지 바로 다음에 오는 문단만" 처럼, 같은 부모를 가진 형제 요소들 사이의 관계로 골라야 할 때도 있다.
-
-인접 형제 선택자(`+`)는 바로 다음에 오는 형제 하나만 고르고, 일반 형제 선택자(`~`)는 뒤에 오는 형제를 전부 고른다. 둘 다 같은 부모를 가진 요소 사이에서만 동작한다.
-
-MDN은 각각 이렇게 설명한다. 인접 형제 결합자(`+`)는 두 선택자를 연결해서, 앞 선택자와 일치하는 요소 바로 다음에 오면서 같은 부모를 가진 경우에만 뒤 선택자와 일치하는 요소를 선택한다. 일반 형제 결합자(`~`)는 반드시 바로 다음이 아니어도, 앞 선택자와 일치하는 요소 뒤에 오면서 같은 부모를 가진 요소를 전부 선택한다.
-
-버스 정류장 줄로 비유하면, 인접 형제 선택자는 "내 바로 뒤에 줄 선 사람 한 명"만 부르는 것이고, 일반 형제 선택자는 "내 뒤에 줄 선 사람 전부"를 부르는 것이다. 다만 실제 줄서기와 달리, 이건 항상 같은 부모(같은 줄) 안에서만 적용되고 앞에서 뒤 방향으로만 찾는다는 점이 다르다.
-
-```html
-<article>
-  <p>문단</p>
-  <code>코드</code>
-  <span>스팬</span>
-</article>
-```
-
-```css
-p + code {
-  color: blue;
-}
-p ~ span {
-  color: green;
-}
-```
-
-`p + code`는 `p` 바로 다음에 오는 `code`만 파란색으로 만든다. `p ~ span`은 사이에 `code`가 끼어 있어도 상관없이, `p` 뒤에 오는 `span`을 전부 초록색으로 만든다.
-
-## 더 학습하면 좋은 개념
-
-- **자식 선택자(child selector) 직접 실험해보기** — `div > p`로 바꿨을 때 손자뻘 `p`(`div` 안의 다른 요소 안에 있는 `p`)가 안 걸리는지 아직 코드로 확인 안 해봤다.
-- **명시도(specificity)** — 여러 선택자가 겹칠 때 뭐가 우선되는지 정하는 규칙. 상속과는 다른 개념인데 헷갈릴 수 있어서 미리 알아두면 좋을 것 같다.
-- **`inherit`, `initial`, `unset` 키워드** — 상속되는지 여부는 속성마다 정해져 있지만, 이 키워드들로 강제로 상속시키거나 초기값으로 되돌릴 수 있다고 들었다.
-- **형제 선택자와 flex, grid 함께 쓰기** — 형제 선택자로 특정 아이템만 골라 스타일을 다르게 주는 경우를 봤는데, 아직 직접 써보지 않았다.
-
-## 참고 자료
-
-- [Descendant combinator - CSS | MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/Descendant_combinator)
-- [Inheritance - CSS | MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_cascade/Inheritance)
-- [Adjacent sibling combinator - CSS | MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/Adjacent_sibling_combinator)
-- [General sibling combinator - CSS | MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/General_sibling_combinator)
+<section class="after">
+<h2>더 학습하면 좋은 개념</h2>
+<ul>
+<li><b>자식 선택자(child selector) 직접 실험해보기</b>: <code>div &gt; p</code>로 바꿨을 때 손자뻘 <code>p</code>(<code>div</code> 안의 다른 요소 안에 있는 <code>p</code>)가 안 걸리는지 아직 코드로 확인 안 해봤다.</li>
+<li><b>명시도(specificity)</b>: 여러 선택자가 겹칠 때 뭐가 우선되는지 정하는 규칙. 상속과는 다른 개념인데 헷갈릴 수 있어서 미리 알아두면 좋을 것 같다.</li>
+</ul>
+<h2>참고 자료</h2>
+<ul>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Descendant_combinator">Descendant combinator - CSS | MDN</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_cascade/Inheritance">Inheritance - CSS | MDN</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Adjacent_sibling_combinator">Adjacent sibling combinator - CSS | MDN</a></li>
+</ul>
+</section>

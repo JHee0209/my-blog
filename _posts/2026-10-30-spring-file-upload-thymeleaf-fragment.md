@@ -47,7 +47,7 @@ look: new
 <figure class="fig">
 <div class="duo">
 <div class="pane"><small>안 적으면</small><div class="flow"><span class="node">singleFile=cat.jpg&description=고양이</span></div><span class="big bad">한 줄짜리 글자로 보낸다. 파일은 <b>이름만</b> 가고 내용은 안 간다</span></div>
-<div class="pane"><small>multipart/form-data</small><div class="flow"><span class="node">파일 칸 <small>사진 내용</small></span><span class="node">글자 칸 <small>고양이</small></span></div><span class="big ok">상자에 칸막이를 넣어 따로 담는다</span></div>
+<div class="pane good"><small>multipart/form-data</small><div class="flow"><span class="node">파일 칸 <small>사진 내용</small></span><span class="node">글자 칸 <small>고양이</small></span></div><span class="big ok">상자에 칸막이를 넣어 따로 담는다</span></div>
 </div>
 </figure>
 
@@ -169,7 +169,7 @@ public class WebConfig implements WebMvcConfigurer {
 
 <figure class="fig">
 <div class="duo">
-<div class="pane"><small>th:text</small><div class="flow"><span class="node"><b>안녕</b> <small>적힌 그대로 보인다</small></span></div><span class="big ok">태그가 실행되지 않아 안전하다</span></div>
+<div class="pane good"><small>th:text</small><div class="flow"><span class="node"><code>&lt;b&gt;안녕&lt;/b&gt;</code> <small>적힌 그대로 보인다</small></span></div><span class="big ok">태그가 실행되지 않아 안전하다</span></div>
 <div class="pane"><small>th:utext</small><div class="flow"><span class="node key">안녕 <small>굵은 글씨로 보인다</small></span></div><span class="big bad">누가 <code>&lt;script&gt;</code>를 적어 넣으면 그것도 실행된다</span></div>
 </div>
 </figure>
@@ -196,7 +196,7 @@ public class WebConfig implements WebMvcConfigurer {
 <figure class="fig">
 <div class="duo">
 <div class="pane"><small>th:insert</small><div class="flow down"><span class="node">div <small>바깥 태그가 남는다</small></span><i class="ar">↓</i><span class="node">footer</span></div><ul class="chk"><li class="y">태그 <b>안에</b> 넣는다</li></ul></div>
-<div class="pane"><small>th:replace</small><div class="flow"><span class="node key">footer <small>div는 사라진다</small></span></div><ul class="chk"><li class="y">태그 <b>자리에</b> 바꿔 넣는다</li></ul></div>
+<div class="pane good"><small>th:replace</small><div class="flow"><span class="node key">footer <small>div는 사라진다</small></span></div><ul class="chk"><li class="y">태그 <b>자리에</b> 바꿔 넣는다</li></ul></div>
 </div>
 <figcaption>태그가 겹치는 것이 싫으면 <code>th:replace</code>를 쓴다.</figcaption>
 </figure>

@@ -30,7 +30,7 @@ look: new
 <figure class="fig">
 <div class="duo">
 <div class="pane"><small>전에는</small><div class="flow down"><span class="node">CREATE TABLE</span><i class="ar">↓</i><span class="node">자바 클래스를 맞춘다</span></div><span class="big bad">열을 추가하면 두 곳을 고친다</span></div>
-<div class="pane"><small>이제는</small><div class="flow down"><span class="node key">자바 클래스</span><i class="ar">↓</i><span class="node">테이블이 만들어진다</span></div><span class="big ok">클래스만 고치면 된다</span></div>
+<div class="pane good"><small>이제는</small><div class="flow down"><span class="node key">자바 클래스</span><i class="ar">↓</i><span class="node">테이블이 만들어진다</span></div><span class="big ok">클래스만 고치면 된다</span></div>
 </div>
 </figure>
 
@@ -133,7 +133,7 @@ public enum MemberRole {
 <figure class="fig">
 <div class="duo">
 <div class="pane"><small>직접 쓰면</small><div class="flow down"><span class="node">begin</span><i class="ar">↓</i><span class="node">회원 저장 + 이력 저장</span><i class="ar">↓</i><span class="node">commit 또는 rollback</span></div><span class="big bad">메서드 10개면 10번 쓴다</span></div>
-<div class="pane"><small>@Transactional</small><div class="flow"><span class="node key">회원 저장 + 이력 저장</span></div><span class="big ok">앞뒤는 Spring이 한다</span></div>
+<div class="pane good"><small>@Transactional</small><div class="flow"><span class="node key">회원 저장 + 이력 저장</span></div><span class="big ok">앞뒤는 Spring이 한다</span></div>
 </div>
 </figure>
 

@@ -26,7 +26,7 @@ look: new
 <div class="cards n3">
 <div class="card"><h4>웹 서버</h4><p>진열대 직원. 만들어 둔 HTML, 이미지를 <b>그대로</b> 건네준다.</p></div>
 <div class="card"><h4>서블릿</h4><p>레시피 한 장. 요청을 받아 결과를 만드는 <b>자바 클래스</b>다. 혼자서는 실행되지 않는다.</p></div>
-<div class="card"><h4>Tomcat</h4><p>주방. 서블릿을 보관하고, 주문이 오면 <b>실행</b>한다. 그래서 서블릿 컨테이너라고 부른다.</p></div>
+<div class="card pick"><h4>Tomcat</h4><p>주방. 서블릿을 보관하고, 주문이 오면 <b>실행</b>한다. 그래서 서블릿 컨테이너라고 부른다.</p></div>
 </div>
 </figure>
 

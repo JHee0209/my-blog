@@ -26,7 +26,7 @@ look: new
 
 <figure class="fig">
 <div class="duo">
-<div class="pane"><small>ArrayList: 번호 붙은 서랍장</small><div class="flow"><span class="node">0 김밥</span><span class="node">1 라면</span><span class="node">2 우동</span></div><ul class="chk"><li class="y">2번? 바로 2번 칸을 연다</li></ul></div>
+<div class="pane good"><small>ArrayList: 번호 붙은 서랍장</small><div class="flow"><span class="node">0 김밥</span><span class="node">1 라면</span><span class="node">2 우동</span></div><ul class="chk"><li class="y">2번? 바로 2번 칸을 연다</li></ul></div>
 <div class="pane"><small>LinkedList: 다음 위치가 적힌 쪽지</small><div class="flow"><span class="node">김밥</span><i class="ar">↔</i><span class="node">라면</span><i class="ar">↔</i><span class="node">우동</span></div><ul class="chk"><li class="y">2번? 첫 쪽지부터 따라간다</li></ul></div>
 </div>
 </figure>
@@ -64,7 +64,7 @@ look: new
 <figure class="fig">
 <div class="cards n2">
 <div class="card"><h4>왼쪽 List</h4><p><b>리모컨</b>. 누를 수 있는 버튼을 정한다. <code>add</code>, <code>get</code>, <code>remove</code></p></div>
-<div class="card"><h4>오른쪽 ArrayList</h4><p><b>TV</b>. 버튼을 누르면 실제로 일하는 쪽</p></div>
+<div class="card pick"><h4>오른쪽 ArrayList</h4><p><b>TV</b>. 버튼을 누르면 실제로 일하는 쪽</p></div>
 </div>
 </figure>
 

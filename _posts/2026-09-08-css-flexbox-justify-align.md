@@ -13,112 +13,96 @@ snippet: |
     justify-content: center;
     align-items: center;
   }
+look: new
 ---
 
-flex에서 justify-content와 align-items를 언제 써야 할지 헷갈렸는데, 알고 보니 둘이 정렬하는 축이 다르다는 게 핵심이었다.
+가운데로 보내고 싶은데 `justify-content`를 써야 할지 `align-items`를 써야 할지 매번 찍어서 맞혔다. 기준은 하나였다. **지금 줄이 어느 방향인가.**
 
-## 이게 없으면 뭐가 불편할까
+<dl class="gist">
+<div><dt>왜 쓰나</dt><dd><code>block</code>과 <code>inline</code>만으로는 옆으로 나란히 두거나 가운데로 보내기가 어렵다.</dd></div>
+<div><dt>어떻게 쓰나</dt><dd>부모에 <code>display: flex</code>를 주고, 부모에서 정렬을 정한다.</dd></div>
+<div><dt>뭐가 다른가</dt><dd><code>justify-content</code>는 <b>줄이 가는 방향</b>, <code>align-items</code>는 그 <b>반대 방향</b>을 맡는다.</dd></div>
+</dl>
 
-지금까지 배운 block, inline만으로는 요소들을 가로로 나란히 놓거나 화면 가운데로 정렬하는 게 번거로웠다. `display: flex`를 쓰면 컨테이너 안의 요소들을 한 방향으로 줄 세우고, 남는 공간을 자동으로 배분할 수 있다.
+## 두 개의 방향
 
-문제는 정렬을 담당하는 속성이 `justify-content`와 `align-items` 두 개로 나뉘어 있다는 거였다. 둘 다 이름에 "정렬"이 들어가 있어서, 언제 뭘 써야 하는지 기준이 없으면 그냥 아무거나 써보고 되는 쪽을 쓰게 된다.
-
-## 한 문장으로 말하면
-
-flex는 컨테이너 안 요소들을 한 방향으로 정렬하는 레이아웃 방식이고, 그 방향을 기준으로 "주축"과 "교차축"이라는 두 개의 축이 생긴다.
-
-정확히는, `display: flex`를 준 요소(컨테이너) 안에서 `flex-direction`이 정한 방향이 **주축(main axis)**이 되고, 그와 수직인 방향이 **교차축(cross axis)**이 된다. `justify-content`는 주축을 따라 요소를 정렬하고, `align-items`는 교차축을 따라 정렬한다.
-
-컨테이너를 책장이라고 하면 이해하기 쉽다. `flex-direction`은 책을 눕혀서 꽂을지 세로로 꽂을지 정하는 것과 같다. `justify-content`는 책이 나열된 긴 방향으로 책 사이 간격을 조절하는 것이고, `align-items`는 그와 수직인 짧은 방향으로 책 위치를 맞추는 것이다. 다만 실제 책장은 책을 눕히든 세우든 책장 모양 자체는 안 바뀌지만, flex는 `flex-direction`을 바꾸면 주축과 교차축이 서로 자리를 바꾼다는 점이 다르다.
-
-## 직접 해보기
-
-아래는 이해를 위해 직접 만들어본 예시 코드다.
-
-```html
-<div class="container">
-  <div class="box">1</div>
-  <div class="box">2</div>
-  <div class="box">3</div>
+<figure class="fig">
+<div class="duo">
+<div class="pane"><small>flex-direction: row</small><div style="display:flex;justify-content:center;align-items:center;gap:.35rem;height:130px;background:#eef0f6;border-radius:10px"><b style="padding:.4rem .7rem;background:#bfe3f2;border-radius:6px">1</b><b style="padding:.4rem .7rem;background:#bfe3f2;border-radius:6px">2</b><b style="padding:.4rem .7rem;background:#bfe3f2;border-radius:6px">3</b></div><ul class="chk"><li class="y"><code>justify-content</code> ↔ 가로</li><li class="y"><code>align-items</code> ↕ 세로</li></ul></div>
+<div class="pane"><small>flex-direction: column</small><div style="display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.25rem;height:130px;background:#eef0f6;border-radius:10px"><b style="padding:.15rem .7rem;background:#f6cfd9;border-radius:6px">1</b><b style="padding:.15rem .7rem;background:#f6cfd9;border-radius:6px">2</b><b style="padding:.15rem .7rem;background:#f6cfd9;border-radius:6px">3</b></div><ul class="chk"><li class="y"><code>justify-content</code> ↕ 세로</li><li class="y"><code>align-items</code> ↔ 가로</li></ul></div>
 </div>
-```
+<figcaption>방향을 바꾸면 두 속성의 역할도 바뀐다. "justify는 가로"라고 외우면 여기서 틀린다.</figcaption>
+</figure>
+
+줄이 가는 방향을 **주축**, 그 반대를 **교차축**이라고 부른다.
+
+<p class="code-file"><b>style.css</b> <span>한가운데에 두기</span></p>
 
 ```css
 .container {
   display: flex;
-  flex-direction: row;
   justify-content: center;
   align-items: center;
   height: 200px;
-  border: 1px solid gray;
 }
 ```
 
-결과: 박스 세 개가 가로 한 줄에 나란히 놓이고, `justify-content: center`가 그 줄을 컨테이너 가로 중앙에, `align-items: center`가 세로 중앙에 위치시킨다.
+<div class="note stuck"><b>align-items를 줬는데 그대로다</b><p>부모의 높이가 내용만큼이면 <b>움직일 자리가 없다</b>. 세로로 가운데에 두려면 부모에 높이가 있어야 한다. 정렬 속성을 자식이 아니라 <b>부모</b>에 적었는지도 본다.</p></div>
 
-이제 코드는 그대로 두고 `flex-direction`만 `column`으로 바꿔본다.
+## justify-content에는 뭐가 있을까?
 
-```css
-.container {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  height: 200px;
-  border: 1px solid gray;
-}
-```
+<figure class="fig">
+<div style="display:grid;gap:.7rem;text-align:left"><div><code>flex-start</code><div style="display:flex;justify-content:flex-start;gap:.3rem;background:#fff;padding:.3rem;border-radius:8px"><b style="padding:.2rem .7rem;background:#bfe3f2">1</b><b style="padding:.2rem .7rem;background:#bfe3f2">2</b><b style="padding:.2rem .7rem;background:#bfe3f2">3</b></div></div><div><code>center</code><div style="display:flex;justify-content:center;gap:.3rem;background:#fff;padding:.3rem;border-radius:8px"><b style="padding:.2rem .7rem;background:#bfe3f2">1</b><b style="padding:.2rem .7rem;background:#bfe3f2">2</b><b style="padding:.2rem .7rem;background:#bfe3f2">3</b></div></div><div><code>space-between</code><div style="display:flex;justify-content:space-between;background:#fff;padding:.3rem;border-radius:8px"><b style="padding:.2rem .7rem;background:#bfe3f2">1</b><b style="padding:.2rem .7rem;background:#bfe3f2">2</b><b style="padding:.2rem .7rem;background:#bfe3f2">3</b></div></div></div>
+<figcaption>로고는 왼쪽 끝, 메뉴는 오른쪽 끝에 둘 때는 <code>space-between</code>이 편하다.</figcaption>
+</figure>
 
-결과: 박스들이 세로로 쌓이고, `justify-content: center`는 이제 세로 방향 가운데 정렬을, `align-items: center`는 가로 방향 가운데 정렬을 담당한다. `justify-content`와 `align-items` 코드는 하나도 안 바꿨는데, 둘이 담당하는 방향이 서로 뒤바뀐다.
+## 자리가 모자라면? flex-wrap
 
-## 헷갈렸던 점
+폭 300px에 100px짜리 다섯 개를 넣었다.
 
-### justify-content vs align-items
+<figure class="fig">
+<div class="duo">
+<div class="pane"><small>nowrap (기본)</small><div style="display:flex;gap:2px"><b style="flex:1;background:#f6cfd9">1</b><b style="flex:1;background:#f6cfd9">2</b><b style="flex:1;background:#f6cfd9">3</b><b style="flex:1;background:#f6cfd9">4</b><b style="flex:1;background:#f6cfd9">5</b></div><ul class="chk"><li class="y">한 줄에 다 넣고 <b>찌그러뜨린다</b></li></ul></div>
+<div class="pane good"><small>wrap</small><div style="display:flex;flex-wrap:wrap;gap:2px"><b style="flex:0 0 32%;background:#bfe3f2">1</b><b style="flex:0 0 32%;background:#bfe3f2">2</b><b style="flex:0 0 32%;background:#bfe3f2">3</b><b style="flex:0 0 32%;background:#bfe3f2">4</b><b style="flex:0 0 32%;background:#bfe3f2">5</b></div><ul class="chk"><li class="y">다음 줄로 <b>넘긴다</b></li></ul></div>
+</div>
+</figure>
 
-처음엔 `justify-content`와 `align-items` 둘 다 "정렬"을 위한 속성이라, 아무거나 써도 비슷하게 동작할 줄 알았다. 실제로는 `flex-direction`이 정한 주축을 `justify-content`가, 나머지 한 방향인 교차축을 `align-items`가 담당한다는 규칙이 있었다.
+`wrap-reverse`는 넘어간 줄이 위로 쌓인다.
 
-| 속성 | 담당하는 축 | flex-direction: row일 때 | flex-direction: column일 때 |
-|------|-------------|--------------------------|------------------------------|
-| justify-content | 주축(main axis) | 가로 방향 정렬 | 세로 방향 정렬 |
-| align-items | 교차축(cross axis) | 세로 방향 정렬 | 가로 방향 정렬 |
+<div class="choose"><b>무엇을 쓸까</b><ul>
+<li><span>줄이 가는 방향으로 옮긴다</span><b><code>justify-content</code></b></li>
+<li><span>줄의 반대 방향으로 옮긴다</span><b><code>align-items</code></b></li>
+<li><span>사이 간격만 벌린다</span><b><code>gap</code></b></li>
+<li><span>화면이 좁아지면 다음 줄로 보낸다</span><b><code>flex-wrap: wrap</code></b></li>
+</ul></div>
 
-그래서 "언제 뭘 써야 하나"의 답은 이거였다. 방향을 먼저 정하는 게 아니라, 지금 `flex-direction`이 뭔지부터 확인한다. 그 방향(주축)을 조절하고 싶으면 `justify-content`, 그 수직 방향(교차축)을 조절하고 싶으면 `align-items`를 쓴다.
+<section class="recap">
+<h2>한 번에 정리하면</h2>
+<p>정렬하기 전에 <b><code>flex-direction</code>부터</b> 본다.</p>
+<ol>
+<li><span>어느 속성인지 헷갈린다</span><b>줄 방향이면 <code>justify</code>, 반대면 <code>align</code></b></li>
+<li><span>세로 가운데가 안 된다</span><b>부모에 높이가 있는지 본다</b></li>
+<li><span>상자가 찌그러진다</span><b><code>flex-wrap: wrap</code>으로 넘긴다</b></li>
+</ol>
+</section>
 
-### flex-wrap: nowrap, wrap, wrap-reverse
+<div class="quiz">
+<b>스스로 확인해 보기</b>
+<details><summary><span><code>flex-direction: column</code>에서 가로로 가운데에 두려면?</span></summary><p><code>align-items: center</code>다. 줄이 세로로 가니 가로는 반대 방향이다.</p></details>
+<details><summary><span>메뉴 다섯 개 사이를 10px씩 띄우려면?</span></summary><p>부모에 <code>gap: 10px</code>을 준다.</p></details>
+</div>
 
-아이템이 많아지면 컨테이너 폭을 넘어설 수 있다. `flex-wrap`은 이때 아이템을 다음 줄로 넘길지 말지를 정한다. 아래는 이해를 위해 직접 만들어본 예시 코드다.
+줄 하나가 아니라 가로와 세로를 함께 맞춰야 하면 [`grid`]({{ site.baseurl }}{% post_url 2026-09-08-css-grid-vs-flex %})를 쓴다.
 
-```css
-.container {
-  display: flex;
-  flex-wrap: nowrap; /* 기본값 */
-  width: 300px;
-  border: 1px solid gray;
-}
-.box {
-  width: 100px;
-  flex-shrink: 0;
-}
-```
-
-박스 다섯 개(각 100px)를 폭 300px짜리 컨테이너에 넣으면, `flex-wrap: nowrap`(기본값)에서는 줄을 바꾸지 않고 한 줄에 다 몰아넣는다. `flex-shrink: 0`으로 아이템이 줄어들지 못하게 했기 때문에, 컨테이너 밖으로 넘쳐버린다.
-
-`flex-wrap: wrap`으로 바꾸면 한 줄에 300px만큼(박스 3개)만 넣고, 나머지 2개는 다음 줄로 넘어간다. 처음에는 `wrap`과 `wrap-reverse`가 뭐가 다른지 헷갈렸는데, 아이템이 줄바꿈되는 것 자체는 둘 다 똑같다. 차이는 그 줄들이 쌓이는 방향이다. `wrap`은 줄을 위에서 아래로 쌓고, `wrap-reverse`는 반대로 아래에서 위로 쌓는다. 그래서 `wrap-reverse`를 쓰면, 원래 첫 줄이었던 아이템들이 화면 아래쪽에, 나중 줄이었던 아이템들이 위쪽에 나온다.
-
-| 값 | 한 줄에 안 들어갈 때 | 줄이 쌓이는 방향 |
-|----|----------------------|------------------|
-| nowrap (기본값) | 줄바꿈 안 함, 넘치거나 찌그러짐 | - |
-| wrap | 다음 줄로 넘김 | 위 → 아래 |
-| wrap-reverse | 다음 줄로 넘김 | 아래 → 위 |
-
-## 더 학습하면 좋은 개념
-
-- **flex-grow, flex-shrink, flex-basis** — 이번에 `flex-shrink: 0`을 예시에 써봤는데, 이 세 속성이 정확히 뭘 하는지는 아직 제대로 모른다. 아이템이 남는 공간을 어떻게 나눠 갖는지 이해하려면 필요하다.
-- **gap** — 아이템 사이 간격을 margin 없이 주는 속성. 지금은 정렬과 줄바꿈만 다뤘는데, 간격 조절까지 알아야 실제 레이아웃을 짤 수 있다.
-- **align-content** — `flex-wrap`으로 여러 줄이 생겼을 때, 그 줄들 전체를 컨테이너 안에서 어떻게 배치할지 정하는 속성이라고 들었다. `align-items`와 이름이 비슷해서 헷갈릴 것 같아 미리 짚어두고 싶다.
-- **CSS Grid** — flex는 한 방향 정렬에 강하지만, 가로세로를 동시에 짜야 하는 레이아웃에는 grid가 낫다고 한다. flex의 축 개념을 알고 나니 비교해서 배우면 좋을 것 같다.
-
-## 참고 자료
-
-- [Basic concepts of flexbox - CSS | MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout/Basic_concepts_of_flexbox)
-- [flex-wrap - CSS | MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/flex-wrap)
+<section class="after">
+<h2>더 학습하면 좋은 개념</h2>
+<ul>
+<li><b>flex-grow, flex-shrink, flex-basis</b>: 이번에 <code>flex-shrink: 0</code>을 예시에 써봤는데, 이 세 속성이 정확히 뭘 하는지는 아직 제대로 모른다. 아이템이 남는 공간을 어떻게 나눠 갖는지 이해하려면 필요하다.</li>
+<li><b>gap</b>: 아이템 사이 간격을 margin 없이 주는 속성. 지금은 정렬과 줄바꿈만 다뤘는데, 간격 조절까지 알아야 실제 레이아웃을 짤 수 있다.</li>
+</ul>
+<h2>참고 자료</h2>
+<ul>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout/Basic_concepts_of_flexbox">Basic concepts of flexbox - CSS | MDN</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/flex-wrap">flex-wrap - CSS | MDN</a></li>
+</ul>
+</section>

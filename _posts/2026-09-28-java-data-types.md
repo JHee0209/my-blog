@@ -63,7 +63,7 @@ boolean open = true;             // 참 또는 거짓
 1byte는 0과 1이 들어가는 자리 8개다. 나올 수 있는 모양은 2를 여덟 번 곱한 **256가지**다. 이것을 음수와 나눠 쓴다.
 
 <figure class="fig">
-<div class="flow"><span class="node off">128 ~ -1 <small>128가지</small></span><span class="node key">0 ~ 127 <small>128가지</small></span></div>
+<div class="flow"><span class="node"> -128 ~ -1 <small>128가지</small></span><span class="node key">0 ~ 127 <small>128가지</small></span></div>
 <figcaption>0도 한 자리를 쓴다. 그래서 양수 쪽은 128이 아니라 127에서 끝난다.</figcaption>
 </figure>
 

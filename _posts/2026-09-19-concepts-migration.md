@@ -25,7 +25,7 @@ look: new
 <figure class="fig">
 <div class="duo">
 <div class="pane"><small>콘솔에서 직접 고치면</small><div class="flow"><span class="node">내 DB <small>memo 있음</small></span><span class="node off">팀원 DB <small>memo 없음</small></span><span class="node off">배포 DB <small>memo 없음</small></span></div><span class="big bad">무엇을 바꿨는지 나만 안다</span></div>
-<div class="pane"><small>파일로 남기면</small><div class="flow down"><span class="node key">0012_machine_memo.sql</span><i class="ar">각자 적용 ↓</i><span class="node">내 DB</span><span class="node">팀원 DB</span><span class="node">배포 DB</span></div><span class="big ok">누가 적용해도 똑같은 구조가 된다</span></div>
+<div class="pane good"><small>파일로 남기면</small><div class="flow down"><span class="node key">0012_machine_memo.sql</span><i class="ar">각자 적용 ↓</i><span class="node">내 DB</span><span class="node">팀원 DB</span><span class="node">배포 DB</span></div><span class="big ok">누가 적용해도 똑같은 구조가 된다</span></div>
 </div>
 </figure>
 

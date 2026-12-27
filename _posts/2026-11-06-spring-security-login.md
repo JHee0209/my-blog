@@ -27,7 +27,7 @@ look: new
 <figure class="fig">
 <div class="cards n2">
 <div class="card"><h4>인증</h4><p>"당신은 <b>누구</b>인가요?" 공항에서 여권을 확인하는 것. 막히면 <b>로그인 화면</b>으로 간다.</p></div>
-<div class="card"><h4>인가</h4><p>"여기 <b>들어가도 되는</b> 사람인가요?" 탑승권으로 라운지에 들어갈 수 있는지 보는 것. 막히면 <b>403</b>이 나온다.</p></div>
+<div class="card pick"><h4>인가</h4><p>"여기 <b>들어가도 되는</b> 사람인가요?" 탑승권으로 라운지에 들어갈 수 있는지 보는 것. 막히면 <b>403</b>이 나온다.</p></div>
 </div>
 </figure>
 
@@ -49,7 +49,7 @@ look: new
 
 <figure class="fig">
 <div class="duo">
-<div class="pane"><small>세션: 서버가 적어 둔다</small><div class="flow"><span class="node">서버의 장부 <small>7번은 김철수</small></span><i class="ar">↔</i><span class="node">브라우저 <small>번호표 7</small></span></div><ul class="chk"><li class="y">번호표에는 이름이 없다</li><li class="y">장부에서 지우면 바로 로그아웃</li></ul></div>
+<div class="pane good"><small>세션: 서버가 적어 둔다</small><div class="flow"><span class="node">서버의 장부 <small>7번은 김철수</small></span><i class="ar">↔</i><span class="node">브라우저 <small>번호표 7</small></span></div><ul class="chk"><li class="y">번호표에는 이름이 없다</li><li class="y">장부에서 지우면 바로 로그아웃</li></ul></div>
 <div class="pane"><small>토큰: 사용자가 들고 다닌다</small><div class="flow"><span class="node">서버 <small>도장이 진짜인지만 본다</small></span><i class="ar">↔</i><span class="node">브라우저 <small>김철수라고 적힌 증명서</small></span></div><ul class="chk"><li class="y">서버는 아무것도 적어 두지 않는다</li><li class="y">유효 기간이 끝날 때까지 쓸 수 있다</li></ul></div>
 </div>
 </figure>

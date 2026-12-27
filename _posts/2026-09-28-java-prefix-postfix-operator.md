@@ -28,7 +28,7 @@ look: new
 <figure class="fig">
 <div class="duo">
 <div class="pane"><small>i++ 나중에 더한다</small><div class="flow down"><span class="node">3을 a에 준다</span><i class="ar">↓</i><span class="node">i를 4로</span></div><ul class="chk"><li class="y"><code>a</code>는 <b>3</b>, <code>i</code>는 4</li></ul></div>
-<div class="pane"><small>++i 먼저 더한다</small><div class="flow down"><span class="node">i를 4로</span><i class="ar">↓</i><span class="node key">4를 a에 준다</span></div><ul class="chk"><li class="y"><code>a</code>는 <b>4</b>, <code>i</code>는 4</li></ul></div>
+<div class="pane good"><small>++i 먼저 더한다</small><div class="flow down"><span class="node">i를 4로</span><i class="ar">↓</i><span class="node key">4를 a에 준다</span></div><ul class="chk"><li class="y"><code>a</code>는 <b>4</b>, <code>i</code>는 4</li></ul></div>
 </div>
 <figcaption><code>i</code>는 똑같이 4가 된다. 다른 것은 <code>a</code>가 받은 값이다.</figcaption>
 </figure>

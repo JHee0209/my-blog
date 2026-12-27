@@ -108,7 +108,7 @@ public String nullHandler(Model model, NullPointerException e) {
 <figure class="fig">
 <div class="duo">
 <div class="pane"><small>@ExceptionHandler만</small><div class="flow"><span class="node">컨트롤러 A <small>처리 메서드 있음</small></span></div><div class="flow"><span class="node off">컨트롤러 B <small>영어 에러 화면</small></span></div><span class="big bad">클래스마다 넣어야 한다</span></div>
-<div class="pane"><small>@ControllerAdvice에 모으면</small><div class="flow down"><span class="node">컨트롤러 A</span><span class="node">컨트롤러 B</span><i class="ar">↓</i><span class="node key">GlobalExceptionHandler <small>모두 여기서 처리</small></span></div><span class="big ok">한 번만 만든다</span></div>
+<div class="pane good"><small>@ControllerAdvice에 모으면</small><div class="flow down"><span class="node">컨트롤러 A</span><span class="node">컨트롤러 B</span><i class="ar">↓</i><span class="node key">GlobalExceptionHandler <small>모두 여기서 처리</small></span></div><span class="big ok">한 번만 만든다</span></div>
 </div>
 <figcaption>둘 다 있으면 같은 클래스 안에 있는 것이 먼저다. 반마다 담임 선생님이 있고, 학교에 보건실이 하나 있는 것과 같다.</figcaption>
 </figure>

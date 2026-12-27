@@ -5,142 +5,94 @@ date: 2026-08-31
 categories: [개념]
 area: git
 tags: [git, github]
+snippet: |
+  git clone 주소
+  git checkout -b new-feature
+  git merge new-feature
+  git pull
+look: new
 ---
 
-이번 주에는 나만의 폴더를 **버전 관리가 되는 저장소**로 만들고,
-바꾼 내용을 기록하고, GitHub에 올리고 받아오는 법까지 배웠다.
-배운 순서대로 하나씩 정리해본다.
+명령어를 하나씩 외웠더니 금방 섞였다. **파일이 어디에서 어디로 가는지**를 그려 놓고 보니 명령어가 화살표 하나로 보였다.
 
-## 전체 그림부터 보기
+<dl class="gist">
+<div><dt>왜 쓰나</dt><dd>언제 무엇을 바꿨는지 남기고, 되돌리고, 다른 사람과 합치기 위해서다.</dd></div>
+<div><dt>어떻게 쓰나</dt><dd>고치기 → <code>add</code> → <code>commit</code> → <code>push</code>. 남의 것은 <code>pull</code>로 받는다.</dd></div>
+<div><dt>뭐가 다른가</dt><dd><code>init</code>은 <b>새로 만들기</b>, <code>clone</code>은 <b>있는 것 가져오기</b>. <code>reset</code>은 기록을 <b>지우고</b>, <code>revert</code>는 취소했다는 기록을 <b>더한다</b>.</dd></div>
+</dl>
 
-Git은 파일이 이동하는 "공간"이 여러 개 있다고 생각하면 이해가 쉽다.
+## 네 곳을 오간다
 
-```mermaid
-flowchart LR
-    A[작업 폴더\n파일을 고치는 곳] -- 스테이징 --> B[Staging Area\n커밋할 것을 모아두는 곳]
-    B -- 커밋 --> C[Local Repository\n내 컴퓨터에 저장된 기록]
-    C -- push --> D[GitHub\nRemote Repository]
-    D -- pull --> C
+<figure class="fig">
+<div class="flow"><span class="node">작업 폴더 <small>고치는 곳</small></span><i class="ar">add →</i><span class="node">스테이징 <small>담아 둔 곳</small></span><i class="ar">commit →</i><span class="node key">내 저장소 <small>내 컴퓨터의 기록</small></span><i class="ar">push →</i><span class="node key">GitHub <small>모두의 기록</small></span></div>
+<div class="flow"><span class="node">GitHub</span><i class="ar">pull →</i><span class="node">내 저장소 + 작업 폴더</span></div>
+<figcaption>지금 파일이 어디에 있고 어디로 보내고 싶은지만 알면 명령어가 정해진다.</figcaption>
+</figure>
+
+왜 담는 단계가 따로 있는지는 [add, commit, push 글]({{ site.baseurl }}{% post_url 2026-08-28-git-github %})에 적었다.
+
+## 저장소는 어떻게 시작할까?
+
+<div class="choose"><b>처음에 칠 명령</b><ul>
+<li><span>내 폴더를 처음으로 관리하기 시작한다</span><b><code>git init</code></b></li>
+<li><span>GitHub에 이미 있는 것을 가져온다</span><b><code>git clone 주소</code></b></li>
+</ul></div>
+
+`clone`은 파일만 받는 것이 아니라 **지금까지의 기록**까지 받는다. GitHub과도 이미 이어져 있어서 바로 `push`할 수 있다.
+
+## 원래 코드를 안 건드리고 시험해 보려면?
+
+**브랜치**를 만든다. 원래 줄기에서 갈라져 나온 다른 줄기다. 망쳐도 `main`은 그대로다.
+
+<figure class="fig">
+<div class="duo">
+<div class="pane"><small>갈라져서 작업한다</small><div class="flow"><span class="node">main</span><i class="ar">→</i><span class="node">기록 1</span><i class="ar">→</i><span class="node">기록 2</span></div><div class="flow"><span class="node key">new-feature</span><i class="ar">→</i><span class="node">기록 2</span><i class="ar">→</i><span class="node">작업 1</span><i class="ar">→</i><span class="node">작업 2</span></div></div>
+<div class="pane good"><small>끝나면 합친다</small><div class="flow down"><span class="node">main <small>작업 1, 2가 들어왔다</small></span><i class="ar">↓</i><span class="node key">merge 완료</span></div></div>
+</div>
+</figure>
+
+<p class="code-file"><b>터미널</b></p>
+
+```bash
+git checkout -b new-feature    # 만들고 바로 옮겨 간다
+# … 고치고 add, commit …
+git checkout main              # 돌아와서
+git merge new-feature          # 합친다
 ```
 
-이 그림 하나만 기억해도 오늘 배운 명령어가 어디서 쓰이는지 헷갈리지 않는다.
+<div class="note stuck"><b>merge는 받을 쪽에서 한다</b><p><code>new-feature</code>에 있는 채로 <code>git merge main</code>을 하면 거꾸로다. <b>합쳐질 곳으로 먼저 옮긴 뒤</b> 가져올 브랜치 이름을 적는다. 같은 줄을 서로 다르게 고쳤다면 <a href="{{ site.baseurl }}{% post_url 2026-08-31-branch-merge-conflict-solve %}">충돌</a>이 난다.</p></div>
 
-## 1. 저장소 만들기
+## 잘못 기록했다면?
 
-저장소(Repository)는 "이 폴더의 변경 기록을 관리하겠다"고 Git에게 알려주는 것이다.
-새로 시작할 때와, 이미 있는 저장소를 가져올 때 쓰는 명령이 다르다.
+<figure class="fig">
+<div class="duo">
+<div class="pane"><small>reset: 지운다</small><div class="flow"><span class="node">1</span><i class="ar">→</i><span class="node">2</span><i class="ar">→</i><span class="node off">3 <small>사라진다</small></span></div><ul class="chk"><li class="y">처음부터 없던 일처럼 된다</li></ul></div>
+<div class="pane good"><small>revert: 취소를 더한다</small><div class="flow"><span class="node">1</span><i class="ar">→</i><span class="node">2</span><i class="ar">→</i><span class="node">3</span><i class="ar">→</i><span class="node key">3을 취소</span></div><ul class="chk"><li class="y">기록은 남고 내용만 되돌아간다</li></ul></div>
+</div>
+</figure>
 
-| 명령어 | 언제 쓰나 |
-|---|---|
-| `git init` | 지금 폴더를 새로운 저장소로 처음 만들고 싶을 때 |
-| `git clone [주소]` | GitHub에 이미 있는 저장소를 내 컴퓨터로 통째로 가져오고 싶을 때 |
+<div class="choose"><b>어떻게 되돌릴까</b><ul>
+<li><span>아직 <code>push</code> 안 한 내 기록</span><b><code>git reset</code></b></li>
+<li><span>이미 <code>push</code>해서 남이 받았을 수 있다</span><b><code>git revert</code></b></li>
+</ul></div>
 
-## 2. 스테이징
+`push`한 기록을 `reset`으로 지우면 받아 간 사람의 기록과 어긋난다.
 
-파일을 고쳤다고 바로 기록(커밋)되는 것은 아니다.
-그중에서 **이번 기록에 담을 것만 골라두는 단계**가 스테이징이다.
+<div class="note"><b>reset --hard는 조심한다</b><p><code>git reset HEAD~1</code>은 기록만 되돌리고 고친 내용은 폴더에 남긴다. 뒤에 <code>--hard</code>를 붙이면 <b>고친 내용까지</b> 사라진다.</p></div>
 
-| 명령어 | 언제 쓰나 |
-|---|---|
-| `git add [파일명]` | 고친 파일 중 이번 커밋에 포함시킬 것을 고르고 싶을 때 |
-| `git add .` | 고친 파일을 전부 한 번에 담고 싶을 때 |
+<section class="recap">
+<h2>한 번에 정리하면</h2>
+<p>명령어는 <b>어디에서 어디로</b> 옮기는지를 정한다.</p>
+<ol>
+<li><span>내 기록을 모두에게 보낸다</span><b><code>git push</code></b></li>
+<li><span>모두의 기록을 받는다</span><b><code>git pull</code></b></li>
+<li><span>원래 코드가 망가질까 걱정된다</span><b>브랜치를 만든다</b></li>
+<li><span>이미 올린 것을 취소한다</span><b><code>git revert</code></b></li>
+</ol>
+</section>
 
-## 3. Local Repository
-
-Local Repository는 **내 컴퓨터 안에만 있는 저장 기록 창고**다.
-아직 GitHub에 올리기 전이라도, 커밋을 하면 이 창고 안에 기록이 남는다.
-
-- 인터넷이 연결되어 있지 않아도 커밋하고 기록을 남길 수 있다.
-- push를 하기 전까지는 이 기록이 나만 볼 수 있는 상태다.
-
-## 4. 커밋
-
-스테이징에 담아둔 것을 **한 덩어리의 기록**으로 남기는 것이 커밋이다.
-
-| 명령어 | 언제 쓰나 |
-|---|---|
-| `git commit -m "메시지"` | 스테이징에 담은 내용을 하나의 기록으로 남기고 싶을 때 |
-
-메시지를 남기는 이유는, 나중에 기록을 봤을 때 "이때 무엇을 왜 바꿨는지" 알아보기 위해서다.
-
-## 5. 브랜치
-
-브랜치는 **원래 기록 줄기에서 갈라져 나온 또 다른 줄기**다.
-새로운 기능을 시도해보고 싶을 때, 원래 기록을 건드리지 않고 따로 작업할 수 있다.
-
-```mermaid
-gitGraph
-    commit id: "main 기록1"
-    commit id: "main 기록2"
-    branch new-feature
-    commit id: "새 기능 작업1"
-    commit id: "새 기능 작업2"
-    checkout main
-    merge new-feature
-```
-
-| 명령어 | 언제 쓰나 |
-|---|---|
-| `git branch [이름]` | 새로운 갈래(브랜치)를 만들고 싶을 때 |
-| `git checkout [이름]` | 만들어둔 브랜치로 옮겨가고 싶을 때 |
-| `git checkout -b [이름]` | 브랜치를 만들면서 바로 그 브랜치로 옮겨가고 싶을 때 |
-
-## 6. push
-
-push는 **내 Local Repository의 기록을 GitHub로 올리는 것**이다.
-
-| 명령어 | 언제 쓰나 |
-|---|---|
-| `git push` | 내 컴퓨터에만 있던 커밋 기록을 GitHub에도 반영하고 싶을 때 |
-
-## 7. pull
-
-pull은 push의 반대다. **GitHub에 있는 기록을 내 컴퓨터로 받아오는 것**이다.
-
-| 명령어 | 언제 쓰나 |
-|---|---|
-| `git pull` | 다른 곳(다른 컴퓨터, 팀원)이 GitHub에 올린 최신 기록을 내 컴퓨터로 가져오고 싶을 때 |
-
-```mermaid
-flowchart LR
-    Me[내 컴퓨터\nLocal Repository] -- push: 내 기록을 올린다 --> GitHub[(GitHub)]
-    GitHub -- pull: 최신 기록을 받는다 --> Me
-```
-
-## 8. merge
-
-merge는 **갈라졌던 브랜치를 다시 하나로 합치는 것**이다.
-5번에서 만든 브랜치에서 작업을 끝냈다면, 원래 브랜치로 돌아와 merge로 합친다.
-
-| 명령어 | 언제 쓰나 |
-|---|---|
-| `git merge [브랜치이름]` | 다른 브랜치에서 작업한 내용을 지금 브랜치로 합치고 싶을 때 |
-
-## 9. 되돌리기
-
-기록을 잘못 남겼거나, 고친 내용을 없던 일로 하고 싶을 때 되돌리기를 쓴다.
-
-| 명령어 | 언제 쓰나 |
-|---|---|
-| `git reset [커밋]` | 잘못 남긴 커밋을 이전 상태로 되돌리고 싶을 때 |
-| `git revert [커밋]` | 이전 커밋은 그대로 두고, 그 내용을 취소하는 새 커밋을 남기고 싶을 때 |
-
-두 명령의 차이는, `reset`은 기록 자체를 지우고 되돌아가는 것이고
-`revert`는 기록은 남긴 채로 "취소했다"는 기록을 새로 추가하는 것이다.
-
-## 이번 주 정리
-
-```mermaid
-flowchart TD
-    A[git init / git clone\n저장소 만들기] --> B[git add\n스테이징]
-    B --> C[Local Repository]
-    C --> D[git commit\n커밋]
-    D --> E[git branch / git checkout -b\n브랜치]
-    E --> F[git merge\n합치기]
-    F --> G[git push\n올리기]
-    G --> H[git pull\n받아오기]
-    D -.잘못됐을 때.-> I[git reset / git revert\n되돌리기]
-```
-
-전체 흐름은 결국 **"고치기 → 고른다 → 기록한다 → 나눠서 작업한다 → 합친다 → 올리고 받는다"**로 이어진다.
-막히면 이 순서를 다시 떠올려보면 될 것 같다.
+<div class="quiz">
+<b>스스로 확인해 보기</b>
+<details><summary><span>팀원의 저장소를 처음 받을 때는 <code>init</code>일까 <code>clone</code>일까?</span></summary><p><code>clone</code>이다. 이미 있는 저장소를 기록까지 가져온다.</p></details>
+<details><summary><span>어제 <code>push</code>한 커밋을 취소하려면?</span></summary><p><code>git revert</code>. 다른 사람이 이미 받았을 수 있어서 기록을 지우지 않는다.</p></details>
+</div>

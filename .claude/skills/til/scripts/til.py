@@ -50,7 +50,7 @@ def figbody(ls):
         if not l:continue
         if l.startswith('caption '):cap=inl(l[8:]);continue
         if l.startswith('pane') or l.startswith('tray') or l.startswith('card'):
-            close();w,_,t=l.partition(' ');k,_,g=w.partition('!');cls={'pane':'pane','tray':'tray','card':'card'}[k]
+            close();w,_,t=l.partition(' ');k=w.rstrip('!');g=w.endswith('!');cls={'pane':'pane','tray':'tray','card':'card'}[k]
             if g:cls+={'pane':' good','card':' pick','tray':''}[k]
             mode=k if k!='tray' else mode or 'tray'
             pane=f'<div class="{cls}">'+(f'<h4>{inl(t)}</h4>' if k=='card' else (f'<small>{inl(t)}</small>' if t else ''));continue
@@ -60,6 +60,7 @@ def figbody(ls):
         elif l.startswith('val'):
             w,t=l.split(' ',1);a=t.split('|');h=f'<div class="val{"" if "!" not in w else " "+w.split("!")[1]}"><small>{inl(a[0])}</small><b>{inl(a[1])}</b><small>{inl(a[2]) if len(a)>2 else ""}</small></div>';mode='vals'
         elif l=='->':h='<i class="ar">→</i>'
+        elif l.startswith('html '):h=l[5:]
         elif l[:2] in('o ','x '):h='\x01'+('<li class="y">' if l[0]=='o' else '<li>')+inl(l[2:])+'</li>\x02'
         elif l.startswith('['):h=flow(l)
         elif l.startswith('num '):

@@ -10,84 +10,86 @@ snippet: |
     테스트
   </span>
   → 아무 변화 없음, 에러도 없음
+look: new
 ---
 
-div와 span을 같이 써보면 레이아웃이 다르게 잡히는데, 그 차이가 display 속성에서 온다.
+`div`는 자꾸 아래로 쌓이고, `span`에 `width`를 줬더니 아무 일도 안 일어났다. 에러도 없었다.
 
-## 이게 없으면 뭐가 불편할까
+<dl class="gist">
+<div><dt>왜 알아야 하나</dt><dd>모르면 <b>크기가 안 먹는 이유</b>를 찾느라 헤맨다. CSS는 에러를 안 알려 준다.</dd></div>
+<div><dt>어떻게 쓰나</dt><dd><code>display: block</code>, <code>inline</code>, <code>inline-block</code> 중에서 고른다.</dd></div>
+<div><dt>뭐가 다른가</dt><dd><code>block</code>은 <b>한 줄을 통째로</b>, <code>inline</code>은 <b>글자만큼만</b> 차지한다. <code>inline</code>에는 너비와 높이가 안 먹는다.</dd></div>
+</dl>
 
-div로 박스 두 개를 나란히 만들려고 했는데 자꾸 위아래로 쌓인다. 반대로 span 두 개는 붙여 쓰려 하지 않아도 알아서 한 줄에 나온다.
+## 한 줄을 다 쓰느냐, 글자만큼 쓰느냐
 
-여기서 더 헷갈리는 건, span에 크기를 정해주고 싶어서 `width`를 줬는데 아무 일도 안 일어나는 경우다. 에러 메시지도 없이 그냥 무시된다. 이걸 이해하려면 div와 span이 애초에 다른 방식으로 화면에 배치된다는 것부터 알아야 한다.
+<figure class="fig">
+<div class="duo">
+<div class="pane"><small>div (block)</small><div style="text-align:left"><div style="background:#bfe3f2;padding:.3rem .6rem;margin-bottom:.3rem">첫 번째</div><div style="background:#f6cfd9;padding:.3rem .6rem">두 번째</div></div><ul class="chk"><li class="y">한 줄을 다 차지해서 아래로 쌓인다</li></ul></div>
+<div class="pane"><small>span (inline)</small><div style="text-align:left"><span style="background:#bfe3f2;padding:0 .4rem">첫 번째</span> <span style="background:#f6cfd9;padding:0 .4rem">두 번째</span></div><ul class="chk"><li class="y">글자만큼만 써서 옆에 붙는다</li></ul></div>
+</div>
+</figure>
 
-## 한 문장으로 말하면
+`div`, `p`, `h1`은 처음부터 `block`이고 `span`, `a`, `strong`은 `inline`이다. `block`은 문단, `inline`은 문장 속 형광펜이라고 생각하면 쉽다.
 
-div와 span의 차이는, 화면에서 한 줄을 통째로 차지하느냐 아니면 글자 크기만큼만 차지하느냐다.
+## width가 왜 안 먹을까?
 
-정확히는 `display` 속성 값이 다르기 때문이다. div는 기본값이 `block`이고, span은 기본값이 `inline`이다.
+세 상자에 똑같이 `width: 160px; height: 48px`를 줬다.
 
-- **block**: 한 줄을 다 차지한다. 그래서 block 요소를 연달아 쓰면 항상 다음 줄로 넘어간다.
-- **inline**: 내용(글자)만큼만 차지한다. 그래서 inline 요소를 연달아 쓰면 같은 줄에 나란히 붙는다.
+<figure class="fig">
+<div style="display:grid;gap:.9rem;text-align:left"><div><small>inline</small><br><span style="width:160px;height:48px;background:#f6cfd9">테스트</span></div><div><small>inline-block</small><br><span style="display:inline-block;width:160px;height:48px;background:#bfe3f2">테스트</span></div><div><small>block</small><br><span style="display:block;width:160px;height:48px;background:#cfe8c9">테스트</span></div></div>
+<figcaption>맨 위 <code>inline</code>만 크기가 안 바뀌었다. 고장이 아니라 원래 그렇게 정해져 있다.</figcaption>
+</figure>
 
-block은 편지지에 문단을 쓰는 것과 비슷하다. 문단을 쓰기 시작하면 그 줄은 통째로 그 문단 차지가 되고, 다음 문단은 항상 새 줄에서 시작한다. 다만 실제 편지지는 문단 사이에 자동으로 여백이 생기지만, block 요소는 `margin`을 따로 주지 않으면 바로 붙어버린다는 점이 다르다.
+`inline`은 글줄 속에 흐르는 **글자처럼** 다뤄진다. 글자 하나에 "너비 200px"을 정하지 않는 것과 비슷하다.
 
-inline은 문장 속에서 형광펜으로 칠한 단어와 비슷하다. 형광펜은 그 단어 글자 크기만큼만 칠해지고, 문장의 줄바꿈 흐름을 끊지 않는다. 다만 실제 형광펜은 칠하는 사람이 굵기를 마음대로 정할 수 있지만, inline 요소는 크기(`width`, `height`)를 줘도 반영되지 않는다는 점이 다르다.
+| | `block` | `inline` | `inline-block` |
+|---|---|---|---|
+| 옆에 나란히 | 안 된다 | 된다 | **된다** |
+| `width`, `height` | 된다 | **안 된다** | **된다** |
+| 위아래 `margin` | 된다 | 안 된다 | 된다 |
+| 좌우 `margin`, `padding` | 된다 | 된다 | 된다 |
 
-## 직접 해보기
+<p class="code-file"><b>style.css</b> <span>나란히 두면서 크기도 주기</span></p>
 
-div 두 개를 이렇게 써보면
-
-```html
-<div style="background: skyblue;">첫 번째 div</div>
-<div style="background: pink;">두 번째 div</div>
+```css
+.badge {
+  display: inline-block;
+  width: 200px;
+}
 ```
 
-두 div가 위아래로 쌓여서 나온다. 각 div가 한 줄을 통째로 차지하기 때문이다.
+<div class="choose"><b>언제 무엇을 쓸까</b><ul>
+<li><span>문단, 카드처럼 덩어리를 쌓을 때</span><b><code>block</code></b></li>
+<li><span>문장 속 몇 글자만 꾸밀 때</span><b><code>inline</code></b></li>
+<li><span>글줄 안에 두면서 크기도 정할 때(배지, 작은 버튼)</span><b><code>inline-block</code></b></li>
+<li><span>여러 개를 고르게 줄 세울 때</span><b><a href="{{ site.baseurl }}{% post_url 2026-09-08-css-flexbox-justify-align %}"><code>flex</code></a></b></li>
+</ul></div>
 
-같은 걸 span으로 바꾸면
+<section class="recap">
+<h2>한 번에 정리하면</h2>
+<p>크기가 안 먹으면 <b><code>display</code>부터</b> 본다.</p>
+<ol>
+<li><span><code>div</code>가 자꾸 아래로 간다</span><b><code>block</code>이라 한 줄을 다 쓴다</b></li>
+<li><span><code>span</code>에 <code>width</code>가 안 먹는다</span><b><code>inline-block</code>으로 바꾼다</b></li>
+</ol>
+</section>
 
-```html
-<span style="background: skyblue;">첫 번째 span</span>
-<span style="background: pink;">두 번째 span</span>
-```
+<div class="quiz">
+<b>스스로 확인해 보기</b>
+<details><summary><span><code>a</code> 태그로 만든 버튼에 <code>height: 50px</code>을 줬는데 그대로다. 왜일까?</span></summary><p><code>a</code>는 <code>inline</code>이라 높이가 안 먹는다. <code>inline-block</code>으로 바꾼다.</p></details>
+<details><summary><span><code>div</code>에 <code>width: 100px</code>을 주면 옆에 다른 <code>div</code>가 올까?</span></summary><p>안 온다. 너비를 줄여도 줄은 통째로 차지한다.</p></details>
+</div>
 
-두 span이 나란히 한 줄에 붙어서 나온다. 각 span이 글자 크기만큼만 차지하기 때문이다.
-
-## 헷갈렸던 점
-
-직접 써본 코드는 이거였다.
-
-```html
-<span style="width: 200px">테스트</span>
-```
-
-기대한 건 span의 너비가 200px로 늘어나는 거였는데, 실제로는 아무 변화가 없었다. 에러도 안 뜨길래 처음엔 코드가 잘못된 줄 알았다.
-
-찾아보니 이건 오류가 아니라 명세에 정의된 동작이었다. MDN의 `width` 속성 문서에는 이 속성이 적용되는 대상이 다음과 같이 나와 있다.
-
-> all elements but non-replaced inline elements, table rows, and row groups
-
-풀어 쓰면 "non-replaced inline element"(내용이 텍스트로만 채워지는 inline 요소, 예: span)에는 `width`가 적용되지 않는다는 뜻이다. `height`, 그리고 위아래 `margin`도 마찬가지로 적용되지 않는다.
-
-왜 이렇게 정해졌는지까지는 명세에서 명확한 이유를 찾지 못했다. 지금 이해한 수준에서는 "inline 요소는 줄(line) 안에 흐르는 내용으로 취급되기 때문에, 박스 크기를 직접 정하는 개념 자체가 없다" 정도로 알아두려 한다. 이 부분은 더 정확히 알게 되면 글을 보강할 것이다.
-
-| 구분 | block (예: div) | inline (예: span) |
-|------|------------------|---------------------|
-| 줄바꿈 | 항상 새 줄에서 시작 | 다른 요소와 한 줄에 나란히 |
-| width, height | 적용됨 | 적용 안 됨 |
-| 위아래 margin | 적용됨 | 적용 안 됨 |
-| 좌우 margin, padding | 적용됨 | 적용됨 |
-
-span에 크기를 꼭 줘야 한다면 `display: inline-block`으로 바꾸면 된다는 것까지 알았다.
-
-## 더 학습하면 좋은 개념
-
-- **inline-block** — span처럼 한 줄에 붙어 있으면서도 width, height를 적용하고 싶을 때 쓰는 방법. width가 왜 안 먹혔는지 알았으니 다음은 이 문제를 해결하는 법을 배워야 한다.
-- **박스 모델(margin, border, padding, content)** — inline 요소에서 위아래 margin이 왜 무시되는지 정확히 이해하려면 박스 모델부터 알아야 한다.
-- **CSS Flexbox** — block과 inline만으로는 요소를 원하는 위치에 배치하기 어렵다. 레이아웃을 자유롭게 짜려면 다음 단계로 필요하다.
-- **display: none과 visibility: hidden의 차이** — 둘 다 요소를 안 보이게 하지만 동작 방식이 완전히 다르다. display 속성을 배운 김에 헷갈리기 쉬운 개념이라 같이 짚어두면 좋다.
-
-## 참고 자료
-
-- [width - CSS: Cascading Style Sheets | MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/width)
-- [박스 모델 - Web 개발 학습하기 | MDN](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Box_model)
+<section class="after">
+<h2>더 학습하면 좋은 개념</h2>
+<ul>
+<li><b>inline-block</b>: span처럼 한 줄에 붙어 있으면서도 width, height를 적용하고 싶을 때 쓰는 방법. width가 왜 안 먹혔는지 알았으니 다음은 이 문제를 해결하는 법을 배워야 한다.</li>
+<li><b>박스 모델(margin, border, padding, content)</b>: inline 요소에서 위아래 margin이 왜 무시되는지 정확히 이해하려면 박스 모델부터 알아야 한다.</li>
+</ul>
+<h2>참고 자료</h2>
+<ul>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/width">width - CSS: Cascading Style Sheets | MDN</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Box_model">박스 모델 - Web 개발 학습하기 | MDN</a></li>
+</ul>
+</section>

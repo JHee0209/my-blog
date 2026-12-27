@@ -48,7 +48,7 @@ public void registerMember(MemberDTO member) {
 <figure class="fig">
 <div class="duo">
 <div class="pane"><small>쓰기 전</small><div class="flow"><span class="node">가입 <small>로그 + 시간 + 할 일</small></span></div><div class="flow"><span class="node">조회 <small>로그 + 시간 + 할 일</small></span></div><div class="flow"><span class="node">탈퇴 <small>로그 + 시간 + 할 일</small></span></div><span class="big bad">로그를 바꾸려면 모두 고친다</span></div>
-<div class="pane"><small>쓴 뒤</small><div class="flow down"><span class="node key">로그 담당</span><span class="node key">시간 담당</span><i class="ar">실행할 때 끼어든다 ↓</i><span class="node">가입 <small>할 일만</small></span><span class="node">조회 <small>할 일만</small></span><span class="node">탈퇴 <small>할 일만</small></span></div><span class="big ok">한 곳만 고치면 된다</span></div>
+<div class="pane good"><small>쓴 뒤</small><div class="flow down"><span class="node key">로그 담당</span><span class="node key">시간 담당</span><i class="ar">실행할 때 끼어든다 ↓</i><span class="node">가입 <small>할 일만</small></span><span class="node">조회 <small>할 일만</small></span><span class="node">탈퇴 <small>할 일만</small></span></div><span class="big ok">한 곳만 고치면 된다</span></div>
 </div>
 </figure>
 

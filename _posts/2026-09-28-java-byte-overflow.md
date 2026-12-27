@@ -33,7 +33,7 @@ System.out.println(bnum);    // -128
 12시 다음이 13시가 아니라 1시인 것과 비슷하다. 끝을 넘으면 **반대쪽 끝**으로 간다.
 
 <figure class="fig">
-<div class="flow"><span class="node">126</span><i class="ar">→</i><span class="node">127 <small>가장 큰 값</small></span><i class="ar">+1 →</i><span class="node key">-128 <small>가장 작은 값</small></span><i class="ar">→</i><span class="node off">127</span></div>
+<div class="flow"><span class="node">126</span><i class="ar">→</i><span class="node">127 <small>가장 큰 값</small></span><i class="ar">+1 →</i><span class="node key">-128 <small>가장 작은 값</small></span><i class="ar">→</i><span class="node"> -127</span></div>
 <figcaption>이것을 오버플로우라고 부른다. 거꾸로 -128에서 1을 빼면 127이 된다.</figcaption>
 </figure>
 
@@ -53,7 +53,7 @@ System.out.println(bnum);    // -128
 <figure class="fig">
 <div class="duo">
 <div class="pane"><small>bnum++</small><div class="flow down"><span class="node">127 + 1 = 128 <small>int로 계산</small></span><i class="ar">자바가 몰래 줄인다 ↓</i><span class="node key">-128</span></div><span class="big bad">에러 없이 틀린 값이 들어간다</span></div>
-<div class="pane"><small>bnum = bnum + 1</small><div class="flow down"><span class="node">127 + 1 = 128 <small>int로 계산</small></span><i class="ar x">↓</i><span class="node off">byte에 못 넣는다</span></div><span class="big ok">컴파일 에러로 알려 준다</span></div>
+<div class="pane good"><small>bnum = bnum + 1</small><div class="flow down"><span class="node">127 + 1 = 128 <small>int로 계산</small></span><i class="ar x">↓</i><span class="node off">byte에 못 넣는다</span></div><span class="big ok">컴파일 에러로 알려 준다</span></div>
 </div>
 </figure>
 

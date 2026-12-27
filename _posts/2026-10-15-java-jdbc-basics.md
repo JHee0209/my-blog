@@ -72,7 +72,7 @@ dependencies {
 <figure class="fig">
 <div class="duo">
 <div class="pane"><small>Statement</small><div class="flow"><span class="node">"… WHERE MENU_NAME = '" + 입력값 + "'"</span></div><span class="big bad">입력값이 <b>SQL 문장의 일부</b>가 된다</span></div>
-<div class="pane"><small>PreparedStatement</small><div class="flow"><span class="node">… WHERE MENU_NAME = ?</span><span class="node key">입력값</span></div><span class="big ok">입력값은 <b>값으로만</b> 들어간다</span></div>
+<div class="pane good"><small>PreparedStatement</small><div class="flow"><span class="node">… WHERE MENU_NAME = ?</span><span class="node key">입력값</span></div><span class="big ok">입력값은 <b>값으로만</b> 들어간다</span></div>
 </div>
 </figure>
 

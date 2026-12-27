@@ -32,7 +32,7 @@ look: new
 <figure class="fig">
 <div class="duo">
 <div class="pane"><small>서블릿</small><div class="flow"><span class="node">주소마다 클래스 하나</span></div><div class="flow"><span class="node">getParameter로 꺼낸다</span></div><div class="flow"><span class="node">parseInt로 숫자로 바꾼다</span></div><span class="big bad">입력칸이 10개면 10번 반복</span></div>
-<div class="pane"><small>Spring 컨트롤러</small><div class="flow"><span class="node key">주소마다 메서드 하나</span></div><div class="flow"><span class="node key">매개변수로 받으면 끝</span></div><span class="big ok">꺼내고 바꾸는 일은 Spring이 한다</span></div>
+<div class="pane good"><small>Spring 컨트롤러</small><div class="flow"><span class="node key">주소마다 메서드 하나</span></div><div class="flow"><span class="node key">매개변수로 받으면 끝</span></div><span class="big ok">꺼내고 바꾸는 일은 Spring이 한다</span></div>
 </div>
 </figure>
 
@@ -126,7 +126,7 @@ public class MethodController {
 <div class="cards n3">
 <div class="card"><h4>주소 안에 있다</h4><p><code>/order/detail/3</code>의 <code>3</code>. 어떤 주문인지 <b>콕 집을 때</b> 쓴다. <code>@PathVariable</code>로 받는다.</p></div>
 <div class="card"><h4>입력칸 몇 개</h4><p>수정할 이름과 가격. <b>값 하나에 매개변수 하나</b>씩 <code>@RequestParam</code>으로 받는다.</p></div>
-<div class="card"><h4>입력칸이 많다</h4><p>이름, 가격, 카테고리, 판매 상태. <b>객체 하나에 모아</b> <code>@ModelAttribute</code>로 받는다.</p></div>
+<div class="card pick"><h4>입력칸이 많다</h4><p>이름, 가격, 카테고리, 판매 상태. <b>객체 하나에 모아</b> <code>@ModelAttribute</code>로 받는다.</p></div>
 </div>
 </figure>
 

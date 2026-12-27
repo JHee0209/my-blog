@@ -161,7 +161,7 @@ public ModelAndView findByMenuPrice(
 <figure class="fig">
 <div class="duo">
 <div class="pane"><small>화면을 완성해서 보내면</small><div class="flow"><span class="node">메인 컨트롤러</span><i class="ar">→</i><span class="node">메뉴 + 주문 + 회원</span></div><span class="big bad">한 컨트롤러가 모두 알아야 한다</span></div>
-<div class="pane"><small>데이터만 보내면</small><div class="flow"><span class="node key">화면</span><i class="ar">→</i><span class="node">메뉴 주소</span><span class="node">주문 주소</span><span class="node">회원 주소</span></div><span class="big ok">화면이 필요한 것을 각각 가져간다</span></div>
+<div class="pane good"><small>데이터만 보내면</small><div class="flow"><span class="node key">화면</span><i class="ar">→</i><span class="node">메뉴 주소</span><span class="node">주문 주소</span><span class="node">회원 주소</span></div><span class="big ok">화면이 필요한 것을 각각 가져간다</span></div>
 </div>
 </figure>
 

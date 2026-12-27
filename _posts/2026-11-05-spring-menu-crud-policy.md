@@ -28,7 +28,7 @@ look: new
 <figure class="fig">
 <div class="duo">
 <div class="pane"><small>다 넣었을 때</small><div class="flow down"><span class="node">이름 중복 if</span><i class="ar">↓</i><span class="node">카테고리 확인</span><i class="ar">↓</i><span class="node">하위 분류 if</span><i class="ar">↓</i><span class="node">생성 · 저장</span></div><span class="big bad">할 일은 맨 아래 한 칸뿐이다</span><span class="big bad">이름 수정에도 중복 if를 복사한다</span></div>
-<div class="pane"><small>나눴을 때</small><div class="flow down"><span class="node key">정책에게 묻는다</span><i class="ar">↓</i><span class="node key">생성</span><i class="ar">↓</i><span class="node key">저장</span></div><span class="big ok">무엇을 하는 메서드인지 바로 보인다</span></div>
+<div class="pane good"><small>나눴을 때</small><div class="flow down"><span class="node key">정책에게 묻는다</span><i class="ar">↓</i><span class="node key">생성</span><i class="ar">↓</i><span class="node key">저장</span></div><span class="big ok">무엇을 하는 메서드인지 바로 보인다</span></div>
 </div>
 </figure>
 
@@ -54,7 +54,7 @@ public int registNewMenu(MenuDTO dto) {
 <div class="cards n3">
 <div class="card"><h4>들어온 값만 보면 안다</h4><p>이름이 비었나? 30자를 넘나? → <b>DTO</b>에 적고 <code>@Valid</code>로 검사</p></div>
 <div class="card"><h4>자기 상태를 보면 안다</h4><p>나는 판매 중인가? 나는 하위 분류인가? → <b>엔티티</b>의 메서드</p></div>
-<div class="card"><h4>DB를 봐야 안다</h4><p>같은 이름이 있나? 주문된 적이 있나? → <b>정책</b> 클래스</p></div>
+<div class="card pick"><h4>DB를 봐야 안다</h4><p>같은 이름이 있나? 주문된 적이 있나? → <b>정책</b> 클래스</p></div>
 </div>
 </figure>
 
@@ -133,7 +133,7 @@ public class MenuNamePolicy {
 <figure class="fig">
 <div class="duo">
 <div class="pane"><small>forward</small><div class="flow"><span class="node">주소는 그대로 /menu/regist</span></div><span class="big bad">새로고침하면 <b>또 등록</b>된다</span></div>
-<div class="pane"><small>redirect</small><div class="flow"><span class="node key">주소가 /menu/37로 바뀐다</span></div><span class="big ok">새로고침해도 <b>조회만</b> 다시 한다</span></div>
+<div class="pane good"><small>redirect</small><div class="flow"><span class="node key">주소가 /menu/37로 바뀐다</span></div><span class="big ok">새로고침해도 <b>조회만</b> 다시 한다</span></div>
 </div>
 <figcaption>데이터를 바꾼 뒤에는 redirect를 쓴다. 등록, 수정, 삭제 모두 같다.</figcaption>
 </figure>
@@ -160,7 +160,7 @@ JPA는 꺼낼 때의 모습을 기억해 두었다가 메서드가 끝날 때 �
 <figure class="fig">
 <div class="duo">
 <div class="pane"><small>주문 팀 코드를 바로 쓰면</small><div class="flow"><span class="node">메뉴 정책</span><i class="ar">→</i><span class="node">OrderRepository</span></div><span class="big bad">주문 팀이 바꾸면 우리 코드가 깨진다</span></div>
-<div class="pane"><small>인터페이스를 사이에 두면</small><div class="flow"><span class="node">메뉴 정책 <small>묻는다</small></span><i class="ar">→</i><span class="node key">질문만 적은 인터페이스</span><i class="ar">→</i><span class="node">주문 팀 코드 <small>답한다</small></span></div><span class="big ok">주문 팀이 안을 바꿔도 상관없다</span></div>
+<div class="pane good"><small>인터페이스를 사이에 두면</small><div class="flow"><span class="node">메뉴 정책 <small>묻는다</small></span><i class="ar">→</i><span class="node key">질문만 적은 인터페이스</span><i class="ar">→</i><span class="node">주문 팀 코드 <small>답한다</small></span></div><span class="big ok">주문 팀이 안을 바꿔도 상관없다</span></div>
 </div>
 </figure>
 

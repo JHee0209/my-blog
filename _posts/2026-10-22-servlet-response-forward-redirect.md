@@ -32,7 +32,7 @@ look: new
 <figure class="fig">
 <div class="duo">
 <div class="pane"><small>index.html을 열 때</small><div class="flow down"><span class="node">웹 서버</span><i class="ar">파일에 적힌 글자를 보낸다 ↓</i><span class="node">브라우저 <small>글자를 읽고 화면을 그린다</small></span></div><span class="big">미리 써 둔 글자</span></div>
-<div class="pane"><small>서블릿 주소를 열 때</small><div class="flow down"><span class="node key">서블릿</span><i class="ar">지금 만든 글자를 보낸다 ↓</i><span class="node">브라우저 <small>글자를 읽고 화면을 그린다</small></span></div><span class="big ok">방금 만든 글자</span></div>
+<div class="pane good"><small>서블릿 주소를 열 때</small><div class="flow down"><span class="node key">서블릿</span><i class="ar">지금 만든 글자를 보낸다 ↓</i><span class="node">브라우저 <small>글자를 읽고 화면을 그린다</small></span></div><span class="big ok">방금 만든 글자</span></div>
 </div>
 <figcaption>브라우저가 하는 일은 똑같다. 글자를 <b>미리 써 두었는지, 지금 만드는지</b>만 다르다.</figcaption>
 </figure>
@@ -48,7 +48,7 @@ look: new
 <figure class="fig">
 <div class="duo">
 <div class="pane"><small>System.out.println("안녕")</small><div class="flow"><span class="node">서블릿</span><i class="ar">→</i><span class="node off">서버 콘솔 <small>개발자만 본다</small></span></div><span class="big bad">브라우저에는 빈 화면</span></div>
-<div class="pane"><small>resp.getWriter().print("안녕")</small><div class="flow"><span class="node">서블릿</span><i class="ar">→</i><span class="node key">브라우저 <small>사용자가 본다</small></span></div><span class="big ok">화면에 "안녕"이 나온다</span></div>
+<div class="pane good"><small>resp.getWriter().print("안녕")</small><div class="flow"><span class="node">서블릿</span><i class="ar">→</i><span class="node key">브라우저 <small>사용자가 본다</small></span></div><span class="big ok">화면에 "안녕"이 나온다</span></div>
 </div>
 </figure>
 

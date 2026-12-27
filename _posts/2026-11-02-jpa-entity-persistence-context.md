@@ -105,7 +105,7 @@ Menu menu = manager.find(Menu.class, 2);    // 기본키가 2인 Menu
 <figure class="fig">
 <div class="duo">
 <div class="pane"><small>JDBC</small><div class="flow down"><span class="node">1번째 조회 <small>new Menu()</small></span><i class="ar">↓</i><span class="node">2번째 조회 <small>new Menu()</small></span></div><span class="big bad"><code>menu1 == menu2</code>는 <code>false</code></span></div>
-<div class="pane"><small>JPA</small><div class="flow down"><span class="node">1번째 조회 <small>DB에서 꺼내 작업대에</small></span><i class="ar">↓</i><span class="node key">2번째 조회 <small>작업대에 있는 것을 준다</small></span></div><span class="big ok"><code>menu1 == menu2</code>는 <code>true</code></span></div>
+<div class="pane good"><small>JPA</small><div class="flow down"><span class="node">1번째 조회 <small>DB에서 꺼내 작업대에</small></span><i class="ar">↓</i><span class="node key">2번째 조회 <small>작업대에 있는 것을 준다</small></span></div><span class="big ok"><code>menu1 == menu2</code>는 <code>true</code></span></div>
 </div>
 </figure>
 

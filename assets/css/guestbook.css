@@ -101,4 +101,4 @@
 }
 
 /* 방명록은 메뉴까지 화면 전체를 85%로 (다른 페이지는 site.css의 90%). 휴대폰은 원래 크기 */
-@media (min-width: 721px) { :root { zoom: .85; } }
+@media (min-width: 721px) { :root { zoom: .8; } }

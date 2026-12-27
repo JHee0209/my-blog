@@ -245,3 +245,6 @@
   .stops a:hover .stop-ic { transform: none; }
   .item:hover img { transform: none; }
 }
+
+/* 화면 크기: Study Notes · 학습 흐름은 82% (PC 화면만) */
+@media (min-width: 1025px) { :root { zoom: .82; } }

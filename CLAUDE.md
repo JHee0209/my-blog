@@ -2,7 +2,7 @@
 
 이 블로그의 글을 쓰거나 다듬을 때 지키는 규칙이다.
 
-글쓰기 절차와 템플릿은 `/note`, `/trouble` 스킬에 있다. 이 문서는 **어떤 글인지**와 **어떻게 써야 하는지**만 다룬다.
+글쓰기 절차, 글의 뼈대, 그림과 상자 쓰는 법은 `/til` 스킬(`.claude/skills/til/`)에 있다. `/note`와 `/trouble`도 이 모양을 따른다. 이 문서는 **어떤 글인지**와 **어떻게 써야 하는지**만 다룬다.
 
 ---
 
@@ -222,6 +222,7 @@ snippet: |
 | `area` | 필수 | 큰 영역. `_data/blog_areas.yml`의 `id` 중 하나 (`java` · `spring` · `jpa` · `web` · `database` · `css` · `git`). Study Notes에서 이 값으로 글을 묶는다. 새 영역이 필요하면 그 파일에 먼저 추가한다 (`label` · `palette` · `icon`도 함께) |
 | `tags` | 권장 | 3개 내외. 대소문자를 매번 같게 (`Git`과 `git`을 섞지 않는다) |
 | `snippet` | 필수 | 모든 글에 넣는다 |
+| `look` | 새 글 필수 | `new`. 새 글 디자인(`assets/css/note.css`)을 쓴다. `/til`의 `til.py`가 자동으로 넣는다 |
 
 주의:
 

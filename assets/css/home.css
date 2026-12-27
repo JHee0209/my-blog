@@ -86,37 +86,17 @@
 }
 .zh-home .fronthead a { font-size: 14px; color: #6252d9; }
 
-.entry6 {
-  display: block;
-  position: relative;
-  padding: 24px 36px 24px 0;
-  border-bottom: 1px solid #eaeaf2;
-}
-.meta6 { display: flex; align-items: center; gap: 14px; font-size: 13px; }
-.meta6 b { font-weight: 700; }
-.meta6 time { color: #828292; }
-.entry6 h3 {
-  margin: 9px 0;
-  font-size: 21px;
-  font-weight: 700;
-  letter-spacing: -.85px;
-  word-break: keep-all;
-}
-.entry6 p {
-  font-size: 15px;
-  line-height: 1.65;
-  color: #64647a;
-  word-break: keep-all;
-}
-.entry6 i {
-  position: absolute;
-  top: 46%;
-  right: 4px;
-  font: 20px Arial, sans-serif;
-  font-style: normal;
-  color: #8c8ba2;
-}
-.zh-home .entry6:hover h3 { color: #6251e5; }
+/* 날짜별 묶음: 왼쪽에 날짜, 오른쪽에 그날 쓴 글 */
+.day6 { display: grid; grid-template-columns: 108px minmax(0, 1fr); border-bottom: 1px solid #eaeaf2; }
+.day6[hidden] { display: none; }
+.day6-date { padding: 25px 0 0 4px; font-size: 17px; font-weight: 700; line-height: 1.4; letter-spacing: -.6px; }
+.day6-date small { display: block; margin-top: 1px; color: #828292; font-size: 13px; font-weight: 400; letter-spacing: 0; }
+.entry6 { display: block; padding: 24px 0; }
+.entry6 + .entry6 { border-top: 1px dashed #e4e2ee; }
+.area6 { font-size: 13px; font-weight: 700; }
+.entry6 h4 { margin: 6px 0 8px; font-size: 21px; font-weight: 700; line-height: 1.4; letter-spacing: -.85px; word-break: keep-all; }
+.entry6 p { font-size: 15px; line-height: 1.65; color: #64647a; word-break: keep-all; }
+.zh-home .entry6:hover h4 { color: #6251e5; }
 
 .zh-home .more-notes {
   display: inline-block;
@@ -253,7 +233,11 @@
   .front { width: 90%; margin-bottom: 30px; }
   .lower { display: block; padding-top: 30px; }
   .lower h2 { font-size: 21px; }
-  .entry6 h3 { font-size: 18px; }
+  .day6 { display: block; padding: 20px 0 6px; }
+  .day6-date { padding: 0; font-size: 15px; color: #59586b; }
+  .day6-date small { display: inline; margin-left: 6px; }
+  .entry6 { padding: 12px 0 16px; }
+  .entry6 h4 { font-size: 18px; }
   .entry6 p { font-size: 14px; }
   .hm-side { margin-top: 20px; }
   .card { padding: 18px; }

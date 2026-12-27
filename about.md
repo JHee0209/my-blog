@@ -28,7 +28,7 @@ description: 소개는 포트폴리오 사이트로 옮겼습니다.
   <h1>About<b>.</b></h1>
   <p>소개 페이지는 포트폴리오 사이트로 옮겼어요.<br>이 블로그에서는 공부한 내용을 기록합니다.</p>
   <div class="acts">
-    <a class="main" href="https://zoohiz.github.io/about/">포트폴리오 About 보기 ↗</a>
+    <a class="main" href="https://zoohiz.github.io/about/">포트폴리오 About 보기</a>
     <a class="sub" href="{{ '/blog/' | relative_url }}">Study Notes 보기 →</a>
   </div>
 </main>

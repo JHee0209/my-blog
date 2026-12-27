@@ -12,7 +12,7 @@ layout: default
         <p class="landlead">헷갈렸던 개념부터 직접 해결한 문제까지,<br>다시 찾아볼 수 있도록 정리합니다.</p>
         <div class="actions7">
           <a class="btn-main" href="{{ '/blog/' | relative_url }}">학습 노트 보기　→</a>
-          <a href="{{ '/guestbook/' | relative_url }}">방명록 남기기 ↗</a>
+          <a href="{{ '/guestbook/' | relative_url }}">방명록 남기기</a>
         </div>
       </div>
       <img class="desk7" src="{{ '/assets/images/study/home-notebook.svg' | relative_url }}" alt="" width="530" height="390">
@@ -27,19 +27,29 @@ layout: default
           {% if site.posts.size > 5 %}<a href="{{ '/blog/' | relative_url }}">전체 노트 보기 →</a>{% endif %}
         </div>
 
+        {% comment %} 최신 날짜부터, 같은 날 쓴 글끼리 묶어서 보여 준다 {% endcomment %}
         <div class="stream" id="stream">
+          {% assign open_day = "" %}{% assign day_no = 0 %}
           {% for post in site.posts %}
+          {% assign this_day = post.date | date: "%Y-%m-%d" %}
+          {% if this_day != open_day %}
+          {% if open_day != "" %}</div></section>{% endif %}
+          {% assign open_day = this_day %}{% assign day_no = day_no | plus: 1 %}
+          <section class="day6"{% if day_no > 5 %} hidden{% endif %}>
+            <h3 class="day6-date"><time datetime="{{ this_day }}">{{ post.date | date: "%-m월 %-d일" }}<small>{{ post.date | date: "%Y" }}</small></time></h3>
+            <div class="day6-list">
+          {% endif %}
           {% include note-meta.html post=post %}
-          <a class="entry6" href="{{ post.url | relative_url }}"{% if forloop.index > 5 %} hidden{% endif %}>
-            <div class="meta6"><b style="color: {{ nm_pal.text }};">{{ nm_label }}</b><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y.%m.%d" }}</time></div>
-            <h3>{{ post.title }}</h3>
+          <a class="entry6" href="{{ post.url | relative_url }}">
+            <b class="area6" style="color: {{ nm_pal.text }};">{{ nm_label }}</b>
+            <h4>{{ post.title }}</h4>
             <p>{% include note-summary.html post=post size=72 %}</p>
-            <i aria-hidden="true">↗</i>
           </a>
           {% endfor %}
+          {% if open_day != "" %}</div></section>{% endif %}
         </div>
 
-        {% if site.posts.size > 5 %}
+        {% if day_no > 5 %}
         <button type="button" class="more-notes" id="moreNotes" hidden>기록 더 보기　＋</button>
         {% endif %}
       </section>
@@ -52,8 +62,8 @@ layout: default
           </div>
           <p>개발을 공부하며 헷갈렸던 개념과 직접 해결한 문제를 기록합니다.</p>
           <div class="links">
-            <a href="https://github.com/zoohiz" target="_blank" rel="noopener">GitHub ↗</a>
-            <a href="https://zoohiz.github.io/" target="_blank" rel="noopener">Portfolio ↗</a>
+            <a href="https://github.com/zoohiz" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://zoohiz.github.io/" target="_blank" rel="noopener">Portfolio</a>
           </div>
         </section>
 
@@ -91,7 +101,7 @@ layout: default
 (function () {
   var btn = document.getElementById('moreNotes');
   if (!btn) return;
-  var items = Array.prototype.slice.call(document.querySelectorAll('#stream .entry6'));
+  var items = Array.prototype.slice.call(document.querySelectorAll('#stream .day6'));
   var shown = 5;
   btn.hidden = items.length <= shown;
   btn.addEventListener('click', function () {
@@ -99,7 +109,7 @@ layout: default
     shown += 5;
     items.forEach(function (a, i) { a.hidden = i >= shown; });
     btn.hidden = shown >= items.length;
-    if (next) next.focus({ preventScroll: true });
+    if (next) next.querySelector('a').focus({ preventScroll: true });
   });
 })();
 </script>

@@ -247,4 +247,5 @@
 }
 
 /* 화면 크기: Study Notes · 학습 흐름은 82% (PC 화면만) */
-@media (min-width: 1025px) { :root { zoom: .82; } }
+@media (min-width: 1025px) { :root { --z: .82; } }
+@media (min-width: 1025px) { .zh-notes { max-width: none; width: min(88%, calc(1080px / var(--z))); padding-left: 0; padding-right: 0; } }

@@ -249,4 +249,9 @@
 }
 
 /* 화면 크기: 홈은 82% (PC 화면만) */
-@media (min-width: 1025px) { :root { zoom: .82; } }
+@media (min-width: 1025px) {
+  :root { --z: .82; }
+  .front { width: min(88%, calc(1080px / var(--z))); }
+  .landinner { width: min(88%, 1185px); }
+  .desk7 { width: min(47%, 526px); margin-right: 22px; }
+}

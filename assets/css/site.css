@@ -3,14 +3,28 @@
    ========================================================= */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
-/* 기본 크기 90%: 브라우저를 90%로 볼 때와 같은 크기 (PC 화면만, 휴대폰은 글자가 작아져 100%) */
-@media (min-width: 1025px) { :root { zoom: 0.9; } }
+/* 화면 비율 --z: 기본(글 페이지) 90%. 홈 · Study Notes · 방명록은 각 CSS 끝에서 바꾼다 (PC 화면만, 휴대폰은 100%)
+   상단바 비율 --bar: 페이지 비율과 상관없이 늘 90% (포트폴리오와 같게) */
+:root { --z: 1; --bar: 1; zoom: var(--z); }
+@media (min-width: 1025px) { :root { --z: .9; --bar: .9; } }
 
 body {
   font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
     "Segoe UI", "Malgun Gothic", sans-serif;
   background: #fff;
 }
+
+/* ---- 스크롤바: 화살표 없이 얇고 둥글게 (마우스를 쓰는 기기만, 휴대폰은 기본 그대로) ----
+   overflow-y: scroll은 스크롤이 없는 페이지에서도 상단바 위치가 옆으로 밀리지 않게 한다 */
+@media (hover: hover) and (pointer: fine) {
+  html { overflow-y: scroll; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; background: transparent; }
+  ::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+  ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+  ::-webkit-scrollbar-thumb { min-height: 48px; border: 3px solid transparent; border-radius: 99px; background: #d3cdec; background-clip: padding-box; }
+  ::-webkit-scrollbar-thumb:hover { border-width: 2px; background: #b3a8e2; background-clip: padding-box; }
+}
+@supports not selector(::-webkit-scrollbar) { * { scrollbar-width: thin; scrollbar-color: #d3cdec transparent; } }
 
 [hidden] { display: none !important; }
 
@@ -27,6 +41,7 @@ body {
   border-bottom: 1px solid #eeedf5;
   color: #19182b;
   letter-spacing: -.04em;
+  zoom: calc(var(--bar) / var(--z));
 }
 
 .site-nav {
@@ -55,6 +70,11 @@ body {
 }
 
 .site-ext { border-left: 1px solid #dedce7; padding-left: 22px; }
+
+/* 포트폴리오 상단바와 로고 · 메뉴 위치가 같게 */
+@media (min-width: 1025px) {
+  .site-nav { max-width: none; padding: 0 max(6%, calc((100% - 1200px) / 2)); }
+}
 
 @media (max-width: 760px) {
   .site-nav { height: auto; flex-wrap: wrap; gap: 13px; padding: 16px; font-size: 13px; }

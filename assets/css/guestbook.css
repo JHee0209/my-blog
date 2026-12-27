@@ -100,5 +100,5 @@
   .thread::before { left: 16px; right: 16px; background-size: 34px 27px; }
 }
 
-/* 방명록은 메뉴까지 화면 전체를 90%로 (다른 페이지는 site.css의 95%). 휴대폰은 원래 크기 */
-@media (min-width: 721px) { :root { zoom: .9; } }
+/* 방명록은 메뉴까지 화면 전체를 85%로 (다른 페이지는 site.css의 90%). 휴대폰은 원래 크기 */
+@media (min-width: 721px) { :root { zoom: .85; } }

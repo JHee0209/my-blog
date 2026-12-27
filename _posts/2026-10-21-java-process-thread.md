@@ -103,7 +103,7 @@ count.incrementAndGet();     // 읽고 더하고 적는 일을 한 번에 한다
 <section class="after">
 <h2>더 학습하면 좋은 개념</h2>
 <ul>
-<li><b>동기화(<code>synchronized</code>)</b>: 여러 스레드가 같은 값을 안전하게 고치게 하는 방법이다. 이 글의 <code>count</code> 문제를 해결하려면 반드시 알아야 한다.</li>
+<li><b>동기화(<code>synchronized</code>)</b>: 여러 스레드가 같은 값을 안전하게 고치게 하는 방법이다. <code>AtomicInteger</code>로 안 되는 여러 줄짜리 작업에 쓴다.</li>
 <li><b>스레드 풀(thread pool)</b>: 일꾼을 미리 정해진 수만큼 만들어 두고 돌려 쓰는 방식이다. 요청마다 스레드를 새로 만드는 대신 돌려 쓰는 이유를 알면, Tomcat의 <code>maxThreads</code> 같은 설정이 왜 있는지 이해하기 쉬워진다.</li>
 </ul>
 <h2>참고 자료</h2>

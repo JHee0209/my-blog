@@ -199,7 +199,7 @@ public void registMember(MemberRegistDTO dto) {
 <section class="after">
 <h2>더 학습하면 좋은 개념</h2>
 <ul>
-<li><b>트랜잭션 전파(propagation)</b>: 노트의 "블로그 작성 키워드" 두 번째다. <code>@Transactional</code> 메서드가 다른 <code>@Transactional</code> 메서드를 부를 때, 트랜잭션을 하나로 합칠지 새로 만들지를 정한다. Service가 여러 기능을 조합하기 시작하면 꼭 부딪힌다.</li>
+<li><b>트랜잭션 전파(propagation)</b>: <code>@Transactional</code> 메서드가 다른 <code>@Transactional</code> 메서드를 부를 때, 트랜잭션을 하나로 합칠지 새로 만들지를 정한다. Service가 여러 기능을 조합하기 시작하면 꼭 부딪힌다.</li>
 <li><b>스프링 AOP와 프록시</b>: <code>@Transactional</code>은 프록시가 메서드 앞뒤를 감싸는 방식으로 동작한다. 같은 클래스 안에서 메서드끼리 부르면 프록시를 거치지 않는 경우가 있어서, 원리를 알아야 "왜 rollback이 안 되지?"를 풀 수 있다.</li>
 <li><b>@Enumerated와 enum 저장 방식</b>: <code>MemberRole</code> 같은 enum을 DB에 숫자(순서)로 저장할지, 이름 문자열로 저장할지 정하는 어노테이션이다. 잘못 고르면 enum 순서를 바꿨을 때 데이터 뜻이 달라진다.</li>
 <li><b>Spring Data JPA의 Repository 인터페이스(<code>JpaRepository</code>)</b>: 지금은 <code>MemberRepository</code>에 <code>find</code>, <code>save</code>를 직접 만들고 있다. 의존성으로 추가한 Spring Data JPA는 이런 메서드를 인터페이스만으로 만들어 준다.</li>

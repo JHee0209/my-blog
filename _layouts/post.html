@@ -15,7 +15,7 @@ layout: default
   color: #222; line-height: 1.3;
 }
 .post-meta { display: flex; gap: 1.5rem; font-size: 0.85rem; color: #999; flex-wrap: wrap; }
-.post-meta .category {
+.post-meta .category { text-decoration: none;
   background: #e8e5ff; color: #4a3aff;
   padding: 0.25rem 0.7rem; border-radius: 12px; font-weight: 600;
 }
@@ -377,16 +377,8 @@ layout: default
     <div class="post-meta">
       <span>by {{ page.author | default: site.author.name }}</span>
       <span>{{ page.date | date: "%Y년 %m월 %d일" }}</span>
-      {% if page.categories.size > 0 %}
-      {% assign cat = page.categories.first %}
-      {% if cat == '트러블슈팅' %}
-      <span class="category is-trouble">{{ cat }}</span>
-      {% elsif cat == '개념' %}
-      <span class="category is-concept">{{ cat }}</span>
-      {% else %}
-      <span class="category is-error">카테고리 오류: {{ cat }}</span>
-      {% endif %}
-      {% endif %}
+      {% assign head_area = site.data.blog_areas | where: "id", page.area | first %}
+      {% if head_area %}<a class="category is-concept" href="{{ '/blog/' | relative_url }}?area={{ head_area.id }}">{{ head_area.label }}</a>{% endif %}
     </div>
   </div>
 

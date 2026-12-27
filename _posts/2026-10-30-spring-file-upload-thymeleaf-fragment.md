@@ -30,7 +30,7 @@ look: new
 <figcaption>3번까지만 하면 파일은 저장되는데 화면에는 깨진 그림이 뜬다. 4번을 빼먹기 쉽다.</figcaption>
 </figure>
 
-## 1. 폼에 무엇을 더 적어야 할까?
+## 폼에 무엇을 더 적어야 할까?
 
 <p class="code-file"><b>main.html</b> <span>파일을 보내는 폼</span></p>
 
@@ -53,7 +53,7 @@ look: new
 
 파일은 주소 뒤에 붙일 수 없으니 `method="post"`도 함께 적는다.
 
-## 2. 컨트롤러는 파일을 어떻게 받을까?
+## 컨트롤러는 파일을 어떻게 받을까?
 
 글자는 `String`으로, 파일은 **`MultipartFile`** 로 받는다. 이름, 크기, 내용을 꺼낼 수 있는 상자다.
 
@@ -78,7 +78,7 @@ public ModelAndView single(@RequestParam MultipartFile singleFile,
 
 파일이 여러 개면 입력칸에 `multiple`을 붙이고 `List<MultipartFile>`로 받는다. 나머지는 반복문으로 똑같이 저장하면 된다.
 
-## 3. 왜 원래 이름으로 저장하지 않을까?
+## 왜 원래 이름으로 저장하지 않을까?
 
 두 사람이 모두 `test.jpg`를 올리면 나중 사진이 먼저 것을 **덮어쓴다**. 그래서 거의 겹치지 않는 긴 무작위 이름(UUID)을 만들어 저장한다.
 
@@ -123,7 +123,7 @@ file:
 
 DB에 사진을 통째로 넣으면 DB가 금방 커진다. 그래서 파일은 폴더에 두고 DB에는 **어디 있는지**만 적는다. 원래 이름도 적어 두어야 나중에 `test.jpg`라고 보여 줄 수 있다.
 
-## 4. 저장했는데 왜 화면에 안 뜰까?
+## 저장했는데 왜 화면에 안 뜰까?
 
 `<img src="/uploads/abc.png">`를 만나면 브라우저는 그 주소로 사진을 달라고 **한 번 더 요청**한다. 그런데 Spring은 `/uploads`가 어느 폴더인지 모른다. 기본으로 찾는 곳은 `static` 같은 폴더다.
 
@@ -222,8 +222,8 @@ public class WebConfig implements WebMvcConfigurer {
 <section class="after">
 <h2>더 학습하면 좋은 개념</h2>
 <ul>
-<li><b>인터셉터(Interceptor)와 필터(Filter) 직접 만들어 보기</b>: 2절 표로 차이만 봤다. <code>WebMvcConfigurer</code>의 <code>addInterceptors</code>로 직접 등록해 보면 "디스패처 서블릿 바로 뒤"라는 위치가 실감 난다.</li>
-<li><b>Spring AOP의 <code>@Aspect</code>, <code>@Around</code></b>: 이번에는 개념만 배웠다. 실행 시간 측정 같은 공통 코드를 실제로 메서드 앞뒤에 끼워 보면 AOP가 왜 코드를 깔끔하게 하는지 알 수 있다.</li>
+<li><b>인터셉터(Interceptor)와 필터(Filter) 직접 만들어 보기</b>: <code>WebMvcConfigurer</code>의 <code>addInterceptors</code>로 직접 등록해 보면 "디스패처 서블릿 바로 뒤"라는 위치가 실감 난다.</li>
+<li><b>Spring AOP의 <code>@Aspect</code>, <code>@Around</code></b>: 실행 시간 측정 같은 공통 코드를 실제로 메서드 앞뒤에 끼워 보면 AOP가 왜 코드를 깔끔하게 하는지 알 수 있다.</li>
 <li><b>파일 다운로드와 원본 이름 돌려주기</b>: 원본 파일명을 DB에 저장하는 이유 중 하나가 다운로드였다. 저장 이름(UUID)으로 찾아서 원본 이름으로 내려 주는 과정을 해 보면 세 가지 이름의 역할이 완성된다.</li>
 </ul>
 <h2>참고 자료</h2>

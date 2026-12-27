@@ -10,6 +10,18 @@ palettes:
   sky:      { bg: "#e3efff", fg: "#3168bf", text: "#235ac2" }
 
 posts:
+  prometheus-grafana-dashboard: { icon: table }
+  spring-actuator-custom-metrics: { icon: search }
+  spring-async-retry: { icon: controls }
+  spring-rest-api-response-entity: { icon: arrows }
+  next-vs-react-csr-ssr: { icon: arrows }
+  typescript-type-check: { icon: search }
+  react-useeffect-api-call: { icon: upload }
+  react-component-props-state: { icon: edit }
+  react-vite-jsx-component: { icon: tree }
+  react-why-virtual-dom: { icon: browser }
+  js-array-map-filter-spread: { icon: table }
+  js-variable-object-function: { icon: edit }
   # Spring
   spring-security-login: { icon: lock }
   spring-menu-crud-policy: { icon: edit }

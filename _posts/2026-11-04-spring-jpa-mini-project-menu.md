@@ -232,7 +232,7 @@ fetch('/menu/category')
 <h2>더 학습하면 좋은 개념</h2>
 <ul>
 <li><b>쿼리 메서드 키워드 표</b>: <code>GreaterThanEqual</code>, <code>Between</code>, <code>Like</code>, <code>In</code>처럼 이름에 쓸 수 있는 단어가 정해져 있다. 표를 한 번 보면 이번 같은 "초과/이상" 실수를 줄일 수 있다.</li>
-<li><b><code>@Valid</code>와 <code>BindException</code></b>: 이번에는 <code>@RequestParam</code> 하나만 검사했다. 메뉴 등록처럼 여러 값을 한꺼번에 받을 때는 DTO 전체를 검사한다. TODO 2로 남은 핸들러를 채우려면 필요하다.</li>
+<li><b><code>@Valid</code>와 <code>BindException</code></b>: 이번에는 <code>@RequestParam</code> 하나만 검사했다. 메뉴 등록처럼 여러 값을 한꺼번에 받을 때는 DTO 전체를 검사한다.</li>
 <li><b><code>Optional</code>의 다른 메서드</b>: <code>orElseThrow</code> 말고도 <code>orElse</code>, <code>isPresent</code>, <code>map</code> 등이 있다. 상황에 맞게 상자를 여는 방법을 고를 수 있다.</li>
 <li><b>JSON과 Jackson</b>: <code>List&lt;CategoryDTO&gt;</code>가 어떻게 JSON 글자로 바뀌는지 알면, <code>@ResponseBody</code>가 실제로 무엇을 보내는지 더 정확히 이해할 수 있다.</li>
 </ul>

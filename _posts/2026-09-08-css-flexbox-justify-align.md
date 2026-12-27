@@ -97,7 +97,7 @@ look: new
 <section class="after">
 <h2>더 학습하면 좋은 개념</h2>
 <ul>
-<li><b>flex-grow, flex-shrink, flex-basis</b>: 이번에 <code>flex-shrink: 0</code>을 예시에 써봤는데, 이 세 속성이 정확히 뭘 하는지는 아직 제대로 모른다. 아이템이 남는 공간을 어떻게 나눠 갖는지 이해하려면 필요하다.</li>
+<li><b>flex-grow, flex-shrink, flex-basis</b>: 아이템이 남는 공간을 어떻게 나눠 갖는지 이해하려면 필요하다.</li>
 <li><b>gap</b>: 아이템 사이 간격을 margin 없이 주는 속성. 지금은 정렬과 줄바꿈만 다뤘는데, 간격 조절까지 알아야 실제 레이아웃을 짤 수 있다.</li>
 </ul>
 <h2>참고 자료</h2>

@@ -236,8 +236,8 @@ public class WebConfig implements WebMvcConfigurer {
 <section class="after">
 <h2>더 학습하면 좋은 개념</h2>
 <ul>
-<li><b>PRG 패턴(Post-Redirect-Get)</b>: 4절에서 redirect를 쓰면 회원가입 로그가 한 번만 찍혔다. 데이터를 바꾸는 요청 뒤에 redirect를 하는 이 방식에는 이름이 있다. 중복 등록을 막는 이유를 더 정확히 알 수 있다.</li>
-<li><b><code>@ResponseBody</code>와 <code>@RestController</code></b>: 이 글은 모두 HTML 화면을 돌려줬다. 2절의 "데이터 기반 응답(HttpMessageConverter)"은 JSON을 돌려줄 때 쓰인다. 화면 없이 데이터만 주고받는 API를 만들려면 필요하다.</li>
+<li><b>PRG 패턴(Post-Redirect-Get)</b>: 데이터를 바꾸는 요청 뒤에 redirect를 하는 이 방식에는 이름이 있다. 중복 등록을 막는 이유를 더 정확히 알 수 있다.</li>
+<li><b><code>@ResponseBody</code>와 <code>@RestController</code></b>: 이 글은 모두 HTML 화면을 돌려줬다. 화면 없이 데이터만 주고받는 API를 만들려면 필요하다.</li>
 <li><b><code>ResponseEntity</code>와 HTTP 상태 코드</b>: 예외가 났을 때 화면 대신 404, 500 같은 상태 코드와 메시지를 직접 정해 보내는 방법이다. API에서 예외 처리를 할 때 쓴다.</li>
 </ul>
 <h2>참고 자료</h2>

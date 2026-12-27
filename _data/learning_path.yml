@@ -100,3 +100,39 @@
     - { slug: spring-jpa-mini-project-menu, q: "따로 배운 기능은 어떻게 이어지지?", a: "메뉴 하나를 보여 달라는 요청이 주소부터 DB, 화면까지 지나가는 길을 이었어요." }
     - { slug: spring-menu-crud-policy, q: "메뉴를 등록할 때 규칙은 누가 확인하지?", a: "입력 검사, 규칙 확인, 저장을 한곳에 몰지 않고 나눠 맡겼어요." }
     - { slug: spring-security-login, q: "아무나 들어오면 안 되는 화면은?", a: "로그인한 사람인지, 그 일을 해도 되는 사람인지 차례로 확인해요." }
+
+- id: javascript
+  area: javascript
+  name: JavaScript
+  icon: mint-edit
+  q: "눌렀을 때 움직이게 하려면?"
+  a: "JavaScript로 화면을 움직여요."
+  notes:
+    - { slug: js-variable-object-function, q: "Java를 배웠는데 JavaScript는 뭐가 다르지?", a: "변수에 아무거나 담을 수 있고, 함수도 값처럼 주고받아요." }
+    - { slug: js-array-map-filter-spread, q: "여러 개 중에서 원하는 것만 꺼내려면?", a: "filter로 고르고 map으로 바꿔요. 원본을 안 건드리고 복사하는 법도 배워요." }
+    - { slug: typescript-type-check, q: "오타를 냈는데 왜 아무도 안 알려 주지?", a: "타입을 적어 두면 쓰는 순간 빨간 줄로 알려 줘요." }
+
+- id: react
+  area: react
+  name: React
+  icon: sky-tree
+  q: "바뀔 때마다 화면을 직접 고쳐야 해?"
+  a: "React는 달라진 곳만 찾아서 바꿔 줘요."
+  notes:
+    - { slug: react-why-virtual-dom, q: "화면이 자주 바뀌면 뭐가 힘들지?", a: "고칠 곳을 하나씩 찾아야 해요. React는 달라진 곳만 찾아 바꿔 줘요." }
+    - { slug: react-vite-jsx-component, q: "화면 파일이 너무 길어지면?", a: "화면을 조각으로 나눠 따로 만들고 모아요." }
+    - { slug: react-component-props-state, q: "숫자를 바꿨는데 왜 화면은 그대로지?", a: "React에게 바뀌었다고 알려 줘야 다시 그려요. 그때 쓰는 게 state예요." }
+    - { slug: react-useeffect-api-call, q: "서버에서 데이터를 받아 오려면?", a: "화면을 먼저 그리고, 그다음에 요청해요. 몇 번 할지도 정할 수 있어요." }
+    - { slug: next-vs-react-csr-ssr, q: "검색에도 잘 나오게 하려면?", a: "서버에서 글을 채워 보내요. Next가 그 일을 해 줘요." }
+
+- id: ops
+  palette: lavender
+  name: API · 운영
+  icon: lavender-search
+  q: "만든 다음에는 뭘 하지?"
+  a: "화면과 서버를 잇고, 잘 돌아가는지 지켜봐요."
+  notes:
+    - { slug: spring-rest-api-response-entity, q: "화면과 서버를 따로 만들면 어떻게 말을 주고받지?", a: "주소와 메서드로 부탁하고, 번호로 결과를 알려 줘요. 이 약속이 API예요." }
+    - { slug: spring-async-retry, q: "오래 걸리는 일 때문에 꼭 기다려야 할까?", a: "다른 일꾼에게 맡기고 바로 대답해요. 대신 실패했는지도 챙겨야 해요." }
+    - { slug: spring-actuator-custom-metrics, q: "서버가 잘 돌고 있는지 어떻게 알지?", a: "Actuator가 서버의 계기판이 돼 줘요. 중요한 일은 직접 셀 수도 있어요." }
+    - { slug: prometheus-grafana-dashboard, q: "어제보다 느려졌는지 알려면?", a: "숫자를 계속 모아 두고 그래프로 봐요." }

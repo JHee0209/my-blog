@@ -165,3 +165,5 @@
 .is-new .code-bar .code-file b { color: #fff; font-weight: 600; }
 .is-new .code-bar .code-file span::before { content: "· "; }
 .is-new .copy-btn { flex: none; }
+/* 칸 안의 ✓ 목록은 표시와 글을 붙여서 가운데에 */
+.pane .chk { width: fit-content; max-width: 100%; margin: .9rem auto .3rem !important; text-align: left; }

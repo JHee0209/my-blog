@@ -36,6 +36,20 @@
   label: Database
   palette: lavender
   icon: database
+- id: javascript
+  name: JavaScript · TypeScript
+  desc: 변수, 함수, 배열, 타입
+  color: "#D9A514"
+  label: JavaScript
+  palette: mint
+  icon: edit
+- id: react
+  name: React · Next
+  desc: 컴포넌트, 상태, 렌더링
+  color: "#0EA5E9"
+  label: React
+  palette: sky
+  icon: browser
 - id: css
   name: CSS
   desc: 박스, 선택자, flex · grid

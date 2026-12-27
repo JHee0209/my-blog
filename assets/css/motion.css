@@ -1,0 +1,52 @@
+/* 움직임 모음. 색과 크기는 건드리지 않고 나타나는 방법만 정한다.
+   기기에서 '동작 줄이기'를 켜면 모두 꺼진다. motion.js가 없으면 처음부터 다 보인다. */
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  /* 1. 페이지를 옮길 때: 헤더는 그대로 두고 본문만 스르륵 바뀐다 */
+  @view-transition { navigation: auto; }
+  .site-header, .nav-wrap { view-transition-name: site-header; }
+  ::view-transition-group(site-header) { animation: none; z-index: 10; }
+  ::view-transition-old(site-header) { animation: none; opacity: 0; }
+  ::view-transition-new(site-header) { animation: none; }
+  ::view-transition-old(root) { animation: mo-out .16s ease-in both; }
+  ::view-transition-new(root) { animation: mo-in .38s cubic-bezier(.22,.7,.25,1) both; }
+
+  /* 2. 스크롤해서 화면에 들어올 때: 아래에서 살짝 올라온다 */
+  .mo { opacity: 0; transform: translateY(26px); }
+  .mo.mo-on {
+    opacity: 1; transform: none;
+    transition: opacity .6s ease var(--mo-d, 0s), transform .7s cubic-bezier(.22,.7,.25,1) var(--mo-d, 0s);
+  }
+
+  /* 3. 글 속 그림: 화살표를 따라 한 칸씩 나타난다 */
+  .fig.mo .node, .fig.mo .ar { opacity: 0; transform: translateY(8px) scale(.96); }
+  .fig.mo.mo-on .node, .fig.mo.mo-on .ar {
+    opacity: 1; transform: none;
+    transition: opacity .4s ease var(--n, 0s), transform .5s cubic-bezier(.3,1.4,.5,1) var(--n, 0s);
+  }
+  .fig.mo.mo-on .node.off { opacity: .75; }
+
+  /* 4. 접었다 펴는 답 */
+  .quiz details[open] > p { animation: mo-in .3s ease both; }
+
+  /* 5. 첫 화면 그림이 천천히 떠 있는다 */
+  .desk7 { animation: mo-float 6s ease-in-out infinite; }
+
+  /* 6. 커서를 올리면 화살표가 가려는 쪽으로 움직인다 */
+  .entry6 > i { transition: transform .25s ease; }
+  .entry6:hover > i { transform: translate(4px, -4px); }
+}
+
+/* 글을 얼마나 읽었는지 알려 주는 선 */
+.mo-bar {
+  position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 1200;
+  background: linear-gradient(90deg, #6856ed, #9d8cff);
+  transform: scaleX(0); transform-origin: 0 50%; pointer-events: none;
+}
+
+@keyframes mo-in { from { opacity: 0; transform: translateY(14px); } }
+@keyframes mo-out { to { opacity: 0; } }
+@keyframes mo-float { 50% { transform: translateY(-10px); } }
+@media print { .mo, .fig.mo .node, .fig.mo .ar { opacity: 1 !important; transform: none !important; } .mo-bar { display: none; } }

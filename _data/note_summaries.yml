@@ -1,5 +1,17 @@
 # 글 한 줄 요약. 키는 글 파일 이름에서 날짜를 뺀 부분(slug)이다.
 # Home 최근 기록과 검색 결과 설명(meta description)에 쓴다. 없으면 본문 첫 문단이 나온다.
+prometheus-grafana-dashboard: 앱이 내놓은 숫자를 Prometheus가 모으고 Grafana가 그리는 흐름을 따라갔다.
+spring-actuator-custom-metrics: 서버의 상태를 숫자로 보는 Actuator와, 우리 서비스만의 숫자를 세는 방법을 정리했다.
+spring-async-retry: 오래 걸리는 일을 다른 스레드에 맡기는 방법과, 맡긴 일이 실패했을 때를 정리했다.
+spring-rest-api-response-entity: 주소, HTTP 메서드, 상태 코드로 프론트와 백엔드가 약속하는 방법을 정리했다.
+next-vs-react-csr-ssr: 화면을 브라우저가 만드느냐 서버가 만드느냐로 React와 Next를 비교했다.
+typescript-type-check: 실행해 봐야 알던 실수를 쓰는 순간 알게 해 주는 TypeScript의 기본을 정리했다.
+react-useeffect-api-call: 요청이 끝없이 나가지 않게, 화면이 그려진 뒤 한 번만 데이터를 가져오는 방법을 정리했다.
+react-component-props-state: 부모가 주는 값 props와 내가 가진 값 state를 나누고, 화면이 바뀌는 때를 정리했다.
+react-vite-jsx-component: 개발용 서버를 켜고, 화면을 컴포넌트라는 조각으로 나누는 방법을 정리했다.
+react-why-virtual-dom: 브라우저가 화면을 그리는 순서를 따라가며 React가 덜어 주는 일을 알아봤다.
+js-array-map-filter-spread: 배열에서 골라내고 바꾸는 방법과, 복사본을 고쳤는데 원본이 바뀌는 이유를 정리했다.
+js-variable-object-function: 타입이 없는 변수, 클래스 없이 만드는 객체, 변수에 담는 함수를 Java와 견줘 봤다.
 spring-security-login: 누가 들어올 수 있고 무엇을 할 수 있는지, 세션 로그인을 만들며 인증과 인가를 구분했다.
 spring-menu-crud-policy: 메뉴를 등록·수정·삭제할 때 입력 검사와 규칙, 저장을 각각 누가 맡아야 하는지 나눠 봤다.
 spring-jpa-mini-project-menu: 메뉴 프로젝트의 빈칸을 채우며 조회, 검색, 유효성 검사, 예외 처리를 이어 봤다.

@@ -1,4 +1,4 @@
-# zoohi's study (TIL)
+# 정주희 · Today I Learned
 
 개발을 공부하며 헷갈렸던 개념과 직접 해결한 문제를 기록하는 블로그입니다.
 
@@ -15,9 +15,8 @@
 
 ## 기록하는 내용
 
-- **영역**: Git · CSS · Java · Database · Web · Spring · JPA
-- **개념**: 배운 내용을 내 말로 다시 정리한 글
-- **트러블슈팅**: 막혔던 문제와 풀어낸 과정
+- **영역**: Git · CSS · Java · Database · Web · Spring · JPA · JavaScript · React
+- **글**: 배운 내용과 막혔던 문제를 내 말로 다시 정리한 글
 
 ## 만든 방법
 

@@ -234,10 +234,10 @@ public void increaseLoginFailCount() {
 <section class="after">
 <h2>더 학습하면 좋은 개념</h2>
 <ul>
-<li><b>Security 필터 체인의 구조</b>: 요청이 어떤 필터들을 어떤 순서로 지나가는지 알면 5절의 <code>SecurityFilterChain</code>이 더 잘 보인다.</li>
+<li><b>Security 필터 체인의 구조</b>: 요청이 어떤 필터들을 어떤 순서로 지나가는지 알면 <code>SecurityFilterChain</code>이 더 잘 보인다.</li>
 <li><b><code>SecurityContext</code>와 <code>SecurityContextHolder</code></b>: 로그인한 사용자 정보가 세션 안 어디에 담기는지, 컨트롤러가 아닌 곳에서 현재 사용자를 어떻게 꺼내는지 알 수 있다.</li>
-<li><b>CSRF와 세션 고정 공격(Session Fixation)</b>: 11절에서 끈 CSRF가 정확히 어떻게 막히는지, 로그인 전후로 세션 ID를 바꾸는 이유를 알 수 있다.</li>
-<li><b>JWT와 토큰 방식</b>: 3절에서 비교만 해 본 토큰 방식을 직접 구현해 보면 두 방식의 차이가 선명해진다.</li>
+<li><b>CSRF와 세션 고정 공격(Session Fixation)</b>: CSRF가 정확히 어떻게 막히는지, 로그인 전후로 세션 ID를 바꾸는 이유를 알 수 있다.</li>
+<li><b>JWT와 토큰 방식</b>: 토큰 방식을 직접 구현해 보면 두 방식의 차이가 선명해진다.</li>
 </ul>
 <h2>참고 자료</h2>
 <ul>

@@ -206,7 +206,7 @@ public Object performance(ProceedingJoinPoint joinPoint) throws Throwable {
 <ul>
 <li><b>JDK 동적 프록시와 CGLIB 프록시</b>: 공식 문서에 따르면 스프링 AOP 프록시는 이 두 가지 중 하나다. <code>MemberService</code>처럼 인터페이스가 없는 클래스에 프록시가 어떻게 만들어지는지 알면, AOP가 "옆에서 치고 들어오는" 원리가 보인다.</li>
 <li><b>자기 호출(self-invocation) 문제</b>: 프록시 방식이라서, 같은 클래스 안에서 메서드가 자기 메서드를 부르면 어드바이스가 걸리지 않는다. AOP를 쓰다 "왜 로그가 안 찍히지?" 하고 막히는 대표적인 지점이다.</li>
-<li><b><code>@Pointcut</code>으로 포인트컷 재사용하기</b>: 이 글에서는 같은 <code>execution(...)</code> 문자열을 다섯 번 반복했다. <code>@Pointcut</code>으로 이름을 붙이고 <code>&amp;&amp;</code>, <code>||</code>, <code>!</code>로 조합하면 포인트컷 자체의 중복도 줄일 수 있다.</li>
+<li><b><code>@Pointcut</code>으로 포인트컷 재사용하기</b>: 같은 <code>execution(...)</code> 문자열을 어드바이스마다 반복했다. <code>@Pointcut</code>으로 이름을 붙이고 <code>&amp;&amp;</code>, <code>||</code>, <code>!</code>로 조합하면 포인트컷 자체의 중복도 줄일 수 있다.</li>
 <li><b><code>@Transactional</code></b>: 수업 코드에서 의사코드로 남겨 둔 트랜잭션 시작·커밋·롤백을 스프링이 AOP로 대신 해 주는 기능이다. <a href="{{ site.baseurl }}{% post_url 2026-10-12-mysql-select-view-index-transaction %}">MySQL 트랜잭션 글</a>에서 직접 했던 COMMIT과 ROLLBACK이 자바 코드에서 어떻게 자동화되는지 이어진다.</li>
 </ul>
 <h2>참고 자료</h2>

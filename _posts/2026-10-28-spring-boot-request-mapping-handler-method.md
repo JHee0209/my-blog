@@ -224,7 +224,7 @@ Spring이 입력칸 이름과 **같은 이름의 필드**에 값을 넣는다. �
 <h2>더 학습하면 좋은 개념</h2>
 <ul>
 <li><b>DispatcherServlet의 동작 순서</b>: 요청을 받은 서블릿이 어떻게 맞는 컨트롤러 메서드를 찾고, 화면 이름을 HTML 파일로 바꾸는지 알면 이번에 배운 어노테이션이 왜 동작하는지 보인다.</li>
-<li><b>Thymeleaf 기본 문법(<code>th:text</code>, <code>th:each</code>)</b>: 이번에는 <code>th:text</code>로 값 하나만 보여 줬다. 목록을 반복해서 보여 주려면 다른 문법이 필요하고, 수업 chap6에서 이어진다.</li>
+<li><b>Thymeleaf 기본 문법(<code>th:text</code>, <code>th:each</code>)</b>: 목록을 반복해서 보여 주려면 다른 문법이 필요하고.</li>
 <li><b>IoC 컨테이너와 의존성 주입(DI)</b>: <code>@Component</code>, <code>@Controller</code>가 붙은 클래스를 Spring이 직접 만들어 보관한다고만 짚고 넘어갔다. 컨트롤러가 서비스나 DB 코드를 쓰려면 이 개념이 꼭 필요하다.</li>
 </ul>
 <h2>참고 자료</h2>

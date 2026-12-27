@@ -18,12 +18,12 @@ layout: default
       <h2 id="mapTitle">궁금한 걸 하나씩 풀다 보니</h2>
       <p>질문 하나를 풀면 다음 질문이 생겼어요. 순서대로 눌러 보세요.</p>
     </div>
-    <ol class="stops">
+    <ol class="stops" style="--n: {{ path.size }}">
       {% for st in path %}
       <li><a href="#{{ st.id }}" data-step="{{ st.id }}"><span class="stop-ic"><img src="{{ '/assets/images/study/notes/' | append: st.icon | append: '.svg' | relative_url }}" alt="" width="64" height="59"></span><b>{{ st.name }}</b></a></li>
       {% endfor %}
     </ol>
-    <svg class="map-line" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M62.5 30C105 30 145 72 187.5 72S270 30 312.5 30 395 72 437.5 72 520 30 562.5 30 645 72 687.5 72 770 30 812.5 30 895 72 937.5 72"/></svg>
+    <svg class="map-line" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="{% assign gap = 1000.0 | divided_by: path.size %}{% assign half = gap | divided_by: 2 %}{% for st in path %}{% assign x = forloop.index0 | times: gap | plus: half %}{% assign odd = forloop.index0 | modulo: 2 %}{% if odd == 0 %}{% assign y = 30 %}{% else %}{% assign y = 72 %}{% endif %}{% if forloop.first %}M{{ x }} {{ y }}{% else %}{% assign mid = x | minus: half %} C{{ mid }} {{ py }} {{ mid }} {{ y }} {{ x }} {{ y }}{% endif %}{% assign py = y %}{% endfor %}"/></svg>
   </section>
 
   <div id="steps">

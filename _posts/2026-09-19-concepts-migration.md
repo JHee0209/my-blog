@@ -9,151 +9,108 @@ snippet: |
   -- db/migrations/0012_machine_memo.sql
   ALTER TABLE machines
     ADD COLUMN memo TEXT;
+look: new
 ---
 
-코드는 Git으로 버전을 관리하는데 DB 구조는 그렇지 않아서 환경마다 상태가 달라지는 문제가 있었는데, Migration을 쓰면 이 문제가 해결된다.
+내 컴퓨터에서는 잘 되는데 팀원 컴퓨터에서는 "그런 컬럼이 없다"는 에러가 난다. 코드는 똑같이 받았는데 왜일까?
 
-## 이게 없으면 뭐가 불편할까 
+<dl class="gist">
+<div><dt>왜 쓰나</dt><dd>코드는 <code>git pull</code>로 같아지지만 <b>DB 구조는 따라오지 않는다</b>. 내가 직접 바꾼 구조는 나만 안다.</dd></div>
+<div><dt>어떻게 쓰나</dt><dd>바꾸는 SQL을 <b>번호 붙인 파일</b>로 남기고, DB마다 명령으로 적용한다.</dd></div>
+<div><dt>뭐가 다른가</dt><dd><code>migrate:status</code>는 <b>보기만</b> 하고 <code>migrate</code>는 <b>실제로 바꾼다</b>. 파일을 merge한 것과 DB에 적용한 것은 다르다.</dd></div>
+</dl>
 
-코드는 파일이라서 `git pull` 한 번이면 모두 같은 상태가 된다. 하지만 DB는 이미 데이터를 담고 있는 상태이기 때문에 파일처럼 덮어쓸 수가 없다. 기존 데이터를 그대로 두면서 구조만 바꿔야 한다.
+## DB 콘솔에서 바로 고치면 안 될까?
 
-그래서 Migration 없이 DB를 관리하면 이런 일이 생긴다.
+<figure class="fig">
+<div class="duo">
+<div class="pane"><small>콘솔에서 직접 고치면</small><div class="flow"><span class="node">내 DB <small>memo 있음</small></span><span class="node off">팀원 DB <small>memo 없음</small></span><span class="node off">배포 DB <small>memo 없음</small></span></div><span class="big bad">무엇을 바꿨는지 나만 안다</span></div>
+<div class="pane"><small>파일로 남기면</small><div class="flow down"><span class="node key">0012_machine_memo.sql</span><i class="ar">각자 적용 ↓</i><span class="node">내 DB</span><span class="node">팀원 DB</span><span class="node">배포 DB</span></div><span class="big ok">누가 적용해도 똑같은 구조가 된다</span></div>
+</div>
+</figure>
 
-```text
-나:     로컬 DB에 직접 ALTER TABLE 실행 → 잘 됨
-팀원:   최신 코드를 받았는데 그 컬럼이 없음 → 에러
-배포:   배포 서버 DB도 그 컬럼이 없음 → 에러
-```
+**Migration**은 DB 구조를 바꾼 내용을 파일로 하나씩 쌓아 두고 순서대로 적용하는 방법이다. 가구 조립 설명서와 비슷하다. 완성 사진만 있으면 어디까지 했는지 모르지만, 번호가 붙은 설명서가 있으면 **다음 장부터** 이어서 하면 된다.
 
-문제는 세 가지다. 
+## 어떻게 쓸까?
 
-- **공유가 안 된다.** 내가 DB 콘솔에서 직접 실행한 SQL은 나만 알고 있다.
-- **재현이 안 된다.** 새로 합류한 사람이 빈 DB에서 시작하면, 지금 구조를 만들기까지 무엇을 어떤 순서로 실행해야 하는지 알 수 없다.
-- **순서와 기록이 없다.** "언제 무엇을 왜 바꿨는지"가 남지 않는다.
+기기 테이블에 메모 칸을 추가해 보자. (알아보기 쉽게 줄인 예시다.)
 
-코드는 커밋으로 변경 이력이 남는데, DB 구조만 이력이 없는 상태가 되는 것이다.
-
-## 한 문장으로 말하면
-
-Migration은 DB 구조의 변경을 SQL 파일로 하나씩 기록해두고, 정해진 순서대로 적용하면서 어디까지 적용했는지 DB 안에 추적하는 방식이다.
-
-Prisma 문서는 마이그레이션이 데이터베이스 스키마를 한 상태에서 다음 상태로 옮겨가도록 돕는 것이라고 설명한다.
-
-즉 Migration은 "완성된 최종 구조"를 적어둔 게 아니라, **한 상태에서 다음 상태로 넘어가는 변경분**을 적어둔 것이다.
-
-Migration은 조립 가구 설명서와 비슷하다. 완성품 사진만 주면 이미 절반쯤 조립한 사람은 어디를 더 해야 할지 알 수 없다. 하지만 1번부터 번호가 붙은 설명서를 주면, 몇 번까지 했는지 확인하고 그 다음 장부터 이어서 진행할 수 있다. Migration도 마찬가지로 번호 순서대로 쌓이고, 각 DB는 자기가 몇 번까지 적용했는지 기억한다.
-
-그래서 Migration에는 보통 세 가지 규칙이 따라온다.
-
-| 규칙 | 이유 |
-|------|------|
-| 파일에 번호(또는 타임스탬프)를 붙인다 | 적용 순서가 결과를 바꾸기 때문 |
-| 이미 적용된 파일은 수정하지 않는다 | 남들은 이미 그 버전을 적용했기 때문 |
-| 적용 이력을 DB 안에 기록한다 | 어디까지 적용됐는지 DB 스스로 알아야 하기 때문 |
-
-## 직접 해보기
-
-*(구조 이해를 위해 단순화한 예시다.)*
-
-기기 테이블에 메모 컬럼을 추가한다고 하면, DB 콘솔에서 직접 실행하는 대신 파일로 남긴다.
+<p class="code-file"><b>db/migrations/0012_machine_memo.sql</b> <span>구조를 바꾸는 SQL을 담은 파일</span></p>
 
 ```sql
--- db/migrations/0012_machine_memo.sql
 ALTER TABLE machines
   ADD COLUMN memo TEXT;
 ```
 
-이 파일은 코드와 함께 커밋해서 올린다. 이 시점에서는 아직 어떤 DB도 바뀌지 않았다.
+이 파일을 커밋해도 **아직 어떤 DB도 바뀌지 않았다**. 적용은 따로 한다.
 
-```text
-db/migrations/
-├── 0010_facility_inspection_status.sql
-├── 0011_manual_warning_types.sql
-└── 0012_machine_memo.sql   ← 새로 추가
-```
-
-적용 전에 먼저 상태를 조회한다. 이 명령은 DB를 바꾸지 않는다.
+<p class="code-file"><b>터미널</b></p>
 
 ```bash
-npm run db:migrate:status
+npm run db:migrate:status    # 어디까지 적용됐는지 보기만 한다
+npm run db:migrate           # 아직 안 한 것만 적용한다
 ```
 
-```text
-적용됨  0010_facility_inspection_status.sql
-적용됨  0011_manual_warning_types.sql
-미적용  0012_machine_memo.sql
-```
-
-그 다음 실제로 적용한다.
-
-```bash
-npm run db:migrate
-```
+<p class="code-file"><b>실행 결과</b></p>
 
 ```text
 건너뜀  0010_facility_inspection_status.sql
 건너뜀  0011_manual_warning_types.sql
-적용   0012_machine_memo.sql
+적용    0012_machine_memo.sql
 ```
 
-여기서 "건너뜀"이 나오는 이유는, DB 안에 적용 이력을 저장하는 테이블이 따로 있기 때문이다. 이름은 도구마다 다르지만(`schema_migrations` 같은 이름을 많이 쓴다), 역할은 같다.
+<div class="note"><b>이미 한 것은 어떻게 알고 건너뛸까?</b><p>DB 안에 <b>적용한 번호를 적어 두는 표</b>가 있다. 명령을 실행하면 이 표와 폴더의 파일을 비교해서 표에 없는 것만 실행한다. 그래서 여러 번 실행해도 같은 SQL이 두 번 돌지 않는다.</p></div>
 
-```text
-DB 안의 이력 테이블
-0010  적용 완료
-0011  적용 완료
-```
+지켜야 할 약속은 하나다. **이미 적용한 파일은 고치지 않는다.** 다른 사람은 벌써 옛날 내용으로 적용했다. 고칠 것이 있으면 새 번호로 파일을 하나 더 만든다.
 
-Migration 도구는 실행할 때마다 이 테이블과 `db/migrations/` 폴더의 파일 목록을 비교해서, **아직 기록에 없는 파일만** 순서대로 실행한다. 그래서 같은 명령을 여러 번 실행해도 같은 SQL이 두 번 실행되지 않는다.
+## 언제 만들고, 언제 실행할까?
 
-## 언제 해야 할까
+처음에는 이 둘을 한 가지로 생각해서 헷갈렸다. 다른 질문이었다.
 
-헷갈렸던 게 "언제 Migration 파일을 만들어야 하고, 언제 실행해야 하나"였다. 이건 두 개의 다른 질문이었다.
+<div class="choose"><b>파일을 만들어야 할까?</b><ul>
+<li><span>테이블이나 컬럼을 추가하고 지울 때</span><b>만든다</b></li>
+<li><span>타입, <code>NOT NULL</code>, 외래키, 인덱스를 바꿀 때</span><b>만든다</b></li>
+<li><span>조회 SQL이나 화면만 고칠 때</span><b>안 만든다</b></li>
+<li><span>데이터 몇 건을 고칠 때</span><b>안 만든다. 구조가 아니라 데이터다</b></li>
+</ul></div>
 
-**만드는 시점**은 DB의 구조를 바꾸는 코드를 작성할 때다. 구조를 바꾸는지 아닌지로 구분하면 된다.
+실행은 **DB마다 따로** 한다. 로컬, 확인용, 실제 서비스 DB가 있으면 세 번이다.
 
-| 상황 | Migration 필요? |
-|------|------|
-| 테이블 추가/삭제, 컬럼 추가/삭제 | 필요 |
-| CHECK 제약조건, 외래키, INDEX 변경 | 필요 |
-| 컬럼 타입이나 NOT NULL 변경 | 필요 |
-| 기존 테이블을 조회하는 쿼리만 수정 | 불필요 |
-| UI나 API 로직만 수정 | 불필요 |
-| 데이터 몇 건을 직접 수정 | 불필요 (구조가 아니라 데이터라서) |
+<figure class="fig">
+<div class="duo">
+<div class="pane"><small>칸을 추가할 때</small><div class="flow"><span class="node key">DB 먼저</span><i class="ar">→</i><span class="node">코드 배포</span></div><ul class="chk"><li class="y">코드가 먼저 가면 없는 칸을 찾다가 에러가 난다</li></ul></div>
+<div class="pane"><small>칸을 지울 때</small><div class="flow"><span class="node key">코드에서 먼저 안 쓰게</span><i class="ar">→</i><span class="node">DB에서 삭제</span></div><ul class="chk"><li class="y">DB가 먼저 지워지면 아직 쓰는 코드가 깨진다</li></ul></div>
+</div>
+</figure>
 
-**실행하는 시점**은 그 코드가 실제로 돌아가는 환경마다 따로다. 파일을 만든 것과 적용한 것은 별개라서, DB가 여러 개면 각각 적용해야 한다.
+<div class="note stuck"><b>merge했으니 DB도 바뀐 줄 알았다</b><p>파일은 그냥 코드다. 어느 DB에 적용할지는 브랜치가 아니라 <b><code>DATABASE_URL</code></b> 이 정한다. 이걸 놓쳐서 확인용 사이트에서만 500 에러가 난 적이 있다. 그때의 기록은 <a href="{{ site.baseurl }}{% post_url 2026-09-19-neon-migration %}">여기에 정리했다</a>.</p></div>
 
-```text
-로컬 DB          → 기능 개발하면서 적용
-Preview DB       → dev에 merge한 뒤 적용
-Production DB    → main에 반영해서 배포할 때 적용
-```
+<section class="recap">
+<h2>한 번에 정리하면</h2>
+<p>DB 구조의 변경도 <b>파일로 남기고, DB마다 적용한다</b>.</p>
+<ol>
+<li><span>내가 바꾼 구조를 팀원이 모른다</span><b>SQL 파일로 만들어 커밋한다</b></li>
+<li><span>어디까지 적용했는지 모른다</span><b><code>db:migrate:status</code>로 본다</b></li>
+<li><span>이미 적용한 파일에 실수가 있다</span><b>고치지 말고 새 번호로 추가한다</b></li>
+<li><span>새 DB를 만들어야 한다</span><b>1번부터 모두 실행하면 같은 구조가 된다</b></li>
+</ol>
+</section>
 
-중요한 건 순서다. 최신 코드는 새 컬럼을 사용하는데 DB에 그 컬럼이 없으면 그 순간 에러가 난다. 그래서 **DB를 먼저 최신으로 만들고 코드를 배포하는 쪽**이 대체로 안전하다. (컬럼을 삭제하는 경우는 반대로, 코드에서 먼저 안 쓰게 만든 다음 지워야 한다.)
+<div class="quiz">
+<b>스스로 확인해 보기</b>
+<details><summary><span>Migration 파일이 <code>main</code>에 들어갔다. 서비스 DB에 새 컬럼이 있을까?</span></summary><p>아직 없을 수 있다. 그 DB에 <code>migrate</code>를 실행해야 생긴다.</p></details>
+<details><summary><span>컬럼을 추가하는 변경에서 코드를 먼저 배포하면?</span></summary><p>없는 컬럼을 찾다가 에러가 난다. DB를 먼저 바꾼다.</p></details>
+</div>
 
-실제로 이 순서가 어긋나서 Preview 환경만 500이 났던 기록은 [따로 정리해뒀다]({{ site.baseurl }}{% post_url 2026-09-19-neon-migration %}).
-
-## 헷갈렸던 점
-
-| 헷갈렸던 것 | 실제 |
-|------|------|
-| Migration 파일을 merge하면 DB도 바뀐다 | 파일은 코드일 뿐이다. 대상 DB에 실행해야 바뀐다 |
-| 코드 브랜치를 바꾸면 연결 DB도 따라 바뀐다 | DB는 `DATABASE_URL` 같은 연결 정보가 결정한다 |
-| 구조를 바꾸려면 이미 만든 파일을 고치면 된다 | 남들은 이미 그 파일을 적용했다. 수정 대신 새 번호의 파일을 추가한다 |
-| `db:migrate:status`와 `db:migrate`는 비슷하다 | `status`는 조회(변경 없음), `migrate`는 실제 DB 변경 |
-| Migration은 한 번 만들어두면 알아서 유지된다 | 환경마다 따로 적용된다. 새 DB를 만들면 처음부터 다시 적용해야 한다 |
-
-특히 마지막 항목이 감이 잘 안 왔는데, 반대로 생각하니 이해가 됐다. Migration이 1번부터 순서대로 다 있으면, 빈 DB에 전부 실행하는 것만으로 지금과 똑같은 구조를 만들 수 있다. 그게 Migration을 순서대로 쌓아두는 이유이기도 하다.
-
-## 더 학습하면 좋은 개념
-
-- **롤백(down migration)** — 적용한 Migration을 되돌리는 방법. 적용만 해봤고 되돌려본 적은 없다. 되돌릴 수 없는 변경(컬럼 삭제 등)은 어떻게 하는지 아직 모른다.
-- **데이터 Migration** — 구조가 아니라 기존 데이터 자체를 바꾸는 경우. 예를 들어 컬럼을 둘로 쪼개면서 기존 값을 옮겨야 할 때가 있다고 한다.
-- **무중단 배포와 호환성** — 컬럼 삭제나 이름 변경을 한 번에 하면 배포 중에 에러가 난다고 들었다. 여러 단계로 나눠서 적용하는 패턴이 있다고 한다.
-- **Migration 도구** — 지금은 직접 만든 스크립트를 쓰는데, Drizzle Kit이나 Prisma Migrate가 파일 생성과 이력 관리를 어떻게 하는지 비교해보고 싶다.
-- **seed 데이터** — 구조를 만든 뒤 초기 데이터를 넣는 과정. Migration과 어떻게 구분해서 관리하는지 아직 안 써봤다.
-
-## 참고 자료
-
-- [Understanding Migrations - Prisma Docs](https://www.prisma.io/docs/orm/prisma-migrate/understanding-prisma-migrate/mental-model)
-- [ALTER TABLE - PostgreSQL Documentation](https://www.postgresql.org/docs/current/sql-altertable.html)
+<section class="after">
+<h2>더 학습하면 좋은 개념</h2>
+<ul>
+<li><b>롤백(down migration)</b>: 적용한 Migration을 되돌리는 방법. 적용만 해봤고 되돌려본 적은 없다. 되돌릴 수 없는 변경(컬럼 삭제 등)은 어떻게 하는지 아직 모른다.</li>
+<li><b>데이터 Migration</b>: 구조가 아니라 기존 데이터 자체를 바꾸는 경우. 예를 들어 컬럼을 둘로 쪼개면서 기존 값을 옮겨야 할 때가 있다고 한다.</li>
+</ul>
+<h2>참고 자료</h2>
+<ul>
+<li><a href="https://www.prisma.io/docs/orm/prisma-migrate/understanding-prisma-migrate/mental-model">Understanding Migrations - Prisma Docs</a></li>
+<li><a href="https://www.postgresql.org/docs/current/sql-altertable.html">ALTER TABLE - PostgreSQL Documentation</a></li>
+</ul>
+</section>

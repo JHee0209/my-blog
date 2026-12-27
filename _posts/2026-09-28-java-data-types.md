@@ -12,73 +12,86 @@ snippet: |
   long l = 10;    // 8 byte
   float f = 3.14f;
   double d = 3.14;
+look: new
 ---
 
-자바에서 변수를 만들 때는 정수 하나를 담더라도 byte, short, int, long 중에 골라야 한다.
+숫자 10 하나를 담는데 `byte`, `short`, `int`, `long` 중에서 골라야 한다. `int` 하나로 다 하면 안 될까?
 
-## 이게 없으면 뭐가 불편할까
+<dl class="gist">
+<div><dt>왜 쓰나</dt><dd>컴퓨터는 모든 값을 0과 1로 저장한다. <b>무엇으로 읽을지</b>, <b>몇 칸을 쓸지</b>를 정해 줘야 한다.</dd></div>
+<div><dt>어떻게 쓰나</dt><dd><code>int age = 20;</code>처럼 이름 앞에 종류를 적는다.</dd></div>
+<div><dt>뭐가 다른가</dt><dd>크기가 클수록 <b>큰 수를 담지만</b> 자리를 더 쓴다. 평소에는 정수는 <code>int</code>, 소수는 <code>double</code>이면 된다.</dd></div>
+</dl>
 
-변수는 값을 담는 상자다. 그런데 상자에 넣을 값이 정수인지, 실수인지, 문자인지, 참/거짓인지 미리 정해두지 않으면 어떻게 될까.
+## 상자마다 담을 수 있는 크기가 다르다
 
-컴퓨터는 모든 값을 그냥 숫자(비트)로 저장한다. 그 숫자를 정수로 읽을지, 문자로 읽을지, 소수점이 있는 실수로 읽을지는 저장할 때 정해둔 종류에 따라 달라진다. 이 종류를 미리 정해두지 않으면 컴퓨터는 메모리에 저장된 값을 어떻게 해석해야 할지 구분하지 못한다.
+<figure class="fig">
+<div class="vals">
+<div class="val"><small>byte </small><b> 1칸 </b><small> -128 ~ 127</small></div>
+<div class="val"><small>short </small><b> 2칸 </b><small> 약 ±3만</small></div>
+<div class="val"><small>int </small><b> 4칸 </b><small> 약 ±21억</small></div>
+<div class="val"><small>long </small><b> 8칸 </b><small> 거의 끝이 없다</small></div>
+</div>
+<figcaption>한 칸은 1byte다.</figcaption>
+</figure>
 
-## 한 문장으로 말하면
-
-자료형은 변수에 담을 값의 종류와, 그 값이 메모리에서 차지할 크기를 미리 정해두는 것이다.
-
-자료형은 그릇과 비슷하다. 종지에는 간장을 담고 냄비에는 국을 담듯이, 담을 값의 종류와 양에 맞는 그릇을 고르는 것과 같다. 다만 이 비유에는 한계가 있다. 그릇은 크기만 다르지만 자료형은 크기뿐 아니라 담는 값의 종류(정수, 실수, 문자, 논리)도 다르다.
-
-## 직접 해보기
-
-오늘 연습한 코드로 정수형과 실수형을 각각 선언해봤다.
+<p class="code-file"><b>자료형 고르기</b></p>
 
 ```java
-// 숫자형 - 정수를 담는 자료형
-byte b = 10;    // 1 byte (표현 범위: -128 ~ 127)
-short s = 10;   // 2 byte
-int i = 10;     // 4 byte
-long l = 10;    // 8 byte
-
-// 숫자형 - 실수를 담는 자료형
-float f = 3.14f;    // 4 byte, 뒤에 f를 붙여 float임을 표시한다
-double d = 3.14;    // 8 byte
+int price = 13000;
+long population = 8200000000L;   // 21억이 넘으면 long, 끝에 L
+double rate = 3.14;
+float f = 3.14f;                 // float은 끝에 f
+char grade = 'A';                // 글자 하나, 작은따옴표
+boolean open = true;             // 참 또는 거짓
 ```
 
-정수형 네 개(byte, short, int, long)는 전부 정수를 담는데도 크기가 다르다. 실수형도 float과 double 두 가지로 나뉜다.
+<div class="note stuck"><b>L을 안 붙이면 에러가 난다</b><p>숫자만 적으면 자바는 <code>int</code>로 읽는다. 82억은 <code>int</code>에 안 들어가니 <b>담기도 전에</b> 에러가 난다. <code>L</code>은 "이 숫자는 <code>long</code>이야"라는 표시다. <code>float</code>의 <code>f</code>도 같다. 소수를 그냥 적으면 <code>double</code>로 읽는다.</p></div>
 
-## 헷갈렸던 점
+<div class="choose"><b>언제 무엇을 쓸까</b><ul>
+<li><span>보통의 정수</span><b><code>int</code></b></li>
+<li><span>21억을 넘을 수 있는 수(인구, 조회 수, 시간을 밀리초로)</span><b><code>long</code></b></li>
+<li><span>소수</span><b><code>double</code></b></li>
+<li><span>작은 수를 아주 많이 모아 둘 때(파일, 이미지 내용)</span><b><code>byte</code></b></li>
+<li><span>돈처럼 딱 맞아야 하는 소수</span><b><code>double</code> 말고 <code>BigDecimal</code></b></li>
+</ul></div>
 
-처음에는 "왜 정수 담는 자료형이 이렇게 여러 개로 나뉘어 있을까"가 이해되지 않았다. int 하나로 통일하면 안 되는 걸까 싶었다.
+`int`로 통일해도 대부분은 된다. 하지만 배열에 백만 개를 담으면 `byte`는 1MB, `int`는 4MB다. 이럴 때 작은 상자가 필요하다.
 
-자바 공식 튜토리얼을 찾아보니, 크기가 다른 이유는 두 가지였다.
+## 왜 하필 -128부터 127일까?
 
-- **메모리 절약** — 배열처럼 같은 자료형의 값을 대량으로 저장할 때, 작은 자료형을 쓰면 메모리를 아낄 수 있다.
-- **코드로 의도를 드러냄** — 변수의 값 범위가 제한되어 있다는 사실 자체가 "이 값은 이 정도 크기를 넘지 않는다"는 문서 역할을 한다.
+1byte는 0과 1이 들어가는 자리 8개다. 나올 수 있는 모양은 2를 여덟 번 곱한 **256가지**다. 이것을 음수와 나눠 쓴다.
 
-크기가 커질수록 표현할 수 있는 값의 범위도 넓어진다. 대신 메모리를 더 많이 차지한다.
+<figure class="fig">
+<div class="flow"><span class="node off">128 ~ -1 <small>128가지</small></span><span class="node key">0 ~ 127 <small>128가지</small></span></div>
+<figcaption>0도 한 자리를 쓴다. 그래서 양수 쪽은 128이 아니라 127에서 끝난다.</figcaption>
+</figure>
 
-| 자료형 | 크기 | 표현 범위 |
-|--------|------|-----------|
-| byte | 1 byte | -128 ~ 127 |
-| short | 2 byte | -32,768 ~ 32,767 |
-| int | 4 byte | -2³¹ ~ 2³¹-1 |
-| long | 8 byte | -2⁶³ ~ 2⁶³-1 |
+127에 1을 더하면 어떻게 될까? [다음 글]({{ site.baseurl }}{% post_url 2026-09-28-java-byte-overflow %})에서 이어진다.
 
-예를 들어 byte는 1바이트(8비트)만 쓰기 때문에 -128부터 127까지만 담을 수 있다. 이 범위를 넘는 값(예: 200)을 담으려면 short나 int처럼 더 큰 자료형을 써야 한다.
+<section class="recap">
+<h2>한 번에 정리하면</h2>
+<p>자료형은 <b>무엇을 담을지</b>와 <b>얼마나 큰 상자인지</b>를 정한다.</p>
+<ol>
+<li><span>값이 숫자인지 글자인지 모른다</span><b>종류를 적는다</b></li>
+<li><span>수가 21억을 넘는다</span><b><code>long</code>에 <code>L</code>을 붙인다</b></li>
+</ol>
+</section>
 
-**그런데 왜 하필 -128부터 127일까.** 비트(bit)는 컴퓨터가 값을 저장하는 가장 작은 단위로, 0 또는 1 두 가지만 나타낼 수 있다. 비트가 n개 있으면 만들 수 있는 조합은 2를 n번 곱한 수(2ⁿ)만큼이다. 1바이트는 8비트니까 2⁸ = 256가지 조합이 나온다.
+<div class="quiz">
+<b>스스로 확인해 보기</b>
+<details><summary><span><code>byte b = 200;</code>은 될까?</span></summary><p>안 된다. <code>byte</code>는 127까지라 컴파일 에러가 난다.</p></details>
+<details><summary><span><code>float f = 3.14;</code>는 왜 에러일까?</span></summary><p><code>3.14</code>는 <code>double</code>이라 더 작은 <code>float</code>에 그냥 넣을 수 없다. <code>3.14f</code>로 적는다.</p></details>
+</div>
 
-자바의 정수 자료형은 이 256가지 조합 중 절반은 0을 포함한 양수(0~127, 128개)에, 나머지 절반은 음수(-128~-1, 128개)에 나눠 쓴다. 그래서 최댓값은 127인데 최솟값은 -128로, 절댓값이 한쪽만 하나 더 크다. 이 비트 계산은 [byte 오버플로우 글]({{ site.baseurl }}{% post_url 2026-09-28-java-byte-overflow %})에서 직접 풀어봤다.
-
-비트 수가 늘어나면 표현할 수 있는 조합의 수는 곱절이 아니라 제곱으로 늘어난다. short(16비트)는 2¹⁶ = 65,536가지, int(32비트)는 2³² ≈ 43억 가지, long(64비트)는 2⁶⁴ ≈ 1,800경 가지나 된다. 비트 하나만 늘어나도 표현 범위가 크게 넓어지는 이유다.
-
-## 더 학습하면 좋은 개념
-
-- **형변환(casting)** — 자료형끼리 크기가 다르면 값을 주고받을 때 데이터가 잘리거나 손실될 수 있다. byte에 int 값을 넣으면 무슨 일이 생기는지 알아야 한다.
-- **오버플로우(overflow)** — 자료형이 담을 수 있는 범위를 넘는 값을 넣었을 때 어떻게 되는지 아직 안 해봤다. 크기 제한이 실제로 왜 중요한지 이해하는 데 필요하다.
-- **래퍼 클래스(Wrapper class)** — int, double 같은 기본 자료형을 객체로 다뤄야 할 때(예: 컬렉션에 담을 때) 필요한 개념이다.
-- **리터럴 접미사** — float에는 왜 f를 붙이고 long에는 L을 붙이는지, 이번 코드에서 본 `3.14f`와 연결되는 개념이다.
-
-## 참고 자료
-
-- [Primitive Data Types (The Java Tutorials)](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html)
+<section class="after">
+<h2>더 학습하면 좋은 개념</h2>
+<ul>
+<li><b>형변환(casting)</b>: 자료형끼리 크기가 다르면 값을 주고받을 때 데이터가 잘리거나 손실될 수 있다. byte에 int 값을 넣으면 무슨 일이 생기는지 알아야 한다.</li>
+<li><b>오버플로우(overflow)</b>: 자료형이 담을 수 있는 범위를 넘는 값을 넣었을 때 어떻게 되는지 아직 안 해봤다. 크기 제한이 실제로 왜 중요한지 이해하는 데 필요하다.</li>
+</ul>
+<h2>참고 자료</h2>
+<ul>
+<li><a href="https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html">Primitive Data Types (The Java Tutorials)</a></li>
+</ul>
+</section>

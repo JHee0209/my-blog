@@ -8,65 +8,84 @@ tags: [Java, JDK, JVM]
 snippet: |
   javac Application.java
   java Application
+look: new
 ---
 
-자바로 짠 코드는 저장한 파일 그대로 실행되지 않고, 실행 전에 한 번 변환하는 과정을 거친다.
+`Application.java`를 저장하고 바로 실행하면 될 것 같은데, 그 사이에 `javac`라는 단계가 하나 있다. 왜 한 번 더 거칠까?
 
-## 이게 없으면 뭐가 불편할까
+<dl class="gist">
+<div><dt>왜 쓰나</dt><dd>자바 코드는 <b>사람이 읽는 글자</b>다. 컴퓨터는 그대로 실행하지 못해서 먼저 옮겨 적어야 한다.</dd></div>
+<div><dt>어떻게 쓰나</dt><dd><code>javac</code>로 옮기고 <code>java</code>로 실행한다.</dd></div>
+<div><dt>뭐가 다른가</dt><dd><b>JVM</b>은 실행하는 것, <b>JRE</b>는 실행에 필요한 묶음, <b>JDK</b>는 만드는 도구까지 든 묶음이다.</dd></div>
+</dl>
 
-자바 소스 코드(`.java` 파일)는 사람이 읽을 수 있는 글자로 되어 있다. 컴퓨터는 이 글자를 그대로 읽고 실행하지 못한다. 그래서 실행하기 전에 컴퓨터가 처리할 수 있는 형태로 한 번 바꿔주는 과정이 필요하다. 이 과정이 없으면 자바로 짠 코드는 그냥 텍스트 파일일 뿐, 프로그램으로 돌아가지 않는다.
+## 코드가 실행되기까지
 
-## 한 문장으로 말하면
+<figure class="fig">
+<div class="flow"><span class="node">Application.java <small>사람이 쓴 코드</small></span><i class="ar">javac →</i><span class="node key">Application.class <small>바이트코드</small></span><i class="ar">java →</i><span class="node">JVM</span><i class="ar">→</i><span class="node">실행</span></div>
+</figure>
 
-자바 코드를 실행 가능한 상태로 바꿔주는 과정을 컴파일이라고 하고, JDK(Java Development Kit)는 이 컴파일과 실행에 필요한 도구를 모아놓은 것이다.
-
-컴파일은 번역과 비슷하다. 외국어로 쓴 설명서를 기계가 알아듣는 언어로 옮기는 것과 같다. 다만 이 비유에는 한계가 있다. 보통의 번역은 한 번 하면 끝나지만, 자바는 번역된 결과(바이트코드)를 JVM이 실행하는 순간에 다시 한번 그때그때 해석한다는 점이 다르다.
-
-## 그림으로 보기
-
-```mermaid
-flowchart LR
-    A[소스코드] --> B[컴파일러]
-    B --> C[바이트코드]
-    C --> D[JVM]
-    D --> E[실행]
-```
-
-`.java` 소스 코드를 컴파일러(javac)가 바이트코드(`.class`)로 바꾸고, 이 바이트코드를 JVM이 실행한다.
-
-## 직접 해보기
-
-아래는 이 흐름을 보여주는 예시 코드다. 앞서 작성한 `Application.java`를 기준으로 실제 실행하면 이런 명령어가 된다.
+<p class="code-file"><b>터미널</b></p>
 
 ```bash
-javac Application.java
-java Application
+javac Application.java    # .class 파일이 생긴다
+java Application          # 그 파일을 JVM이 실행한다. .class는 안 붙인다
 ```
 
-첫 번째 줄(`javac`)은 `.java` 소스 코드를 읽어서 JVM에서 실행할 수 있는 `.class` 파일(바이트코드)로 컴파일한다. 자바 공식 문서에서도 javac는 소스 파일을 읽어서 JVM에서 실행되는 클래스 파일로 컴파일하는 명령어라고 설명한다.
+IntelliJ에서는 초록 버튼을 누르면 두 줄을 대신 해 준다. 그래서 안 보였을 뿐이다.
 
-두 번째 줄(`java`)은 JVM을 실행시켜서, 컴파일된 클래스를 불러오고 그 클래스의 `main()` 메서드를 호출한다. 자바 공식 문서에서도 java 명령어는 JVM을 시작시키고, 지정한 클래스를 불러와서 그 클래스의 main() 메서드를 호출하는 방식으로 자바 애플리케이션을 실행시킨다고 설명한다.
+## 왜 컴퓨터 말로 바로 안 옮길까?
 
-## 헷갈렸던 점
+윈도우와 맥은 알아듣는 말이 다르다. 바로 옮기면 컴퓨터마다 따로 만들어야 한다.
 
-JDK, JRE, JVM은 이름이 비슷해서 헷갈리기 쉽다. 셋의 관계를 정리하면 이렇다.
+<figure class="fig">
+<div class="flow down"><span class="node key">Application.class <small>한 번만 만든다</small></span><i class="ar">↓</i><span class="node">윈도우용 JVM</span><span class="node">맥용 JVM</span><span class="node">리눅스용 JVM</span></div>
+<figcaption>자바는 중간 말(바이트코드)로 한 번만 옮긴다. 마지막 통역은 각 컴퓨터에 있는 JVM이 한다.</figcaption>
+</figure>
 
-| 이름 | 역할 |
-|------|------|
-| JVM | 바이트코드를 실행하는 가상 머신 |
-| JRE | JVM에 실행용 라이브러리를 더한 것 |
-| JDK | JRE에 컴파일 등 개발 도구(javac 등)를 더한 것 |
+그래서 내 윈도우에서 만든 파일을 리눅스 서버에 그대로 올릴 수 있다.
 
-즉 JDK 안에 JRE가 있고, JRE 안에 JVM이 있는 구조다. 코드를 직접 짜고 컴파일해야 하는 개발 단계에서는 JDK가 필요하고, 이미 컴파일된 프로그램을 실행만 하는 경우에는 JRE만 있어도 된다.
+## JDK, JRE, JVM은 뭐가 다를까?
 
-## 더 학습하면 좋은 개념
+이름이 비슷해서 헷갈렸다. **큰 상자 안에 작은 상자**가 들어 있는 모양이다.
 
-- **바이트코드** — `.class` 파일 안에 실제로 무엇이 들어있고, JVM이 이걸 어떻게 기계어로 바꿔서 실행하는지 더 자세히 알아볼 필요가 있다.
-- **패키지(package)** — 앞서 작성한 코드에 있던 `package com.wanted.b_variable.module01;`이 클래스를 어떻게 묶어주는지 아직 정확히 모른다.
-- **main 메서드의 조건** — `public static void main(String[] args)`가 왜 꼭 이 모양이어야 하는지는 다음에 알아봐야 한다.
-- **변수와 자료형** — 오늘 정리한 [자료형 개념]({{ site.baseurl }}{% post_url 2026-09-28-java-data-types %})과 이어지는, 코드 안에서 실제로 값을 다루는 다음 단계다.
+<figure class="fig">
+<div class="cards n3">
+<div class="card"><h4>JVM</h4><p>바이트코드를 <b>실행</b>한다</p></div>
+<div class="card"><h4>JRE</h4><p>JVM + 실행에 필요한 기본 기능</p></div>
+<div class="card"><h4>JDK</h4><p>JRE + <b>만드는 도구</b>(<code>javac</code> 등)</p></div>
+</div>
+</figure>
 
-## 참고 자료
+<div class="choose"><b>무엇이 필요할까</b><ul>
+<li><span>코드를 쓰고 컴파일한다</span><b>JDK</b></li>
+<li><span>이미 만든 프로그램을 실행만 한다</span><b>JRE면 된다. 요즘은 따로 안 나눠 주는 경우가 많아 그냥 JDK를 설치한다</b></li>
+</ul></div>
 
-- [javac Command (JDK 21 Tool Specifications)](https://docs.oracle.com/en/java/javase/21/docs/specs/man/javac.html)
-- [java Command (JDK 21 Tool Specifications)](https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html)
+<section class="recap">
+<h2>한 번에 정리하면</h2>
+<p>코드를 <b>한 번 옮겨 두면</b>, JVM이 있는 곳 어디서나 실행된다.</p>
+<ol>
+<li><span>컴퓨터가 코드를 못 읽는다</span><b><code>javac</code>로 바이트코드를 만든다</b></li>
+<li><span>컴퓨터마다 말이 다르다</span><b>각자의 JVM이 통역한다</b></li>
+</ol>
+</section>
+
+<div class="quiz">
+<b>스스로 확인해 보기</b>
+<details><summary><span>코드를 고치고 <code>java Application</code>만 다시 실행하면 바뀐 내용이 나올까?</span></summary><p>안 나온다. <code>.class</code>가 옛날 것이다. <code>javac</code>부터 다시 해야 한다.</p></details>
+<details><summary><span><code>.class</code> 파일은 맥에서도 실행될까?</span></summary><p>맥에 JVM이 있으면 된다.</p></details>
+</div>
+
+<section class="after">
+<h2>더 학습하면 좋은 개념</h2>
+<ul>
+<li><b>바이트코드</b>: <code>.class</code> 파일 안에 실제로 무엇이 들어있고, JVM이 이걸 어떻게 기계어로 바꿔서 실행하는지 더 자세히 알아볼 필요가 있다.</li>
+<li><b>패키지(package)</b>: 앞서 작성한 코드에 있던 <code>package com.wanted.b_variable.module01;</code>이 클래스를 어떻게 묶어주는지 아직 정확히 모른다.</li>
+</ul>
+<h2>참고 자료</h2>
+<ul>
+<li><a href="https://docs.oracle.com/en/java/javase/21/docs/specs/man/javac.html">javac Command (JDK 21 Tool Specifications)</a></li>
+<li><a href="https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html">java Command (JDK 21 Tool Specifications)</a></li>
+</ul>
+</section>

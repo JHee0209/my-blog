@@ -9,160 +9,94 @@ snippet: |
   int score1 = 80;
   Integer score2 = null;   // 시험 안 봄
   int score3 = score2;     // 에러 발생
+look: new
 ---
 
-기본 자료형(`int`)은 숫자 그대로를 담고, 래퍼 클래스(`Integer`)는 숫자를 상자에 담은 것이어서 상자를 비워 둘 수 있다.
+철수는 80점, 영희는 아파서 시험을 못 봤다. 영희 점수에 `0`을 적으면 "0점을 받았다"가 된다. "점수가 없음"은 어떻게 적을까?
 
-## 이게 없으면 뭐가 불편할까
+<dl class="gist">
+<div><dt>왜 쓰나</dt><dd><code>int</code>는 숫자만 담는 칸이라 <b>비워 둘 수 없다</b>. <code>List&lt;int&gt;</code>도 만들 수 없다.</dd></div>
+<div><dt>어떻게 쓰나</dt><dd>비어 있을 수 있거나 <code>List</code>에 담을 때만 <code>Integer</code>를 쓴다.</dd></div>
+<div><dt>뭐가 다른가</dt><dd><code>int</code>는 숫자 <b>그 자체</b>, <code>Integer</code>는 숫자를 담은 <b>상자</b>다. 상자는 비워 둘 수 있고, 비교는 <code>equals</code>로 한다.</dd></div>
+</dl>
 
-반 학생들의 시험 점수표를 만든다고 해 보자. 철수는 80점을 받았다. 영희는 아파서 시험을 못 봤다. 영희의 점수 칸에는 무엇을 적어야 할까?
+## 숫자와 숫자를 담은 상자
 
-`0`이라고 적으면 "시험을 봤는데 0점"이라는 뜻이 된다. 영희가 억울하다. 필요한 건 **"아직 점수가 없음"을 뜻하는 빈 칸**이다.
+<figure class="fig">
+<div class="duo">
+<div class="pane"><small>int</small><div class="flow"><span class="node">80 <small>숫자 그대로</small></span></div><ul class="chk"><li class="y">비워 둘 수 없다. 항상 숫자가 있다</li><li class="y"><code>==</code>로 비교한다</li></ul></div>
+<div class="pane"><small>Integer</small><div class="flow"><span class="node key">80 <small>상자에 담겨 있다</small></span><span class="node off">null <small>빈 상자</small></span></div><ul class="chk"><li class="y">비워 둘 수 있다</li><li class="y"><code>List&lt;Integer&gt;</code>에 담을 수 있다</li></ul></div>
+</div>
+</figure>
 
-그런데 자바의 `int`는 숫자만 담는 칸이다. 비워 둘 수가 없다. [DB의 NULL이 0.0으로 읽힐 때 해결하기]({{ site.baseurl }}{% post_url 2026-10-17-java-jdbc-getfloat-null %})에서 이 문제를 직접 겪었다. 보너스를 받지 않는 직원이 "보너스 0원"으로 바뀌어 버렸다.
-
-또 하나 불편한 점이 있다. 점수들을 목록(`List`)에 모으려고 `List<int>`라고 쓰면 에러가 난다. 공식 튜토리얼에서도 `<>` 안에는 기본 자료형을 쓸 수 없다고 설명한다. 이 두 문제를 풀어 주는 것이 래퍼 클래스다.
-
-## 한 문장으로 말하면
-
-선물에 비유해 보자. 기본 자료형은 **선물 그 자체**다. 래퍼 클래스는 **선물을 넣은 포장 상자**다. 상자는 비워 둘 수 있고, 상자에는 설명서(기능)도 붙일 수 있다.
-
-정확한 이름도 붙여 두자. **기본 자료형(primitive type)** 은 자바에 처음부터 들어 있는 숫자나 글자 같은 값이다. 공식 튜토리얼에서는 기본 자료형이 클래스로 만든 객체가 아니라고 설명한다. **래퍼 클래스(wrapper class)** 는 기본 자료형 값 하나를 객체로 감싸는 클래스다. `Integer`는 `int` 하나를 감싼다.
-
-비유에는 한계가 있다. 포장을 풀면 선물은 그대로지만, 자바에서 상자 두 개를 `==`로 비교하면 안에 든 선물이 아니라 "같은 상자인가"를 묻게 된다. 아래 "헷갈렸던 점"에서 자세히 본다.
-
-> 한 줄 요약: 기본 자료형은 선물 그대로, 래퍼 클래스는 포장 상자다.
-
-둘의 차이를 표로 보면 이렇다.
-
-| 비교 | 기본 자료형 (`int`) | 래퍼 클래스 (`Integer`) |
-|------|---------------------|-------------------------|
-| 비유 | 선물 그 자체 | 포장 상자 |
-| 비워 두기(`null`) | 못 한다 | 할 수 있다 |
-| `List`에 담기 | `List<int>`는 에러 | `List<Integer>` 가능 |
-| 설명서(기능) | 없다 | 있다 (예: 문자를 숫자로 바꾸는 `Integer.parseInt`) |
-
-## 그림으로 보기
-
-```mermaid
-flowchart LR
-    A[int] -->|오토박싱| B[Integer]
-    B -->|값이 있으면| A
-    B -->|null이면| C[에러]
-```
-
-`int`를 `Integer`에 넣을 때는 자동으로 상자에 담고, 꺼낼 때는 자동으로 상자를 푼다. 그런데 상자가 비어 있으면(`null`) 풀 때 에러가 난다.
-
-## 직접 해보기
-
-시험 점수표를 코드로 만들어 보자. 아래는 이해를 돕기 위한 예시 코드다.
+<p class="code-file"><b>점수표</b></p>
 
 ```java
-int score1 = 80;
-Integer score2 = null;   // 시험 안 봄
-int score3 = score2;     // 에러 발생
+int cheolsu = 80;
+Integer younghee = null;    // 시험을 안 봤다
 ```
 
-한 줄씩 읽어 보자.
+`int`는 `Integer`, `char`는 `Character`다. 나머지는 앞글자만 대문자로 바꾸면 된다(`float` → `Float`). 이런 상자를 **래퍼 클래스**라고 부른다.
 
-1. `int score1 = 80;` 철수의 점수다. 숫자 80을 그대로 담는다.
-2. `Integer score2 = null;` 영희의 점수다. 상자를 비워 두었다. "점수 없음"을 표현할 수 있다.
-3. `int score3 = score2;` 영희의 상자를 풀어서 `int` 칸에 넣으려 한다. 꺼낼 숫자가 없으니 `NullPointerException`이 난다.
+`Integer`에는 쓸 만한 기능도 들어 있다. `Integer.parseInt("80")`은 글자를 숫자로 바꾼다.
 
-두 번째 줄처럼 `int`가 아닌 `Integer`를 쓴 덕분에 "점수 없음"을 표현했다. 세 번째 줄은 그 대가다. 비어 있을 수 있는 상자는 풀기 전에 비어 있는지 확인해야 한다.
+## 담고 꺼내는 일은 자바가 해 준다
 
-우리 블로그의 `EmployeeDTO`에도 같은 구분이 있다.
+`int`와 `Integer`는 섞어 써도 된다. 상자에 담는 것(**오토박싱**)과 꺼내는 것(**언박싱**)을 자동으로 해 준다. 그런데 **빈 상자**가 문제다.
+
+<figure class="fig">
+<div class="duo">
+<div class="pane"><small>값이 있으면</small><div class="flow"><span class="node">Integer 80</span><i class="ar">꺼낸다 →</i><span class="node key">int 80</span></div></div>
+<div class="pane"><small>비어 있으면</small><div class="flow"><span class="node off">Integer null</span><i class="ar x">꺼낸다 →</i><span class="node off">에러</span></div><span class="big bad"><code>NullPointerException</code>이 난다</span></div>
+</div>
+</figure>
+
+<p class="code-file"><b>빈 상자를 꺼내면</b></p>
 
 ```java
-private int empSalary;
-private Float empBonus;
+Integer younghee = null;
+int score = younghee;                           // 에러
+int safe = (younghee != null) ? younghee : 0;   // 비었는지 보고 꺼낸다
 ```
 
-급여는 `int`이고, 보너스는 `Float`(`float`를 감싼 래퍼 클래스)다. 보너스는 받지 않는 직원이 있어서 비어 있을 수 있게 만들었다.
+<div class="note stuck"><b>1000끼리 비교했는데 false가 나왔다</b><p><code>Integer x = 1000, y = 1000;</code>에서 <code>x == y</code>는 <code>false</code>다. 상자에 <code>==</code>를 쓰면 안에 든 숫자가 아니라 <b>같은 상자인지</b>를 묻는다.</p><p>더 헷갈리는 것은 127이면 <code>true</code>라는 점이다. 자바가 -128부터 127까지는 상자를 미리 만들어 두고 함께 쓰기 때문이다. 작은 수로 해 보면 맞는 것 같아 보인다. 그래서 상자는 항상 <b><code>equals</code></b> 로 비교한다.</p></div>
 
-기본 자료형 여덟 개와 짝이 되는 래퍼 클래스는 아래와 같다.
+<div class="choose"><b>언제 무엇을 쓸까</b><ul>
+<li><span>값이 항상 있다(급여, 나이)</span><b><code>int</code></b></li>
+<li><span>비어 있을 수 있다(보너스, 안 본 시험)</span><b><code>Integer</code>, <code>Float</code></b></li>
+<li><span>DB의 <code>NULL</code>을 그대로 받아야 한다</span><b><code>Integer</code>, <code>Float</code></b></li>
+<li><span><code>List</code>나 <code>Map</code>에 담는다</span><b><code>Integer</code></b></li>
+</ul></div>
 
-| 기본 자료형 | 래퍼 클래스 | 담는 것 |
-|-------------|-------------|---------|
-| `byte` | `Byte` | 작은 정수 |
-| `short` | `Short` | 조금 작은 정수 |
-| `int` | `Integer` | 보통 정수 |
-| `long` | `Long` | 큰 정수 |
-| `float` | `Float` | 소수 (작은 크기) |
-| `double` | `Double` | 소수 (큰 크기) |
-| `char` | `Character` | 글자 하나 |
-| `boolean` | `Boolean` | 참 또는 거짓 |
+직원 정보를 담는 `EmployeeDTO`도 그래서 급여는 `int`, 보너스는 `Float`로 만들었다. 보너스가 없는 직원을 `0.0`으로 잘못 읽었던 이야기는 [따로 정리했다]({{ site.baseurl }}{% post_url 2026-10-17-java-jdbc-getfloat-null %}).
 
-이름은 앞글자를 대문자로 바꾸면 된다. 다만 `int`는 `Integer`, `char`는 `Character`로 철자가 다르다. 자료형의 크기와 범위는 [자료형 개념 글]({{ site.baseurl }}{% post_url 2026-09-28-java-data-types %})에 정리해 두었다.
+<section class="recap">
+<h2>한 번에 정리하면</h2>
+<p>기본은 <code>int</code>, <b>비어 있을 수 있으면</b> <code>Integer</code>.</p>
+<ol>
+<li><span>"없음"과 <code>0</code>을 구분해야 한다</span><b><code>Integer</code>에 <code>null</code>을 넣는다</b></li>
+<li><span><code>List&lt;int&gt;</code>가 에러다</span><b><code>List&lt;Integer&gt;</code>로 쓴다</b></li>
+<li><span>꺼내다가 <code>NullPointerException</code>이 난다</span><b>비었는지 확인하고 꺼낸다</b></li>
+</ol>
+</section>
 
-## 헷갈렸던 점
+<div class="quiz">
+<b>스스로 확인해 보기</b>
+<details><summary><span><code>Integer a = 100, b = 100;</code>에서 <code>a == b</code>는 <code>true</code>다. 이렇게 비교해도 될까?</span></summary><p>안 된다. 127을 넘으면 <code>false</code>가 된다. <code>equals</code>를 쓴다.</p></details>
+<details><summary><span>회원의 "마지막 구매 금액"은 어떤 자료형이 맞을까?</span></summary><p>한 번도 안 산 회원은 값이 없다. <code>Integer</code>가 맞다.</p></details>
+</div>
 
-**1. 오토박싱과 언박싱은 무슨 뜻일까?**
-
-오토박싱(autoboxing)은 **자동으로 상자에 담아 주는 것**이다. 언박싱(unboxing)은 **자동으로 상자를 풀어 주는 것**이다. 공식 튜토리얼에서는 컴파일러가 기본 자료형과 래퍼 클래스 사이를 자동으로 바꿔 주는 일이라고 설명한다.
-
-`Integer b = 10;`처럼 `int` 값 10을 `Integer`에 넣으면 오토박싱이 일어난다. 그래서 `List<Integer>`에 `list.add(10)`처럼 숫자를 그냥 넣어도 된다. 컴파일러가 알아서 `Integer.valueOf(10)`으로 바꿔 준다고 튜토리얼에 나온다.
-
-**2. 비어 있는 상자를 풀면 왜 에러가 날까?**
-
-풀 선물이 없기 때문이다. 자바 언어 명세(JLS)에서도 언박싱할 때 값이 `null`이면 `NullPointerException`이 난다고 설명한다. 위 영희의 예시에서 세 번째 줄이 그 경우다.
-
-`EmployeeDTO`에서도 같은 일이 생길 수 있다. `getEmpBonus()`는 `Float`를 돌려준다. 이 값을 `float` 변수에 바로 넣으면, 보너스 없는 직원에서 에러가 난다. 아래는 이해를 돕기 위한 예시 코드다.
-
-```java
-Float bonus = emp.getEmpBonus();   // 보너스 없는 직원이면 null
-float value = bonus;               // 에러 발생
-```
-
-**3. 같은 숫자인데 `==`로 비교하면 왜 `false`가 나올까?**
-
-똑같은 선물이 든 상자 두 개를 떠올려 보자. `==`는 "이 두 상자가 **같은 상자**인가?"를 묻는다. 안에 든 선물이 같아도 상자가 둘이면 답은 `false`다. 안에 든 것이 같은지 묻고 싶으면 `equals`를 쓴다. 아래는 이해를 돕기 위한 예시 코드다.
-
-```java
-Integer a = 127, b = 127;
-System.out.println(a == b);        // true
-
-Integer x = 1000, y = 1000;
-System.out.println(x == y);        // 보통 false
-System.out.println(x.equals(y));   // true
-```
-
-127은 `true`인데 1000은 왜 `false`일까? `Integer.valueOf`는 -128부터 127까지의 상자를 미리 만들어 두고 돌려쓴다고 공식 문서가 설명한다. JLS에도 이 범위의 값은 같은 상자가 나온다고 보장한다. 그래서 127끼리는 같은 상자다.
-
-범위를 벗어난 값은 문서가 결과를 보장하지 않는다. 보통은 `false`가 나오지만, 그것에 기대면 안 된다. 래퍼 클래스의 값을 비교할 때는 `equals`를 쓴다. 공식 문서에서는 `Integer.equals`가 상대가 `null`이 아니고 같은 `int` 값을 가진 `Integer`일 때 `true`라고 설명한다.
-
-> 한 줄 요약: 상자끼리는 `==`가 아니라 `equals`로 비교한다.
-
-**4. 우리 코드에는 `float`와 `Float`가 섞여 있다.**
-
-`EmployeeDTO`의 필드는 `Float empBonus`(대문자)인데, 모든 필드를 한 번에 채우는 생성자의 매개변수는 `float empBonus`(소문자)다. 이 생성자로는 보너스에 `null`을 넣을 수 없다. `float`는 비울 수 없기 때문이다.
-
-반대로 `setEmpBonus(Float empBonus)`는 `Float`를 받는다. 그래서 Setter로는 `null`을 넣을 수 있다. 같은 칸이어도 어떤 길로 넣느냐에 따라 "없음"을 표현할 수 있는지가 달라진다.
-
-**5. 그래서 언제 무엇을 쓸까?**
-
-기본은 기본 자료형을 쓰고, 아래 경우에만 래퍼 클래스를 쓰면 된다.
-
-| 상황 | 쓸 것 | 예 |
-|------|-------|----|
-| 값이 항상 있다 | `int` | 철수의 점수, 직원의 급여 |
-| 값이 비어 있을 수 있다 | `Integer`, `Float` | 시험 못 본 영희의 점수, 보너스 |
-| `List` 같은 목록에 담는다 | `Integer` | 반 전체의 점수 목록 |
-
-> 한 줄 요약: 값이 없을 수 있거나 목록에 담아야 할 때만 래퍼 클래스를 쓴다.
-
-## 더 학습하면 좋은 개념
-
-- **제네릭(Generics)** — `List<Integer>`의 `<>`가 무엇인지, 왜 기본 자료형을 못 받는지 알아야 래퍼 클래스가 필요한 이유가 완전히 이해된다.
-- **NullPointerException** — 언박싱 말고도 `null`에서 에러가 나는 곳이 많다. 어디서 나는지 알면 에러 메시지를 읽고 원인을 찾기 쉬워진다.
-- **`==`와 `equals()`의 차이** — 래퍼 클래스뿐 아니라 `String`을 비교할 때도 같은 문제가 생긴다. 객체를 비교하는 기본 규칙이다.
-- **Optional** — `null`을 직접 다루는 대신 "값이 있을 수도 없을 수도 있음"을 표현하는 자바의 도구다. `null` 검사를 빼먹어서 생기는 에러를 줄이는 방법을 배울 수 있다.
-
-## 참고 자료
-
-- [Primitive Data Types (The Java Tutorials)](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html)
-- [Autoboxing and Unboxing (The Java Tutorials)](https://docs.oracle.com/javase/tutorial/java/data/autoboxing.html)
-- [Restrictions on Generics (The Java Tutorials)](https://docs.oracle.com/javase/tutorial/java/generics/restrictions.html)
-- [Java Language Specification, §5.1.7 Boxing Conversion](https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.1.7)
-- [Java Language Specification, §5.1.8 Unboxing Conversion](https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.1.8)
-- [Integer (Java SE 21 API)](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Integer.html)
+<section class="after">
+<h2>더 학습하면 좋은 개념</h2>
+<ul>
+<li><b>제네릭(Generics)</b>: <code>List&lt;Integer&gt;</code>의 <code>&lt;&gt;</code>가 무엇인지, 왜 기본 자료형을 못 받는지 알아야 래퍼 클래스가 필요한 이유가 완전히 이해된다.</li>
+<li><b>NullPointerException</b>: 언박싱 말고도 <code>null</code>에서 에러가 나는 곳이 많다. 어디서 나는지 알면 에러 메시지를 읽고 원인을 찾기 쉬워진다.</li>
+</ul>
+<h2>참고 자료</h2>
+<ul>
+<li><a href="https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html">Primitive Data Types (The Java Tutorials)</a></li>
+<li><a href="https://docs.oracle.com/javase/tutorial/java/data/autoboxing.html">Autoboxing and Unboxing (The Java Tutorials)</a></li>
+<li><a href="https://docs.oracle.com/javase/tutorial/java/generics/restrictions.html">Restrictions on Generics (The Java Tutorials)</a></li>
+<li><a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.1.7">Java Language Specification, §5.1.7 Boxing Conversion</a></li>
+</ul>
+</section>

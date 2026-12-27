@@ -368,6 +368,7 @@ layout: default
   .post-move .next { grid-column: 1; }
 }
 </style>
+<link rel="stylesheet" href="{{ '/assets/css/note.css' | relative_url }}">
 
 <div class="post-page">
 <div class="post-container">
@@ -406,7 +407,8 @@ layout: default
   </aside>
   {% endif %}
 
-  <div class="post-content">
+  {% assign note_area = site.data.blog_areas | where: "id", page.area | first %}
+  <div class="post-content{% if page.look == 'new' %} is-new{% endif %}" data-palette="{{ note_area.palette }}">
     {{ content }}
   </div>
 

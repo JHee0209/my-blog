@@ -1,0 +1,117 @@
+/* 새 글 디자인 — front matter에 look: new 가 있는 글에만 적용된다.
+   그림은 이미지 대신 HTML 조각으로 그린다. 쓰는 법은 CLAUDE.md 「그림과 상자」 */
+.is-new { --a: #6350e9; --t: #f3f0ff; --l: #d9d1fb; counter-reset: sec; color: #35343f; word-break: keep-all; }
+.is-new[data-palette="mint"] { --a: #0b8a66; --t: #e9f8f2; --l: #b9e6d6; }
+.is-new[data-palette="sky"] { --a: #2f6fd0; --t: #eaf2fe; --l: #c3d9f8; }
+.is-new > p:first-child { margin-bottom: 1.6rem; color: #19182b; font-size: 1.18rem; font-weight: 600; line-height: 1.75; }
+.is-new strong { background: linear-gradient(transparent 62%, var(--t) 62%); }
+
+/* 제목: 왼쪽 막대 대신 큰 숫자 */
+.is-new > h2 { position: relative; counter-increment: sec; margin: 5.2rem 0 1.4rem; padding: 0 0 0 4.4rem; border: 0; color: #19182b; font-size: 1.75rem; font-weight: 800; line-height: 1.4; letter-spacing: -.03em; }
+.is-new > h2::before { content: counter(sec); position: absolute; left: 0; top: -.62rem; width: 3.6rem; color: var(--l); font-size: 4.1rem; font-weight: 800; line-height: 1; letter-spacing: -.06em; }
+.is-new > h2::after { content: ""; position: absolute; left: .1rem; top: 3.75rem; width: 2.2rem; height: 4px; border-radius: 4px; background: var(--a); }
+.is-new > h2 { min-height: 3.9rem; }
+.is-new > h2 + * { margin-top: 1.1rem; }
+.is-new h3 { margin: 2.8rem 0 .9rem; color: #19182b; font-size: 1.22rem; font-weight: 700; }
+.is-new h3::before { display: none; }
+.is-new ul > li::before { background: var(--a); }
+.is-new .code-block { margin: 1.4rem 0 1.8rem; }
+
+/* 그림 */
+.fig { margin: 2.2rem 0 2.4rem; padding: 1.7rem 1.5rem 1.4rem; border-radius: 22px; background: var(--t); font-size: .95rem; line-height: 1.55; }
+.fig figcaption { margin-top: 1.2rem; color: #55536a; font-size: .92rem; text-align: center; }
+.fig b, .fig strong { background: none; }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.pane { padding: 1.2rem 1.1rem; border-radius: 16px; background: #fff; text-align: center; }
+.pane > small { display: block; margin-bottom: .9rem; color: #6d6b80; font-size: .86rem; font-weight: 700; }
+.pane.good { box-shadow: inset 0 0 0 2px var(--a); }
+.pane.good > small { color: var(--a); }
+.flow { display: flex; align-items: center; justify-content: center; gap: .5rem; flex-wrap: wrap; }
+.flow.down { flex-direction: column; gap: .15rem; }
+.node { display: inline-block; padding: .5rem .85rem; border: 1.5px solid #dcd9e8; border-radius: 11px; background: #fff; color: #2b2a38; font-size: .88rem; font-weight: 600; line-height: 1.45; }
+.node small { display: block; color: #777588; font-size: .8rem; font-weight: 500; }
+.node.key { border-color: var(--a); background: var(--a); color: #fff; }
+.node.key small { color: #ffffffd9; }
+.node.soft { border-color: var(--l); background: var(--t); }
+.node.off { border-style: dashed; color: #8d8b9c; background: transparent; }
+.ar { color: #9a97ab; font-style: normal; font-weight: 700; line-height: 1.3; }
+.ar.x { color: #d9503f; }
+.big { display: block; margin-top: 1rem; font-size: 1.02rem; font-weight: 700; color: #19182b; }
+.big.bad { color: #c94434; }
+.big.ok { color: var(--a); }
+.tray { padding: 1.1rem 1rem 1rem; border: 2px solid var(--l); border-radius: 18px; background: #fff; text-align: center; }
+.tray > small { display: block; margin-bottom: .8rem; color: var(--a); font-weight: 700; }
+
+/* 고르는 카드 세 장 */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.card { padding: 1.2rem 1.1rem; border-radius: 16px; background: #fff; }
+.card h4 { margin: 0 0 .7rem; color: #19182b; font-size: 1.05rem; font-weight: 800; }
+.card p { margin: 0; font-size: .9rem; }
+.card.pick { box-shadow: inset 0 0 0 2px var(--a); }
+.card.pick h4 { color: var(--a); }
+.chk { margin: 0 0 .8rem !important; padding: 0 !important; list-style: none; }
+.chk li { margin: 0 0 .25rem !important; padding: 0 0 0 1.4rem !important; font-size: .9rem; }
+.chk li::before { content: "×" !important; left: 0 !important; top: 0 !important; width: auto !important; height: auto !important; background: none !important; color: #d9503f; font-weight: 800; }
+.chk li.y::before { content: "✓" !important; color: var(--a); }
+
+/* 값 비교: 전 → 후 */
+.vals { display: flex; align-items: stretch; justify-content: center; gap: 1rem; }
+.val { flex: 1; max-width: 250px; padding: 1.1rem 1rem; border-radius: 16px; background: #fff; text-align: center; }
+.val small { display: block; color: #6d6b80; font-size: .86rem; }
+.val b { display: block; margin: .25rem 0; color: #19182b; font-size: 2rem; font-weight: 800; letter-spacing: -.03em; }
+.val.bad b { color: #c94434; }
+.val.ok b { color: var(--a); }
+.vals > .ar { align-self: center; font-size: 1.4rem; }
+
+/* 막혔던 점 · 헷갈렸던 점 */
+.note { position: relative; margin: 2.4rem 0; padding: 1.5rem 1.5rem 1.3rem; border-radius: 18px; background: #fff8e8; }
+.note > b:first-child { display: block; margin-bottom: .5rem; background: none; color: #19182b; font-size: 1.08rem; }
+.note > b:first-child::before { content: "헷갈렸던 점"; display: inline-block; margin-right: .6rem; padding: .16rem .6rem; border-radius: 7px; background: #f3c750; color: #3a2c00; font-size: .78rem; font-weight: 700; vertical-align: .12em; }
+.note.stuck { background: #fff1ee; }
+.note.stuck > b:first-child::before { content: "막혔던 점"; background: #e2604f; color: #fff; }
+.note p { margin: 0 0 .7rem; }
+.note p:last-child { margin-bottom: 0; }
+
+/* 한 번에 정리하면: 큰 한 문장 + 「문제 → 답」 */
+.recap { margin: 5.5rem 0 3rem; padding: 2.3rem 2rem 1.5rem; border: 2px solid var(--a); border-radius: 26px; background: linear-gradient(180deg, var(--t), #fff 60%); }
+.is-new .recap h2 { margin: 0 0 .8rem; padding: 0; border: 0; color: var(--a); font-size: 1rem; font-weight: 800; letter-spacing: -.01em; }
+.recap > p { margin: 0 0 1.7rem; color: #19182b; font-size: 1.5rem; font-weight: 800; line-height: 1.5; letter-spacing: -.03em; }
+.recap > p b { background: linear-gradient(transparent 60%, var(--l) 60%); }
+.is-new .recap ol { margin: 0; padding: 0; list-style: none; }
+.is-new .recap ol > li { display: grid; grid-template-columns: 1fr 1.6rem 1.2fr; align-items: center; margin: 0; padding: .85rem 0; border-top: 1px solid #e4e2ec; }
+.recap li span { color: #6d6b80; font-size: .95rem; }
+.recap li::after { content: "→"; grid-area: 1 / 2; color: var(--a); font-weight: 700; }
+.recap li b { grid-column: 3; color: #19182b; font-size: 1.02rem; font-weight: 700; line-height: 1.55; }
+
+/* 스스로 확인 */
+.quiz { margin: 0 0 3.4rem; }
+.quiz > b { display: block; margin-bottom: .8rem; background: none; color: #19182b; font-size: 1.12rem; }
+.quiz summary > span { min-width: 0; }
+.quiz details { margin-bottom: 8px; border: 1px solid #e6e3f0; border-radius: 14px; background: #fff; }
+.quiz summary { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .95rem 1.1rem; color: #2b2a38; font-weight: 600; cursor: pointer; list-style: none; }
+.quiz summary::-webkit-details-marker { display: none; }
+.quiz summary::after { content: "답 보기"; flex: none; color: var(--a); font-size: .85rem; }
+.quiz details[open] summary::after { content: "접기"; }
+.quiz summary:focus-visible { outline: 2px solid var(--a); outline-offset: 2px; border-radius: 14px; }
+.quiz details p { margin: 0; padding: 0 1.1rem 1.05rem; }
+
+/* 더 볼 것: 본문보다 작게 */
+.after { padding-top: 1.8rem; border-top: 1px solid #e8e6ef; font-size: .93rem; }
+.is-new .after h2 { margin: 0 0 .7rem; padding: 0; border: 0; color: #19182b; font-size: 1.08rem; font-weight: 800; }
+.is-new .after ul { margin: 0 0 1.8rem; }
+
+@media (max-width: 640px) {
+  .is-new > p:first-child { font-size: 1.08rem; }
+  .is-new > h2 { margin-top: 4rem; padding-left: 3.1rem; font-size: 1.36rem; }
+  .is-new > h2::before { top: -.3rem; font-size: 3rem; }
+  .fig { padding: 1.2rem .9rem 1.1rem; border-radius: 18px; }
+  .duo, .cards { grid-template-columns: 1fr; }
+  .recap { padding: 1.7rem 1.25rem 1.2rem; border-radius: 20px; }
+  .recap > p { font-size: 1.22rem; }
+  .is-new .recap ol > li { grid-template-columns: 1.5rem 1fr; gap: .15rem 0; }
+  .recap li span { grid-column: 1 / -1; }
+  .recap li::after { grid-area: 2 / 1; }
+  .recap li b { grid-area: 2 / 2; }
+  .is-new > h2 { min-height: 3rem; }
+  .is-new > h2::after { top: 2.95rem; }
+}

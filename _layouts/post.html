@@ -590,3 +590,8 @@ document.querySelectorAll('.post-content pre').forEach(function (pre) {
   });
 });
 </script>
+
+<style>.read-line { position: absolute; z-index: 1; left: 0; right: 0; bottom: -1px; height: 2.4px; background: #6856ed; transform: scaleX(0); transform-origin: 0 50%; pointer-events: none; }
+/* 진행 선과 겹쳐 보이지 않게 글 페이지에서는 메뉴 밑줄을 뺀다 (글자색은 그대로) */
+.site-nav .on { box-shadow: none; }</style>
+<script src="{{ '/assets/js/read-line.js' | relative_url }}" defer></script>

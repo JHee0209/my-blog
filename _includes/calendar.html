@@ -45,7 +45,7 @@
     var d = key.split('-');
     var h = document.createElement('p');
     h.className = 'cal-list-date';
-    h.textContent = (+d[1]) + '월 ' + (+d[2]) + '일 · ' + posts.length + '편';
+    h.textContent = (+d[1]) + '월 ' + (+d[2]) + '일';
     list.appendChild(h);
     posts.forEach(function (p) {
       var a = document.createElement('a');
@@ -74,7 +74,7 @@
         el.type = 'button';
         el.className = 'day';
         el.setAttribute('aria-pressed', 'false');
-        el.setAttribute('aria-label', (m + 1) + '월 ' + d + '일 글 ' + posts.length + '편 보기');
+        el.setAttribute('aria-label', (m + 1) + '월 ' + d + '일 글 보기');
         el.addEventListener('click', (function (k, p, b) { return function () { openList(k, p, b); }; })(key, posts, el));
       }
       el.textContent = d;

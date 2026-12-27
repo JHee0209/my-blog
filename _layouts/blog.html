@@ -23,12 +23,12 @@ layout: default
 
   <div class="tools" role="search">
     <div class="filters" role="group" aria-label="영역으로 거르기">
-      <button type="button" class="chosen" data-area="" aria-pressed="true">전체 {{ site.posts.size }}</button>
+      <button type="button" class="chosen" data-area="" aria-pressed="true">전체</button>
       {% for aid in area_order %}
         {% if aid == "" %}{% continue %}{% endif %}
         {% assign a = site.data.blog_areas | where: "id", aid | first %}
         {% assign a_posts = site.posts | where: "area", aid %}
-        <button type="button" data-area="{{ aid }}" aria-pressed="false">{{ a.label | default: a.name | default: aid }} {{ a_posts.size }}</button>
+        <button type="button" data-area="{{ aid }}" aria-pressed="false">{{ a.label | default: a.name | default: aid }}</button>
       {% endfor %}
     </div>
     <div class="find">
@@ -62,7 +62,6 @@ layout: default
           <h2 id="area-{{ aid }}-h">{{ a.label | default: a.name | default: aid }}</h2>
           <p>{{ a.desc }}</p>
         </div>
-        <span class="count"><b>{{ a_posts.size }}</b>편</span>
       </header>
       {% assign me = path | where: "area", aid | first %}
       {% if me %}
@@ -144,13 +143,12 @@ layout: default
         if (ok) n++;
       });
       p.hidden = !n;
-      p.querySelector('.count b').textContent = n;
       total += n;
       if (n) open++;
     });
     board.classList.toggle('is-one', open === 1);   // 영역 하나만 보일 때는 판을 넓게 편다
     empty.hidden = total > 0;
-    note.textContent = '글 ' + total + '편';
+    note.textContent = total ? '고른 글을 보여 주고 있어요' : '찾는 글이 없어요';
   }
 
   function go(change, push) {

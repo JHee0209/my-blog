@@ -17,6 +17,12 @@ look: new
 
 결제사 하나 바꾸는데 왜 코드를 여러 군데 고쳐야 할까? 이 불편을 하나씩 풀다 보면 Spring이 왜 필요한지 알게 된다.
 
+<dl class="gist">
+<div><dt>왜 쓰나</dt><dd>쓰는 객체를 <code>new</code>로 직접 만들면, 부품을 바꿀 때마다 <b>내 코드도 고쳐야</b> 한다.</dd></div>
+<div><dt>어떻게 쓰나</dt><dd>클래스에 <code>@Component</code>나 <code>@Service</code>를 붙여 Spring에 맡기고, 필요한 객체는 <b>생성자</b>로 받는다.</dd></div>
+<div><dt>뭐가 다른가</dt><dd>필드, setter, 생성자는 객체를 <b>언제 채우느냐</b>가 다르다. 생성자만 비어 있는 순간이 없다.</dd></div>
+</dl>
+
 [JDBC 글]({{ site.baseurl }}{% post_url 2026-10-15-java-jdbc-basics %})까지는 필요한 객체를 모두 `new`로 직접 만들었다. 이번에는 그 일을 Spring에게 맡긴다. 앞에서 남은 문제를 다음 단계가 푸는 순서로 이어진다.
 
 ## 결제사를 바꾸는데 왜 여러 군데를 고칠까?
@@ -224,20 +230,41 @@ public class PaymentService { /* 생략 */ }
 
 `PaymentService`는 `PaymentInterface`가 있어야 일할 수 있다. 이런 관계를 **의존**이라고 한다. 필요한 객체를 직접 만들지 않고 컨테이너가 넣어 주는 것이 **의존성 주입(DI)** 이다. IoC를 실제로 하는 방법이라고 보면 된다.
 
-받는 자리는 세 군데다.
+받는 자리는 세 군데다. 셋 다 동작은 한다. 다른 점은 **객체가 언제 채워지느냐**다.
+
+<figure class="fig">
+<div class="duo">
+<div class="pane"><small>필드 · setter: 먼저 만들고 나중에 채운다</small><div class="flow down"><span class="node">PaymentService를 만든다 <small>결제사 칸: 비어 있음</small></span><i class="ar">↓</i><span class="node off">아직 결제사가 없는 순간 <small>이때 쓰면 에러</small></span><i class="ar">↓</i><span class="node">Spring이 채워 준다 <small>결제사 칸: 네이버페이</small></span></div><span class="big bad">채우는 걸 빠뜨리면 빈 채로 남는다</span></div>
+<div class="pane"><small>생성자: 받아야만 만들어진다</small><div class="flow down"><span class="node">네이버페이를 건넨다</span><i class="ar">↓</i><span class="node key">PaymentService가 만들어진다 <small>처음부터 들어 있음</small></span></div><span class="big ok">비어 있는 순간이 없다</span></div>
+</div>
+<figcaption>카드 단말기를 받아야 문을 여는 가게와, 문부터 열고 단말기를 나중에 받는 가게의 차이다. 나중에 받는 가게는 단말기가 오기 전에 손님이 오면 결제를 못 한다.</figcaption>
+</figure>
+
+### 1) 필드 주입: 칸에 바로 넣는다
 
 ```java
-// 1) 필드 주입
-@Autowired
+@Autowired                      // 알맞은 Bean을 찾아 넣어 줘
+private PaymentInterface paymentInterface;
+```
+
+가장 짧지만 **Spring이 있을 때만** 채워진다. 테스트하려고 직접 `new PaymentService()`로 만들면 결제사 칸이 비어 있고, 밖에서 넣어 줄 방법도 없다. 이 상태로 결제하면 `NullPointerException`이 난다.
+
+### 2) setter 주입: 메서드로 나중에 넣는다
+
+```java
 private PaymentInterface paymentInterface;
 
-// 2) setter 주입
 @Autowired
 public void setPaymentInterface(PaymentInterface paymentInterface) {
     this.paymentInterface = paymentInterface;
 }
+```
 
-// 3) 생성자 주입
+밖에서 넣을 방법은 생겼다. 대신 두 가지가 걱정이다. 이 메서드를 부르는 걸 **잊으면** 비어 있고, 아무 때나 **또 불러서** 다른 결제사로 바꿀 수 있다.
+
+### 3) 생성자 주입: 만들 때 받는다
+
+```java
 private final PaymentInterface paymentInterface;
 
 public PaymentService(PaymentInterface paymentInterface) {
@@ -245,17 +272,45 @@ public PaymentService(PaymentInterface paymentInterface) {
 }
 ```
 
-`@Autowired`는 "알맞은 Bean을 찾아 여기에 넣어 줘"라는 표시다.
+결제사를 안 주면 `new PaymentService()`에서 바로 **컴파일 에러**가 난다. 실행하기 전에 실수를 알 수 있다.
+
+`final`은 "한 번 넣으면 못 바꾼다"는 표시다. 그런데 `final` 칸은 객체가 **만들어질 때** 채워야 한다. 필드와 setter는 만든 뒤에 채우니 `final`을 붙일 수 없고, 생성자는 붙일 수 있다.
+
+| 이런 일이 생기면 | 필드 | setter | 생성자 |
+|---|---|---|---|
+| 결제사를 안 넣었다 | 실행하다가 에러 | 실행하다가 에러 | **만들 때 바로 알려 준다** |
+| 누가 결제사를 바꾸려 한다 | 막지 못한다 | 막지 못한다 | **`final`이 막아 준다** |
+
+### setter는 그럼 언제 쓸까?
+
+**없어도 일할 수 있는 것**을 받을 때 쓴다. 결제 서비스로 생각해 보자.
 
 <figure class="fig">
-<div class="cards">
-<div class="card"><h4>필드</h4><ul class="chk"><li>final을 못 쓴다</li><li>비어 있을 수 있다</li><li>나중에 바뀔 수 있다</li></ul><p>쓰지 않기로 했다.</p></div>
-<div class="card"><h4>setter</h4><ul class="chk"><li>final을 못 쓴다</li><li>비어 있을 수 있다</li><li>나중에 바뀔 수 있다</li></ul><p>없어도 되는 객체를 받을 때만 쓴다.</p></div>
-<div class="card pick"><h4>생성자</h4><ul class="chk"><li class="y">final을 쓸 수 있다</li><li class="y">빠뜨릴 수 없다</li><li class="y">바뀌지 않는다</li></ul><p><b>기본으로 쓴다.</b></p></div>
+<div class="cards n2">
+<div class="card"><h4>결제사</h4><p>없으면 결제를 <b>아예 못 한다</b>. 꼭 필요하니 <b>생성자</b>로 받는다.</p></div>
+<div class="card"><h4>결제 알림 문자</h4><p>없어도 결제는 된다. 문자만 안 갈 뿐이다. 이런 것은 <b>setter</b>로 받아도 된다.</p></div>
 </div>
 </figure>
 
-**생성자 주입을 기본으로 쓴다.** 객체가 만들어질 때 꼭 받아야 해서 빠뜨릴 수 없고, `final`이라 나중에 바뀌지도 않는다.
+아래는 이해를 돕기 위한 예시 코드다. `required = false`는 "없으면 그냥 넘어가라"는 뜻이다.
+
+```java
+@Autowired(required = false)
+public void setSmsSender(SmsSender smsSender) {
+    this.smsSender = smsSender;
+}
+
+// 쓸 때: 있을 때만 보낸다
+if (smsSender != null) {
+    smsSender.send("결제가 끝났습니다");
+}
+```
+
+<div class="choose"><b>세 가지 중 무엇을 쓸까</b><ul>
+<li><span>없으면 일을 못 하는 객체를 받을 때 (거의 대부분)</span><b>생성자</b></li>
+<li><span>없어도 일은 할 수 있는 객체를 받을 때</span><b>setter</b></li>
+<li><span>짧게 쓰고 싶을 때</span><b>그래도 필드 대신 생성자</b></li>
+</ul></div>
 
 <div class="note"><b>@Autowired가 없는데 왜 들어올까?</b><p>생성자가 하나뿐이면 Spring이 그 생성자를 쓴다. 여러 개면 어느 것을 쓸지 <code>@Autowired</code>로 골라 줘야 한다.</p></div>
 
@@ -275,7 +330,7 @@ public PaymentService(PaymentInterface paymentInterface) {
 <b>스스로 확인해 보기</b>
 <details><summary><span>결제사를 카카오페이로 바꾸려면 어디를 고칠까?</span></summary><p><code>AppConfig</code>에서 <code>PaymentService</code>에 넣어 주는 한 줄만 고친다. <code>PaymentService</code>는 건드리지 않는다.</p></details>
 <details><summary><span>Service에 <code>orderId</code> 필드를 두면 왜 위험할까?</span></summary><p>Bean은 기본이 싱글톤이라 모든 요청이 같은 필드를 본다. 다른 손님의 주문 번호로 바뀔 수 있다.</p></details>
-<details><summary><span>생성자 주입을 기본으로 쓰는 이유는?</span></summary><p>객체가 만들어질 때 꼭 받아야 해서 빠뜨릴 수 없고, <code>final</code>이라 나중에 바뀌지 않는다.</p></details>
+<details><summary><span>생성자 주입을 기본으로 쓰는 이유는?</span></summary><p>결제사를 안 주면 객체가 만들어지지 않아서 실수를 바로 안다. <code>final</code>을 붙일 수 있어 나중에 바뀌지도 않는다.</p></details>
 </div>
 
 ### 다음은 웹으로

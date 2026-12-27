@@ -115,3 +115,43 @@
   .is-new > h2 { min-height: 3rem; }
   .is-new > h2::after { top: 2.95rem; }
 }
+
+/* 맨 위 답 상자: 왜 쓰나 · 어떻게 쓰나 · 뭐가 다른가 */
+.gist { margin: 0 0 2.6rem; border-top: 2px solid #19182b; }
+.gist > div { display: grid; grid-template-columns: 7.2rem 1fr; gap: .3rem 1rem; padding: .95rem .2rem; border-bottom: 1px solid #e4e2ec; }
+.gist dt { color: var(--a); font-weight: 800; }
+.gist dd { margin: 0; color: #2b2a38; }
+.is-new .gist b, .is-new .choose b, .is-new .steps b { background: none; }
+
+/* 언제 무엇을 쓸까 */
+.choose { margin: 2.4rem 0; padding: 1.4rem 1.5rem .7rem; border: 2px solid var(--l); border-radius: 20px; }
+.choose > b { display: block; margin-bottom: .5rem; color: #19182b; font-size: 1.1rem; }
+.is-new .choose ul { margin: 0; }
+.is-new .choose li { display: grid; grid-template-columns: 1.3fr 1.6rem 1fr; align-items: center; margin: 0; padding: .75rem 0; border-top: 1px solid #ebe9f2; }
+.is-new .choose li::before { content: "→"; position: static; grid-area: 1 / 2; width: auto; height: auto; background: none; color: var(--a); font-weight: 700; }
+.choose li span { grid-area: 1 / 1; }
+.choose li b { grid-area: 1 / 3; color: var(--a); }
+
+/* 사용 순서 */
+.is-new .steps { margin: 1.8rem 0 2.2rem; padding: 0; list-style: none; counter-reset: st; }
+.is-new .steps > li { position: relative; counter-increment: st; margin: 0; padding: 0 0 1.25rem 3rem; }
+.steps > li::before { content: counter(st); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--a); color: #fff; font-size: .92rem; font-weight: 700; }
+.steps > li:not(:last-child)::after { content: ""; position: absolute; left: .94rem; top: 2.2rem; bottom: .2rem; width: 2px; background: var(--l); }
+.steps b { display: block; color: #19182b; font-size: 1.04rem; line-height: 2rem; }
+.steps span { color: #55536a; font-size: .95rem; }
+
+.duo.tri { grid-template-columns: repeat(3, 1fr); }
+.cards.n2 { grid-template-columns: 1fr 1fr; }
+.cards.n4 { grid-template-columns: 1fr 1fr; }
+.fig > .flow + .flow, .pane .flow + .flow, .tray + .flow, .fig > .flow + .tray, .fig > .tray + .tray { margin-top: .7rem; }
+.fig > p, .pane > p { margin: .6rem 0 0; font-size: .9rem; }
+.is-new .nums { margin: 0; padding: 0 0 0 1.2rem; text-align: left; font-size: .92rem; }
+.is-new .nums li { margin: 0 0 .3rem; }
+@media (max-width: 640px) {
+  .duo.tri, .cards.n2, .cards.n4 { grid-template-columns: 1fr; }
+  .gist > div { grid-template-columns: 1fr; }
+  .is-new .choose li { grid-template-columns: 1.5rem 1fr; gap: .1rem 0; }
+  .choose li span { grid-area: 1 / 1 / 2 / 3; }
+  .is-new .choose li::before { grid-area: 2 / 1; }
+  .choose li b { grid-area: 2 / 2; }
+}

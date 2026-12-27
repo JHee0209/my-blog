@@ -211,6 +211,6 @@ public void registMember(MemberRegistDTO dto) {
 <li><a href="https://docs.spring.io/spring-framework/reference/core/beans/classpath-scanning.html">Spring Framework — Classpath Scanning and Managed Components</a></li>
 <li><a href="https://docs.spring.io/spring-boot/reference/using/using-the-springbootapplication-annotation.html">Spring Boot — Using the @SpringBootApplication Annotation</a></li>
 <li><a href="https://docs.spring.io/spring-boot/how-to/data-initialization.html">Spring Boot — Database Initialization (ddl-auto)</a></li>
-<li><a href="https://jakarta.ee/specifications/platform/9/apidocs/jakarta/persistence/generatedvalue">Jakarta Persistence API — GeneratedValue</a></li>
+<li><a href="https://jakarta.ee/specifications/persistence/3.1/apidocs/jakarta.persistence/jakarta/persistence/GeneratedValue.html">Jakarta Persistence API — GeneratedValue</a></li>
 </ul>
 </section>

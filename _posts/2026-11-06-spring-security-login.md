@@ -241,7 +241,7 @@ public void increaseLoginFailCount() {
 </ul>
 <h2>참고 자료</h2>
 <ul>
-<li><a href="https://docs.spring.io/spring-security/reference/6.0.2/features/integrations/cryptography.html">Spring Security Reference: Spring Security Crypto Module (BCryptPasswordEncoder)</a></li>
+<li><a href="https://docs.spring.io/spring-security/reference/features/integrations/cryptography.html">Spring Security Reference: Spring Security Crypto Module (BCryptPasswordEncoder)</a></li>
 <li><a href="https://docs.spring.io/spring-security/site/apidocs/org/springframework/security/authentication/dao/AbstractUserDetailsAuthenticationProvider.html">Spring Security API: AbstractUserDetailsAuthenticationProvider</a></li>
 <li><a href="https://docs.spring.io/spring-security/site/apidocs/org/springframework/security/authentication/dao/DaoAuthenticationProvider.html">Spring Security API: DaoAuthenticationProvider</a></li>
 <li><a href="https://www.baeldung.com/spring-security-redirect-login">Baeldung: Redirect to the Previously Requested URL after Login</a></li>

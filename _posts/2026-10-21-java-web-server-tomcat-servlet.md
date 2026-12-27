@@ -57,6 +57,8 @@ Tomcat은 주소를 보고 맡을 서블릿을 찾는다. 그 서블릿이 아�
 <li><b><code>doGet</code>이나 <code>doPost</code>를 채운다</b><span>필요한 칸만 <code>@Override</code>로 덮어쓴다.</span></li>
 </ol>
 
+<p class="code-file"><b>QueryStringServlet.java</b> <span>입력값을 받는 서블릿</span></p>
+
 ```java
 @WebServlet(value="/querystring")
 public class QueryStringServlet extends HttpServlet {

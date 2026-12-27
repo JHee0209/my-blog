@@ -25,11 +25,38 @@ look: new
 
 ## 서블릿은 화면을 어떻게 돌려줄까?
 
-<ol class="steps">
-<li><b>형식을 정한다</b><span><code>resp.setContentType(...)</code>. HTML이고 글자는 UTF-8이라고 알려 준다.</span></li>
-<li><b>통로를 꺼낸다</b><span><code>resp.getWriter()</code>. 브라우저로 글자를 보내는 통로다.</span></li>
-<li><b>HTML을 보낸다</b><span><code>out.print(...)</code>로 넣고 <code>flush</code>, <code>close</code>로 마무리한다.</span></li>
-</ol>
+### 브라우저가 받는 것은 사실 글자다
+
+브라우저는 화면 그림을 통째로 받지 않는다. **HTML이라는 글자**를 받아서, 그 글자를 읽고 화면을 그린다. `<h1>안녕</h1>`이라는 글자가 오면 큰 글씨로 "안녕"을 그리는 식이다.
+
+<figure class="fig">
+<div class="duo">
+<div class="pane"><small>index.html을 열 때</small><div class="flow down"><span class="node">웹 서버</span><i class="ar">파일에 적힌 글자를 보낸다 ↓</i><span class="node">브라우저 <small>글자를 읽고 화면을 그린다</small></span></div><span class="big">미리 써 둔 글자</span></div>
+<div class="pane"><small>서블릿 주소를 열 때</small><div class="flow down"><span class="node key">서블릿</span><i class="ar">지금 만든 글자를 보낸다 ↓</i><span class="node">브라우저 <small>글자를 읽고 화면을 그린다</small></span></div><span class="big ok">방금 만든 글자</span></div>
+</div>
+<figcaption>브라우저가 하는 일은 똑같다. 글자를 <b>미리 써 두었는지, 지금 만드는지</b>만 다르다.</figcaption>
+</figure>
+
+그래서 서블릿이 화면을 돌려준다는 말은 **HTML 글자를 만들어서 브라우저로 보낸다**는 뜻이다.
+
+### 왜 getWriter()로 보낼까?
+
+자바에서 글자를 내보낼 때는 `System.out.println`을 썼다. 그런데 이건 **서버 컴퓨터의 콘솔**에 찍힌다. 브라우저를 쓰는 사람에게는 가지 않는다.
+
+`resp.getWriter()`는 **브라우저와 이어진 통로**를 준다. 여기에 `print`를 하면 글자가 브라우저로 간다.
+
+<figure class="fig">
+<div class="duo">
+<div class="pane"><small>System.out.println("안녕")</small><div class="flow"><span class="node">서블릿</span><i class="ar">→</i><span class="node off">서버 콘솔 <small>개발자만 본다</small></span></div><span class="big bad">브라우저에는 빈 화면</span></div>
+<div class="pane"><small>resp.getWriter().print("안녕")</small><div class="flow"><span class="node">서블릿</span><i class="ar">→</i><span class="node key">브라우저 <small>사용자가 본다</small></span></div><span class="big ok">화면에 "안녕"이 나온다</span></div>
+</div>
+</figure>
+
+<div class="note"><b>그냥 return으로 돌려주면 안 될까?</b><p><code>doGet</code>은 <code>void</code>라서 돌려줄 수 있는 값이 없다. 대신 Tomcat이 빈 응답 상자(<code>resp</code>)를 하나 준다. 거기에 내용을 채워 두면 Tomcat이 브라우저로 보낸다.</p></div>
+
+### 전체 코드
+
+<p class="code-file"><b>ResponseServlet.java</b> <span>HTML을 만들어 돌려주는 서블릿</span></p>
 
 ```java
 @WebServlet("/response")
@@ -37,17 +64,28 @@ public class ResponseServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
-        resp.setContentType("text/html; charset=UTF-8");   // 먼저!
 
-        PrintWriter out = resp.getWriter();
-        out.print("<h1>Servlet의 응답 결과!</h1>");
-        out.flush();
+        resp.setContentType("text/html; charset=UTF-8");   // 1
+
+        PrintWriter out = resp.getWriter();                // 2
+        out.print("<h1>Servlet의 응답 결과!</h1>");          // 3
+
+        out.flush();                                       // 4
         out.close();
     }
 }
 ```
 
-<div class="note stuck"><b>순서를 바꾸면 한글이 깨진다</b><p><code>setContentType</code>은 <code>getWriter</code>보다 <b>먼저</b> 써야 한다. 정하지 않고 통로를 꺼내면 한글을 담지 못하는 ISO-8859-1이 기본으로 쓰인다.</p></div>
+| 번호 | 하는 일 | 없으면 |
+|---|---|---|
+| 1 | "이 글자는 HTML이고, 한글이 들어 있다"고 알려 준다 | 한글이 깨질 수 있다 |
+| 2 | 브라우저와 이어진 통로를 꺼낸다 | 보낼 길이 없다 |
+| 3 | 만든 HTML 글자를 통로에 넣는다 | 빈 화면이 나온다 |
+| 4 | 통로에 남은 글자를 마저 보내고 닫는다 | 수업에서는 직접 마무리했다 |
+
+<div class="note stuck"><b>1번과 2번의 순서를 바꾸면 한글이 깨진다</b><p>통로는 꺼내는 순간 <b>어떤 글자 방식으로 보낼지</b> 정해진다. 그 전에 UTF-8이라고 말해 주지 않으면, 한글을 담지 못하는 ISO-8859-1이 쓰인다. 그래서 <code>setContentType</code>이 항상 먼저다.</p></div>
+
+<div class="note"><b>화면을 늘 이렇게 만들어야 할까?</b><p>HTML이 길어지면 자바 글자 안에 태그를 다 써야 해서 힘들다. 그래서 화면은 <a href="{{ site.baseurl }}{% post_url 2026-10-23-servlet-cookie-session-filter %}">JSP</a>나 Spring의 Thymeleaf에 맡긴다. 이 도구들도 <b>안에서는 똑같이 HTML 글자를 만들어 보낸다.</b> 여기서는 그 원리를 직접 해 본 것이다.</p></div>
 
 `req`와 `resp`는 방향이 반대다. `req`에서는 브라우저가 보낸 값을 **읽고**, `resp`에는 돌려줄 결과를 **채운다**.
 
@@ -68,12 +106,16 @@ public class ResponseServlet extends HttpServlet {
 <li><b>그 주소를 맡을 서블릿을 만든다</b><span>요청에 붙어 온 상태 코드와 메시지를 꺼내 화면을 만든다.</span></li>
 </ol>
 
+<p class="code-file"><b>web.xml</b> <span>웹 프로그램 설정 파일</span></p>
+
 ```xml
 <error-page>
     <error-code>404</error-code>
     <location>/showerrorpage</location>
 </error-page>
 ```
+
+<p class="code-file"><b>ExceptionServlet.java</b> <span>에러 화면을 만드는 서블릿</span></p>
 
 ```java
 int statusCode = (int) req.getAttribute("jakarta.servlet.error.status_code");
@@ -102,6 +144,8 @@ String msg = req.getAttribute("jakarta.servlet.error.message").toString();
 | 새로고침하면 | 처음 요청이 다시 간다 | 결과 화면만 다시 본다 |
 
 ### 코드로 비교하면
+
+<p class="code-file"><b>forward와 redirect를 부르는 코드</b></p>
 
 ```java
 // forward: 메모를 붙여서 서버 안에서 넘긴다
@@ -132,12 +176,13 @@ DB를 바꾼 뒤 redirect를 쓰는 이유는 새로고침 때문이다. 새로�
 <li><span>한 서블릿이 할 일이 많다</span><b>처리와 화면을 나눠서 forward로 넘긴다</b></li>
 <li><span>새로고침하면 등록이 또 된다</span><b>DB를 바꾼 뒤에는 redirect한다</b></li>
 <li><span>에러 화면이 투박하다</span><b><code>web.xml</code>에 내 화면을 등록한다</b></li>
-<li><span>한글이 깨진다</span><b><code>getWriter</code>보다 <code>setContentType</code>을 먼저 쓴다</b></li>
+<li><span>화면을 보내야 한다</span><b><code>getWriter</code>로 브라우저에 HTML 글자를 보낸다</b></li>
 </ol>
 </section>
 
 <div class="quiz">
 <b>스스로 확인해 보기</b>
+<details><summary><span><code>System.out.println</code>으로 HTML을 찍으면 화면에 나올까?</span></summary><p>안 나온다. 서버 콘솔에만 찍힌다. 브라우저로 보내려면 <code>resp.getWriter()</code>로 꺼낸 통로에 <code>print</code>해야 한다.</p></details>
 <details><summary><span>주소창이 바뀌었다면 forward일까, redirect일까?</span></summary><p>redirect다. 브라우저가 새 주소로 다시 요청했기 때문이다.</p></details>
 <details><summary><span>게시글을 등록한 뒤 목록을 보여 줄 때는?</span></summary><p>redirect로 목록 주소에 보낸다. 새로고침해도 글이 또 등록되지 않는다.</p></details>
 <details><summary><span>redirect한 곳에서 <code>getAttribute</code>로 값을 꺼낼 수 있을까?</span></summary><p>없다. 완전히 새로운 요청이라 앞에서 붙인 메모가 남아 있지 않다.</p></details>

@@ -32,6 +32,8 @@ look: new
 
 보너스 칸은 비워 둘 수 있도록 `Float`(대문자)로 만들었다. 그래서 DB가 비어 있으면 `null`이 담길 줄 알았다.
 
+<p class="code-file"><b>처음 코드</b> <span>조회 결과를 EmployeeDTO에 담는 줄</span></p>
+
 ```java
 emp.setEmpBonus(rset.getFloat("BONUS"));   // 기대한 값: null, 나온 값: 0.0
 ```
@@ -39,6 +41,8 @@ emp.setEmpBonus(rset.getFloat("BONUS"));   // 기대한 값: null, 나온 값: 0
 ## 어떻게 풀었나
 
 팀원에게 물어보니 `getObject`로 받아 보라고 했다. 바꿔서 실행하니 `empBonus=null`이 나왔다.
+
+<p class="code-file"><b>고친 코드</b> <span>조회 결과를 EmployeeDTO에 담는 줄</span></p>
 
 ```java
 emp.setEmpBonus(

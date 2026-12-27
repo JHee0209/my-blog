@@ -561,6 +561,12 @@ document.querySelectorAll('.post-content pre').forEach(function (pre) {
     '</span>' +
     '<button class="copy-btn" type="button">복사</button>';
 
+  // 바로 위에 적어 둔 파일 이름표가 있으면 코드 블록 위쪽 줄로 옮긴다
+  var file = target.previousElementSibling;
+  if (file && file.classList.contains('code-file')) {
+    bar.querySelector('.code-lang').replaceWith(file);
+  }
+
   target.parentNode.insertBefore(wrap, target);
   wrap.appendChild(bar);
   wrap.appendChild(target);

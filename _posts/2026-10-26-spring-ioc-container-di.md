@@ -29,6 +29,8 @@ look: new
 
 네이버페이로 결제하는 코드다.
 
+<p class="code-file"><b>PaymentService.java</b> <span>처음 코드</span></p>
+
 ```java
 public class PaymentService {
     private NaverPayGateway naverPayGateway;
@@ -51,6 +53,8 @@ public class PaymentService {
 
 **인터페이스**는 "이 기능은 이 모양으로 만들자"는 약속이다.
 
+<p class="code-file"><b>PaymentInterface.java</b> <span>결제 약속과 결제사들</span></p>
+
 ```java
 public interface PaymentInterface {
     boolean processPay(String orderId, int amount);
@@ -61,6 +65,8 @@ public class KaKaoPayGateway implements PaymentInterface { /* 카카오페이 �
 ```
 
 이제 어느 결제사든 `processPay`로 부르면 된다. `PaymentService`도 특정 결제사 대신 약속(인터페이스)을 받는다.
+
+<p class="code-file"><b>PaymentService.java</b> <span>인터페이스를 넣은 코드</span></p>
 
 ```java
 public class PaymentService {
@@ -105,6 +111,8 @@ public class PaymentService {
 
 다만 Spring은 직원처럼 눈치껏 고르지 못한다. 무엇을 만들지 **설정 클래스**로 알려 줘야 한다.
 
+<p class="code-file"><b>AppConfig.java</b> <span>Bean을 등록하는 설정 클래스</span></p>
+
 ```java
 @Configuration                  // Bean 설정을 모아 둔 클래스
 public class AppConfig {
@@ -127,6 +135,8 @@ public class AppConfig {
 ```
 
 쓰는 쪽은 컨테이너를 만들고 Bean을 꺼낸다.
+
+<p class="code-file"><b>Application.java</b> <span>Bean을 꺼내 쓰는 곳</span></p>
 
 ```java
 ApplicationContext context = new AnnotationConfigApplicationContext(AppConfig.class);
@@ -152,6 +162,8 @@ paymentService.processPay("order-001", 3);
 | `prototype` | 종이컵 | 꺼낼 때마다 **새 객체** |
 
 같은 `PaymentService`를 스코프만 다르게 등록해서 확인했다.
+
+<p class="code-file"><b>AppConfig.java</b> <span>같은 클래스를 스코프만 다르게 등록</span></p>
 
 ```java
 @Bean("single")                 // 괄호에 적으면 그 이름으로 등록
@@ -188,6 +200,8 @@ public PaymentService paymentService2() {
 ## Bean이 100개면 100번 적어야 할까? — 컴포넌트 스캔
 
 `@Bean` 메서드를 100개 적는 대신, 클래스에 이름표를 달아 두면 Spring이 찾아서 등록한다. 이것이 **컴포넌트 스캔**이다.
+
+<p class="code-file"><b>AppConfig.java와 이름표를 붙인 클래스들</b></p>
 
 ```java
 @Configuration
@@ -242,6 +256,8 @@ public class PaymentService { /* 생략 */ }
 
 ### 1) 필드 주입: 칸에 바로 넣는다
 
+<p class="code-file"><b>PaymentServiceField.java</b> <span>필드 주입</span></p>
+
 ```java
 @Autowired                      // 알맞은 Bean을 찾아 넣어 줘
 private PaymentInterface paymentInterface;
@@ -250,6 +266,8 @@ private PaymentInterface paymentInterface;
 가장 짧지만 **Spring이 있을 때만** 채워진다. 테스트하려고 직접 `new PaymentService()`로 만들면 결제사 칸이 비어 있고, 밖에서 넣어 줄 방법도 없다. 이 상태로 결제하면 `NullPointerException`이 난다.
 
 ### 2) setter 주입: 메서드로 나중에 넣는다
+
+<p class="code-file"><b>PaymentServiceSetter.java</b> <span>setter 주입</span></p>
 
 ```java
 private PaymentInterface paymentInterface;
@@ -263,6 +281,8 @@ public void setPaymentInterface(PaymentInterface paymentInterface) {
 밖에서 넣을 방법은 생겼다. 대신 두 가지가 걱정이다. 이 메서드를 부르는 걸 **잊으면** 비어 있고, 아무 때나 **또 불러서** 다른 결제사로 바꿀 수 있다.
 
 ### 3) 생성자 주입: 만들 때 받는다
+
+<p class="code-file"><b>PaymentServiceConstructor.java</b> <span>생성자 주입</span></p>
 
 ```java
 private final PaymentInterface paymentInterface;
@@ -293,6 +313,8 @@ public PaymentService(PaymentInterface paymentInterface) {
 </figure>
 
 아래는 이해를 돕기 위한 예시 코드다. `required = false`는 "없으면 그냥 넘어가라"는 뜻이다.
+
+<p class="code-file"><b>예시 코드</b> <span>없어도 되는 객체를 setter로 받기</span></p>
 
 ```java
 @Autowired(required = false)

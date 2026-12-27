@@ -155,3 +155,13 @@
   .is-new .choose li::before { grid-area: 2 / 1; }
   .choose li b { grid-area: 2 / 2; }
 }
+
+/* 코드 블록 파일 이름표 */
+.is-new .code-file { margin: 1.4rem 0 .5rem; color: #55536a; font-size: .88rem; }
+.is-new .code-file b { background: none; }
+.is-new .code-bar { gap: .8rem; }
+.is-new .code-bar-left { min-width: 0; }
+.is-new .code-bar .code-file { margin: 0; color: #a9a5c4; font-size: .82rem; line-height: 1.5; }
+.is-new .code-bar .code-file b { color: #fff; font-weight: 600; }
+.is-new .code-bar .code-file span::before { content: "· "; }
+.is-new .copy-btn { flex: none; }

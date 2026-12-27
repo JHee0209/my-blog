@@ -65,6 +65,8 @@ look: new
 
 ## 쿠키와 세션은 어떻게 쓸까?
 
+<p class="code-file"><b>CookieServlet.java</b> <span>쿠키를 만들고 읽는 서블릿</span></p>
+
 ```java
 // 쿠키: 만들어서 응답에 싣는다
 Cookie cookie = new Cookie("userValue", cookieValue);
@@ -74,6 +76,8 @@ resp.addCookie(cookie);
 // 쿠키 읽기: 브라우저가 보낸 것을 요청에서 꺼낸다
 Cookie[] cookies = req.getCookies();   // 하나도 없으면 null
 ```
+
+<p class="code-file"><b>SessionServlet.java · ExpireServlet.java</b> <span>로그인, 로그아웃</span></p>
 
 ```java
 // 로그인할 때: 세션을 만들고 이름을 넣는다
@@ -97,6 +101,8 @@ session.invalidate();
 ## 필터는 왜 써야 할까?
 
 로그인한 사람만 볼 수 있는 페이지가 있다. 서블릿 안에서 이렇게 검사할 수 있다.
+
+<p class="code-file"><b>필터가 없을 때</b> <span>서블릿마다 넣어야 하는 코드</span></p>
 
 ```java
 HttpSession session = req.getSession(false);
@@ -129,6 +135,8 @@ if (session == null || session.getAttribute("loggedInUser") == null) {
 <li><b>통과시킬지 정한다</b><span>통과면 <code>chain.doFilter()</code>를 부르고, 아니면 다른 곳으로 보낸다.</span></li>
 </ol>
 
+<p class="code-file"><b>LoginFilter.java</b> <span>로그인했는지 검사하는 필터</span></p>
+
 ```java
 @WebFilter("/auth/*")
 public class LoginFilter implements Filter {
@@ -154,6 +162,8 @@ public class LoginFilter implements Filter {
 ### 필터는 두 번 지나간다
 
 필터는 들어갈 때뿐 아니라 **나올 때도** 지나간다. `chain.doFilter()`의 앞은 들어갈 때, 뒤는 나올 때다. 그래서 앞뒤로 시간을 재면 처리하는 데 걸린 시간을 알 수 있다.
+
+<p class="code-file"><b>Performance.java</b> <span>시간을 재는 필터</span></p>
 
 ```java
 long startTime = System.currentTimeMillis();

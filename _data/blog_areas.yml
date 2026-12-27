@@ -51,10 +51,10 @@
   palette: sky
   icon: browser
 - id: css
-  name: CSS
-  desc: 박스, 선택자, flex · grid
+  name: HTML · CSS
+  desc: 태그, 박스, 선택자, flex · grid
   color: "#06B6D4"
-  label: CSS
+  label: HTML · CSS
   palette: sky
   icon: browser
 - id: git

@@ -15,7 +15,7 @@
 
 ## 기록하는 내용
 
-- **영역**: Git · CSS · Java · Database · Web · Spring · JPA · JavaScript · React
+- **영역**: Git · HTML · CSS · Java · Database · Web · Spring · JPA · JavaScript · React
 - **글**: 배운 내용과 막혔던 문제를 내 말로 다시 정리한 글
 
 ## 만든 방법

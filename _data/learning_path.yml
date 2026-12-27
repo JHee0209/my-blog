@@ -18,11 +18,12 @@
 
 - id: css
   area: css
-  name: CSS
+  name: HTML · CSS
   icon: sky-browser
-  q: "화면은 어떻게 예쁘게 만들지?"
-  a: "CSS로 색과 크기, 자리를 정하면 돼요."
+  q: "화면은 무엇으로 만들지?"
+  a: "HTML로 내용을 놓고, CSS로 색과 크기, 자리를 정하면 돼요."
   notes:
+    - { slug: html-basic-tags, q: "글과 사진을 화면에 어떻게 올리지?", a: "목록은 목록, 표는 표라고 태그로 이름표를 붙여요. 누르면 이동하는 링크도 태그로 만들어요." }
     - { slug: css-block-inline-width, q: "상자가 왜 자꾸 아래로 쌓이지?", a: "div는 한 줄을 다 차지하고, span은 글자만큼만 차지해서 그래요." }
     - { slug: css-descendant-selector-inheritance, q: "고르지 않은 글자까지 왜 색이 바뀌지?", a: "안쪽에 있는 글자는 바깥에서 정한 색을 물려받아요." }
     - { slug: css-flexbox-justify-align, q: "상자를 나란히 놓고 가운데로 맞추려면?", a: "flex를 쓰면 한 줄로 세울 수 있어요. 어느 방향으로 맞추는지만 구분하면 돼요." }

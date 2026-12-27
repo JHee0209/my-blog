@@ -52,7 +52,8 @@ posts:
   mysql-select-view-index-transaction: { icon: table }
   neon-migration: { icon: upload }
   concepts-migration: { icon: database }
-  # CSS
+  # HTML · CSS
+  html-basic-tags: { icon: edit }
   css-grid-vs-flex: { icon: table }
   css-flexbox-justify-align: { icon: arrows }
   css-descendant-selector-inheritance: { icon: tree }

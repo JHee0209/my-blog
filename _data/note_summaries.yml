@@ -41,6 +41,7 @@ css-grid-vs-flex: 가로세로를 함께 맞춰야 하는 화면에서 flex 대�
 css-flexbox-justify-align: 헷갈리던 justify-content와 align-items를 정렬하는 축으로 구분했다.
 css-descendant-selector-inheritance: 고르지 않은 요소까지 색이 바뀐 이유를 선택자와 상속으로 나눠 봤다.
 css-block-inline-width: div는 쌓이고 span은 나란히 놓이는 이유, width가 무시되는 이유를 알아봤다.
+html-basic-tags: 목록, 표, 사진, 링크를 만드는 태그를 언제 무엇을 쓰는지로 나눠 정리했다.
 git-github-command-study: 저장소를 만들고 기록해 GitHub에 올리고 받기까지, 기본 명령어를 순서대로 모았다.
 git-commit-push-pull-pr: 혼자 쓰던 Git에서 팀으로 넘어갈 때 필요한 pull과 PR을 구분했다.
 branch-merge-conflict-solve: 두 브랜치가 같은 곳을 다르게 고쳤을 때 충돌을 푸는 순서를 정리했다.

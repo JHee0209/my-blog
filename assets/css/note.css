@@ -47,7 +47,6 @@
 .card { padding: 1.2rem 1.1rem; border-radius: 16px; background: #fff; }
 .card h4 { margin: 0 0 .7rem; color: #19182b; font-size: 1.05rem; font-weight: 800; }
 .card p { margin: 0; font-size: .9rem; }
-.card p + p { margin-top: .55rem; }
 .card.pick { box-shadow: inset 0 0 0 2px var(--a); }
 .card.pick h4 { color: var(--a); }
 .chk { margin: 0 0 .8rem !important; padding: 0 !important; list-style: none; }
@@ -168,3 +167,22 @@
 .is-new .copy-btn { flex: none; }
 /* 칸 안의 ✓ 목록은 표시와 글을 붙여서 가운데에 */
 .pane .chk { width: fit-content; max-width: 100%; margin: .9rem auto .3rem !important; text-align: left; }
+
+/* 도구 소개: 어떤 프로그램인지 · 왜 쓰는지 · 언제 쓰는지 */
+.tools { display: grid; gap: 12px; margin: 1.8rem 0 2.2rem; }
+.tool { padding: 1.3rem 1.5rem 1.15rem; border: 1px solid #e2e0ea; border-radius: 16px; background: #fff; }
+.is-new .tool-name { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .7rem; margin: 0 0 .75rem; }
+.tool-name b { color: #19182b; font-size: 1.2rem; font-weight: 700; letter-spacing: -.02em; }
+.tool-name span { padding: .12rem .7rem; border-radius: 20px; background: #f1f0f5; color: #55536a; font-size: .85rem; font-weight: 600; }
+.tool-name span.on { background: var(--t); color: var(--a); }
+.is-new .tool dl { margin: 0; }
+.tool dl > div { display: grid; grid-template-columns: 4.2rem 1fr; gap: .8rem; padding: .3rem 0; }
+.tool dt { color: #77758a; font-size: .92rem; font-weight: 600; line-height: 1.7; }
+.tool dd { margin: 0; color: #2b2a38; font-size: .97rem; line-height: 1.7; }
+.tool .when { margin: .35rem -.8rem; padding: .55rem .8rem; border-radius: 10px; background: var(--t); }
+.tool .when dt { color: var(--a); }
+@media (max-width: 640px) {
+  .tool { padding: 1.1rem 1.05rem 1rem; }
+  .tool dl > div { grid-template-columns: 3.5rem 1fr; gap: .6rem; }
+  .tool .when { margin: .35rem -.5rem; padding: .5rem; }
+}

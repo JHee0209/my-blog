@@ -25,7 +25,18 @@ look: new
 
 자동차에 속도계와 연료계가 있듯이, Actuator는 Spring 앱에 **계기판**을 달아 준다.
 
-Actuator는 서버가 아니라 **라이브러리**다. 따로 켜는 것이 없다. 넣고 앱을 다시 켜면, 내 앱에 `/actuator`로 시작하는 주소가 몇 개 더 생긴다.
+<div class="tools">
+<div class="tool"><p class="tool-name"><b>Actuator</b><span>라이브러리</span></p><dl>
+<div><dt>무엇</dt><dd>앱의 상태를 <code>/actuator</code>로 시작하는 주소로 <b>보여 주는</b> 라이브러리. 따로 켜는 서버가 아니다.</dd></div>
+<div><dt>왜</dt><dd>로그를 뒤지거나 코드를 고치지 않고도 앱의 상태를 볼 수 있다.</dd></div>
+<div class="when"><dt>이럴 때</dt><dd>배포한 뒤 제대로 켜졌는지, DB와 연결됐는지 확인할 때.</dd></div>
+</dl></div>
+<div class="tool"><p class="tool-name"><b>Micrometer</b><span>라이브러리</span></p><dl>
+<div><dt>무엇</dt><dd>숫자를 실제로 <b>세는</b> 라이브러리. Actuator를 넣으면 함께 들어온다.</dd></div>
+<div><dt>왜</dt><dd>숫자를 보는 도구는 여러 가지다. Micrometer로 세어 두면 Prometheus든 다른 도구든 <b>세는 코드는 그대로</b> 쓴다.</dd></div>
+<div class="when"><dt>이럴 때</dt><dd>"수강 신청 성공 횟수"처럼 우리 서비스만의 숫자를 셀 때.</dd></div>
+</dl></div>
+</div>
 
 <p class="code-file"><b>build.gradle</b> <span>계기판 라이브러리</span></p>
 
@@ -69,7 +80,7 @@ CPU가 멀쩡해도 수강 신청이 모두 실패하고 있을 수 있다. 그�
 
 ### 무엇으로 셀까?
 
-세는 일은 **Micrometer**가 한다. 이것도 라이브러리이고, Actuator를 넣으면 함께 들어온다. Micrometer가 숫자를 세고, Actuator는 그 숫자를 주소로 보여 준다. 아래 세 가지와 코드에 나오는 `MeterRegistry`가 모두 Micrometer 것이다.
+아래 세 가지와 코드에 나오는 `MeterRegistry`는 모두 Micrometer 것이다.
 
 <figure class="fig">
 <div class="cards n3">

@@ -20,6 +20,30 @@ HTML 파일 하나에 React를 불러와 쓰니 화면이 늘수록 파일도 �
 <div><dt>뭐가 다른가</dt><dd><b>npm</b>은 라이브러리를 가져오는 도구, <b>Vite</b>는 코드를 바꾸고 서버를 켜 주는 도구다. Spring으로 치면 둘이 합쳐 Gradle 자리다.</dd></div>
 </dl>
 
+## Node.js, npm, Vite는 각각 뭘까?
+
+셋 다 화면에 보이는 것이 아니다. **개발하는 내 컴퓨터**에서 일하는 도구다.
+
+<div class="tools">
+<div class="tool"><p class="tool-name"><b>Node.js</b><span>실행 프로그램</span></p><dl>
+<div><dt>무엇</dt><dd>JavaScript를 <b>브라우저 밖에서</b> 실행해 주는 프로그램. Java로 치면 JVM 자리다.</dd></div>
+<div><dt>왜</dt><dd>JavaScript는 원래 브라우저 안에서만 움직였다. npm과 Vite도 JavaScript로 만든 것이라 Node.js가 있어야 돌아간다.</dd></div>
+<div class="when"><dt>이럴 때</dt><dd>React 개발을 시작할 때 <b>가장 먼저</b> 설치한다.</dd></div>
+</dl></div>
+<div class="tool"><p class="tool-name"><b>npm</b><span>명령어 도구</span></p><dl>
+<div><dt>무엇</dt><dd>라이브러리를 내려받아 주는 도구. Node.js를 설치하면 함께 온다.</dd></div>
+<div><dt>왜</dt><dd>필요한 라이브러리를 하나씩 찾아 받고 버전을 맞추기는 어렵다. <code>package.json</code>에 적어 두면 한 번에 받는다.</dd></div>
+<div class="when"><dt>이럴 때</dt><dd>라이브러리를 더할 때, 다른 사람의 프로젝트를 받아 처음 켤 때.</dd></div>
+</dl></div>
+<div class="tool"><p class="tool-name"><b>Vite</b><span>개발 도구 5173</span></p><dl>
+<div><dt>무엇</dt><dd>JSX를 브라우저가 아는 코드로 바꾸고, <b>개발하는 동안 쓸 서버</b>를 켜 준다.</dd></div>
+<div><dt>왜</dt><dd>브라우저는 JSX를 모른다. 고칠 때마다 직접 바꾸고 새로고침하는 일도 없애 준다.</dd></div>
+<div class="when"><dt>이럴 때</dt><dd>화면을 만들면서 바로 확인할 때는 <code>npm run dev</code>, 배포할 파일을 만들 때는 <code>npm run build</code>.</dd></div>
+</dl></div>
+</div>
+
+사용자에게는 Vite가 가지 않는다. `build`로 만든 HTML, CSS, JavaScript 파일만 간다.
+
 ## 명령 한 줄에 무슨 뜻이 있을까?
 
 <figure class="fig">

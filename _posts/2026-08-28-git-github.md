@@ -20,6 +20,25 @@ look: new
 <div><dt>뭐가 다른가</dt><dd><code>add</code>는 <b>고르기</b>, <code>commit</code>은 내 컴퓨터에 <b>기록하기</b>, <code>push</code>는 GitHub에 <b>올리기</b>다.</dd></div>
 </dl>
 
+## Git과 GitHub은 같은 것일까?
+
+이름이 비슷하지만 다르다. Git은 내 컴퓨터의 **프로그램**이고, GitHub은 인터넷의 **사이트**다.
+
+<div class="tools">
+<div class="tool"><p class="tool-name"><b>Git</b><span>명령어 도구</span></p><dl>
+<div><dt>무엇</dt><dd>파일이 언제 어떻게 바뀌었는지 <b>기록하는</b> 프로그램. 내 컴퓨터에 설치한다.</dd></div>
+<div><dt>왜</dt><dd><code>최종.zip</code>, <code>진짜최종.zip</code>을 만들지 않아도 예전으로 돌아갈 수 있다.</dd></div>
+<div class="when"><dt>이럴 때</dt><dd>혼자 만들어도 쓴다. "어제는 됐는데 오늘은 안 된다"면 어제 기록과 비교한다.</dd></div>
+</dl></div>
+<div class="tool"><p class="tool-name"><b>GitHub</b><span>웹 서비스</span></p><dl>
+<div><dt>무엇</dt><dd>Git의 기록을 <b>올려 두는</b> 사이트.</dd></div>
+<div><dt>왜</dt><dd>내 컴퓨터에만 있으면 고장 났을 때 사라지고, 다른 사람이 볼 수 없다.</dd></div>
+<div class="when"><dt>이럴 때</dt><dd>팀원과 코드를 합치거나, 다른 컴퓨터에서 이어서 하거나, 만든 것을 보여 줄 때.</dd></div>
+</dl></div>
+</div>
+
+그래서 `add`와 `commit`은 Git만 있으면 되고, `push`부터 GitHub이 필요하다.
+
 ## 이삿짐으로 보면
 
 <figure class="fig">

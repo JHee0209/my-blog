@@ -24,15 +24,34 @@ look: new
 
 MySQL을 떠올리면 쉽다. MySQL은 내가 만든 Spring 앱과 **따로 설치하고 따로 켜 두는 서버**다. 앱은 `3306`번으로 말을 건다. Prometheus와 Grafana도 똑같다. 남이 만들어 둔 서버를 내려받아 켜는 것이다.
 
-<figure class="fig">
-<div class="cards n4">
-<div class="card"><h4>Actuator</h4><p><b>라이브러리</b> · 서버가 아니다</p><p>Spring 앱 <b>안에서</b> 함께 돈다. 앱의 지금 상태를 숫자로 내놓는다.</p><p><small>켜는 법: <code>build.gradle</code>에 넣고 앱을 켠다</small></p></div>
-<div class="card pick"><h4>Prometheus</h4><p><b>서버</b> · 숫자 전용 DB에 가깝다</p><p>앱에 들러 숫자를 가져와 <b>시간과 함께 저장</b>한다. 물어보면 꺼내 준다.</p><p><small>켜는 법: 내려받아 실행 → <code>localhost:9090</code></small></p></div>
-<div class="card pick"><h4>Grafana</h4><p><b>서버</b> · 그래프를 보여 주는 웹사이트</p><p>Prometheus에 물어본 숫자를 <b>그래프로 그린다</b>. 그 숫자를 따로 모아 두지는 않는다.</p><p><small>켜는 법: 설치하고 실행 → <code>localhost:3000</code></small></p></div>
-<div class="card"><h4>k6</h4><p><b>명령어 도구</b> · 서버가 아니다</p><p>가짜 사용자를 만들어 요청을 보낸다. 끝나면 <b>스스로 꺼진다</b>.</p><p><small>켜는 법: 터미널에서 <code>k6 run 파일</code></small></p></div>
+<div class="tools">
+<div class="tool"><p class="tool-name"><b>Actuator</b><span>라이브러리</span></p><dl>
+<div><dt>무엇</dt><dd>내 Spring 앱 <b>안에</b> 넣는 계기판. 혼자서는 켜지지 않는다.</dd></div>
+<div><dt>왜</dt><dd>앱 안에서 무슨 일이 있는지 밖에서는 안 보인다. 요청 수, 메모리 같은 값을 주소로 내놓게 한다.</dd></div>
+<div class="when"><dt>이럴 때</dt><dd>"서버가 켜져 있긴 한데 정말 잘 돌고 있나?" 지금 상태를 확인할 때.</dd></div>
+<div><dt>켜는 법</dt><dd><code>build.gradle</code>에 넣고 앱을 켠다.</dd></div>
+</dl></div>
+<div class="tool"><p class="tool-name"><b>Prometheus</b><span class="on">서버 9090</span></p><dl>
+<div><dt>무엇</dt><dd>숫자를 모아 두는 서버. <b>숫자 전용 DB</b>에 가깝다.</dd></div>
+<div><dt>왜</dt><dd>Actuator는 지금 값만 안다. 15초마다 가져와 시간과 함께 적어 두면 어제와 비교할 수 있다.</dd></div>
+<div class="when"><dt>이럴 때</dt><dd>"어젯밤 10시에 왜 느렸지?" 지나간 시간의 숫자가 필요할 때.</dd></div>
+<div><dt>켜는 법</dt><dd>내려받아 실행하고 <code>localhost:9090</code>을 연다.</dd></div>
+</dl></div>
+<div class="tool"><p class="tool-name"><b>Grafana</b><span class="on">서버 3000</span></p><dl>
+<div><dt>무엇</dt><dd>그래프를 보여 주는 <b>웹사이트</b>. 숫자는 Prometheus에 물어본다.</dd></div>
+<div><dt>왜</dt><dd>Prometheus에도 간단한 그래프가 있지만, 여러 그래프를 한 화면에 모아 늘 보기는 불편하다.</dd></div>
+<div class="when"><dt>이럴 때</dt><dd>CPU, 요청 수, 에러를 <b>한 화면에</b> 띄워 두고 팀이 함께 볼 때.</dd></div>
+<div><dt>켜는 법</dt><dd>설치해서 실행하고 <code>localhost:3000</code>을 연다.</dd></div>
+</dl></div>
+<div class="tool"><p class="tool-name"><b>k6</b><span>명령어 도구</span></p><dl>
+<div><dt>무엇</dt><dd>가짜 사용자를 만들어 요청을 보내는 도구. 끝나면 스스로 꺼진다.</dd></div>
+<div><dt>왜</dt><dd>혼자 눌러 보면 늘 빠르다. 여러 명이 한꺼번에 올 때도 괜찮은지는 알 수 없다.</dd></div>
+<div class="when"><dt>이럴 때</dt><dd>수강 신청처럼 <b>사람이 몰릴 기능</b>을 내놓기 전에.</dd></div>
+<div><dt>켜는 법</dt><dd>터미널에서 <code>k6 run 파일</code>을 친다.</dd></div>
+</dl></div>
 </div>
-<figcaption>색 테두리 친 둘이 계속 켜 두는 서버다. Spring 앱까지 더하면 서버 3개를 켜 둔다.</figcaption>
-</figure>
+
+모두 필요한 것은 아니다. 혼자 만드는 작은 앱이면 Actuator로 충분하다. **계속 켜 두고 여러 사람이 쓰는 서비스**가 되면 Prometheus와 Grafana를 붙인다.
 
 <div class="note"><b>서버인지 어떻게 구분할까?</b><p><b>켜 둔 채로 요청을 기다리면</b> 서버다. 그래서 찾아갈 번호(포트)가 있다. Prometheus는 9090, Grafana는 3000이다. 라이브러리인 Actuator는 자기 번호가 없고, 내 앱의 8080을 같이 쓴다.</p></div>
 

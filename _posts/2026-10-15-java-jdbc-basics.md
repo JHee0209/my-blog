@@ -55,7 +55,27 @@ try {
 
 <div class="note stuck"><b>conn = null은 끊는 것이 아니다</b><p>처음에는 <code>null</code>을 넣으면 연결이 정리되는 줄 알았다. 통화를 끊지 않고 <b>연락처 메모만 지운 것</b>과 같다. 꼭 <code>close()</code>를 불러야 한다.</p></div>
 
-드라이버도 필요하다. JDBC는 약속이고, MySQL과 실제로 대화하는 것은 **드라이버**다. 없으면 연결이 안 된다.
+### MySQL, Workbench, 드라이버는 다른 것이다
+
+DB를 쓴다고 하면 이름이 여러 개 나온다. 데이터가 실제로 있는 곳은 **MySQL 하나**다.
+
+<div class="tools">
+<div class="tool"><p class="tool-name"><b>MySQL</b><span class="on">서버 3306</span></p><dl>
+<div><dt>무엇</dt><dd>데이터를 <b>보관하고 찾아 주는</b> 서버.</dd></div>
+<div><dt>왜</dt><dd>자바 변수에 담은 값은 프로그램을 끄면 사라진다. 꺼도 남는 곳이 필요하다.</dd></div>
+<div class="when"><dt>이럴 때</dt><dd>메뉴, 회원, 주문처럼 <b>계속 남아야 하는 것</b>을 저장할 때.</dd></div>
+</dl></div>
+<div class="tool"><p class="tool-name"><b>MySQL Workbench</b><span>설치하는 앱</span></p><dl>
+<div><dt>무엇</dt><dd>MySQL에 접속해 SQL을 치고 결과를 표로 보는 <b>화면</b>. 데이터는 없다.</dd></div>
+<div><dt>왜</dt><dd>MySQL 서버에는 눌러 볼 화면이 없다.</dd></div>
+<div class="when"><dt>이럴 때</dt><dd>사람이 직접 표를 만들거나 데이터를 눈으로 확인할 때.</dd></div>
+</dl></div>
+<div class="tool"><p class="tool-name"><b>JDBC 드라이버</b><span>라이브러리</span></p><dl>
+<div><dt>무엇</dt><dd>자바와 MySQL 사이의 <b>통역사</b>. 내 자바 프로그램 안에 들어간다.</dd></div>
+<div><dt>왜</dt><dd>JDBC는 약속일 뿐이다. MySQL이 알아듣는 말로 바꿔 줄 것이 없으면 연결이 안 된다.</dd></div>
+<div class="when"><dt>이럴 때</dt><dd>Workbench가 아니라 <b>내 프로그램이</b> DB에 접속할 때. DB가 바뀌면 드라이버도 바꾼다.</dd></div>
+</dl></div>
+</div>
 
 <p class="code-file"><b>build.gradle</b> <span>MySQL과 대화하는 드라이버를 넣는다</span></p>
 

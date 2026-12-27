@@ -40,7 +40,27 @@ PostgreSQL error code: 42P01
 
 ## 왜 Preview에만 테이블이 없었을까?
 
-GitHub, Vercel, Neon은 맡은 일이 다르다. GitHub은 코드를, Neon은 데이터베이스를 보관하고, Vercel은 그 둘을 이어 실행한다.
+GitHub, Vercel, Neon은 모두 설치하지 않고 **가입해서 쓰는 웹 서비스**다. 그런데 맡은 일이 다르다.
+
+<div class="tools">
+<div class="tool"><p class="tool-name"><b>GitHub</b><span>웹 서비스 · 코드</span></p><dl>
+<div><dt>무엇</dt><dd>코드와 바뀐 기록을 보관한다. 코드를 <b>실행하지는 않는다</b>.</dd></div>
+<div><dt>왜</dt><dd>여러 사람이 같은 코드를 고치고 합치려면 모이는 곳이 필요하다.</dd></div>
+<div class="when"><dt>이럴 때</dt><dd>팀원에게 내 코드를 보여 주고 합칠 때.</dd></div>
+</dl></div>
+<div class="tool"><p class="tool-name"><b>Vercel</b><span>웹 서비스 · 실행</span></p><dl>
+<div><dt>무엇</dt><dd>GitHub의 코드를 가져가 <b>인터넷 주소로 띄워 준다</b>.</dd></div>
+<div><dt>왜</dt><dd>내 컴퓨터에서 켠 사이트는 나만 볼 수 있고, 컴퓨터를 끄면 사라진다.</dd></div>
+<div class="when"><dt>이럴 때</dt><dd>만든 사이트를 다른 사람에게 보여 줄 때. <b>Preview</b>는 정식으로 내놓기 전에 확인하는 사이트다.</dd></div>
+</dl></div>
+<div class="tool"><p class="tool-name"><b>Neon</b><span>웹 서비스 · DB</span></p><dl>
+<div><dt>무엇</dt><dd>인터넷에서 빌려 쓰는 PostgreSQL. 회원, 예약 같은 <b>데이터</b>가 여기 있다.</dd></div>
+<div><dt>왜</dt><dd>Vercel은 코드를 실행할 뿐 데이터를 계속 보관하지 않는다. DB는 따로 있어야 한다.</dd></div>
+<div class="when"><dt>이럴 때</dt><dd>배포한 사이트가 저장하고 꺼낼 DB가 필요할 때.</dd></div>
+</dl></div>
+</div>
+
+이번에 옛날 것이었던 곳은 셋 중 **Neon**이다.
 
 <figure class="fig">
 <div class="flow"><span class="node">GitHub dev <small>코드 최신</small></span><i class="ar">→</i><span class="node">Vercel Preview <small>코드 최신</small></span><i class="ar">→</i><span class="node off">Neon preview/dev <small>DB는 옛날 구조</small></span></div>

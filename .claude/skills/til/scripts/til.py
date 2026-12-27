@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
 POSTS = ROOT / '_posts'
-BOX = ('gist', 'fig', 'note', 'stuck', 'pick', 'steps', 'recap', 'quiz', 'after')
+BOX = ('gist', 'tools', 'fig', 'note', 'stuck', 'pick', 'steps', 'recap', 'quiz', 'after')
 
 def inl(t):
     keep=[]
@@ -80,6 +80,15 @@ def block(name,arg,ls):
     L=[l for l in ls if l.strip()]
     if name=='gist':
         return '<dl class="gist">\n'+''.join(f'<div><dt>{inl(a)}</dt><dd>{inl(b.strip())}</dd></div>\n' for a,b in (l.split(':',1) for l in L))+'</dl>'
+    if name=='tools':
+        o='<div class="tools">\n';u=False
+        for l in L:
+            if l.startswith('# '):
+                a,_,k=l[2:].partition('|');k=k.strip()
+                o+=('</dl></div>\n' if u else '')+f'<div class="tool"><p class="tool-name"><b>{inl(a.strip())}</b><span{" class=\"on\"" if k.startswith("서버") else ""}>{inl(k)}</span></p><dl>\n';u=True
+            else:
+                a,_,b=l.partition(':');o+=f'<div{" class=\"when\"" if a.strip()=="이럴 때" else ""}><dt>{inl(a.strip())}</dt><dd>{inl(b.strip())}</dd></div>\n'
+        return o+'</dl></div>\n</div>'
     if name=='fig':return figbody(ls)
     if name in('note','stuck'):
         return f'<div class="note{" stuck" if name=="stuck" else ""}"><b>{inl(arg)}</b>'+''.join(f'<p>{inl(l)}</p>' for l in L)+'</div>'

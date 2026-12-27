@@ -22,13 +22,23 @@ look: new
 
 ## 웹 서버, 서블릿, Tomcat은 뭐가 다를까?
 
-<figure class="fig">
-<div class="cards n3">
-<div class="card"><h4>웹 서버</h4><p>진열대 직원. 만들어 둔 HTML, 이미지를 <b>그대로</b> 건네준다.</p></div>
-<div class="card"><h4>서블릿</h4><p>레시피 한 장. 요청을 받아 결과를 만드는 <b>자바 클래스</b>다. 혼자서는 실행되지 않는다.</p></div>
-<div class="card pick"><h4>Tomcat</h4><p>주방. 서블릿을 보관하고, 주문이 오면 <b>실행</b>한다. 그래서 서블릿 컨테이너라고 부른다.</p></div>
+<div class="tools">
+<div class="tool"><p class="tool-name"><b>웹 서버</b><span class="on">서버 · Nginx, Apache</span></p><dl>
+<div><dt>무엇</dt><dd>진열대 직원. 만들어 둔 HTML, 이미지를 <b>그대로</b> 건네준다.</dd></div>
+<div><dt>왜</dt><dd>누구에게나 같은 파일이라면 프로그램을 돌릴 필요 없이 바로 주는 편이 빠르다.</dd></div>
+<div class="when"><dt>이럴 때</dt><dd>회사 소개 페이지, 사진, CSS처럼 <b>바뀌지 않는 것</b>을 줄 때.</dd></div>
+</dl></div>
+<div class="tool"><p class="tool-name"><b>서블릿</b><span>자바 클래스</span></p><dl>
+<div><dt>무엇</dt><dd>레시피 한 장. 요청을 받아 결과를 만드는 <b>내가 쓰는 코드</b>다. 혼자서는 실행되지 않는다.</dd></div>
+<div><dt>왜</dt><dd>파일만으로는 "철수님 안녕하세요"처럼 사람마다 다른 화면을 줄 수 없다.</dd></div>
+<div class="when"><dt>이럴 때</dt><dd>로그인, 검색 결과처럼 <b>요청마다 답이 달라질 때</b>.</dd></div>
+</dl></div>
+<div class="tool"><p class="tool-name"><b>Tomcat</b><span class="on">서버 8080</span></p><dl>
+<div><dt>무엇</dt><dd>주방. 서블릿을 보관하고, 주문이 오면 <b>실행</b>한다. 그래서 서블릿 컨테이너라고 부른다.</dd></div>
+<div><dt>왜</dt><dd>연결을 받고, 요청을 읽고, 스레드를 나눠 주는 일을 직접 만들려면 너무 많다. Tomcat이 대신한다.</dd></div>
+<div class="when"><dt>이럴 때</dt><dd>서블릿이나 Spring으로 만든 웹을 켤 때. <b>Spring Boot에는 이미 들어 있어</b> 따로 설치하지 않는다.</dd></div>
+</dl></div>
 </div>
-</figure>
 
 파일처럼 늘 같은 것을 **정적 콘텐츠**, 요청마다 달라지는 것을 **동적 콘텐츠**라고 한다. 서블릿은 동적 콘텐츠를 만든다.
 

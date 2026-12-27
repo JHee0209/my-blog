@@ -123,12 +123,18 @@ public class ResponseController {
 
 ## 화면이 없는데 어떻게 눌러 볼까?
 
-<figure class="fig">
-<div class="duo">
-<div class="pane"><small>Postman</small><div class="flow"><span class="node">주소와 Body를 직접 적는다</span><i class="ar">→</i><span class="node">Send</span></div><ul class="chk"><li class="y">만드는 사람이 <b>확인할 때</b></li></ul></div>
-<div class="pane good"><small>Swagger</small><div class="flow"><span class="node key">코드를 읽어 문서를 만든다</span><i class="ar">→</i><span class="node">문서에서 바로 실행</span></div><ul class="chk"><li class="y">다른 사람에게 <b>보여 줄 때</b></li></ul></div>
+<div class="tools">
+<div class="tool"><p class="tool-name"><b>Postman</b><span>설치하는 앱</span></p><dl>
+<div><dt>무엇</dt><dd>요청을 손으로 만들어 보내 보는 앱. 주소, 메서드, Body를 적고 <code>Send</code>를 누른다.</dd></div>
+<div><dt>왜</dt><dd>브라우저 주소창으로는 <code>GET</code>만 보낼 수 있다. <code>POST</code>나 <code>DELETE</code>를 보낼 방법이 필요하다.</dd></div>
+<div class="when"><dt>이럴 때</dt><dd>아직 화면이 없는데 <b>내가 만든 API가 되는지</b> 확인할 때.</dd></div>
+</dl></div>
+<div class="tool"><p class="tool-name"><b>Swagger</b><span>라이브러리</span></p><dl>
+<div><dt>무엇</dt><dd>코드를 읽어 <b>API 문서 페이지</b>를 만들어 준다. 그 자리에서 바로 실행도 된다.</dd></div>
+<div><dt>왜</dt><dd>문서를 따로 쓰면 코드를 고칠 때마다 문서도 고쳐야 한다. 잊으면 틀린 문서가 된다.</dd></div>
+<div class="when"><dt>이럴 때</dt><dd>프론트 담당자가 "이 API는 뭘 보내야 해요?"라고 물을 때 <b>주소 하나로 답할 때</b>.</dd></div>
+</dl></div>
 </div>
-</figure>
 
 Postman에서 `POST`를 보낼 때는 `Body` → `raw` → `JSON`을 고른다.
 

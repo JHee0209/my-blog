@@ -38,7 +38,27 @@ look: new
 
 **JPA**는 자바 객체와 테이블 사이의 통역사다. 우리는 객체로 말하고, JPA가 SQL로 바꿔 전한다.
 
-<div class="note"><b>JPA, Hibernate, JDBC는 무슨 사이일까?</b><p><b>JPA</b>는 "이렇게 동작해야 한다"고 적어 둔 <b>규칙</b>이다. <b>Hibernate</b>는 그 규칙대로 실제로 일하는 <b>프로그램</b>이다.</p><p><b>JDBC</b>는 사라지지 않는다. Hibernate가 만든 SQL을 DB에 보내는 일은 여전히 JDBC가 한다. 내가 직접 쓰지 않을 뿐이다.</p></div>
+### JPA, Hibernate, JDBC는 무슨 사이일까?
+
+셋 다 서버가 아니라 **내 자바 앱 안에서** 일한다.
+
+<div class="tools">
+<div class="tool"><p class="tool-name"><b>JPA</b><span>규칙</span></p><dl>
+<div><dt>무엇</dt><dd>"자바에서 DB를 다룰 때는 이렇게 부르자"고 적어 둔 <b>약속</b>. 이것만으로는 아무 일도 안 한다.</dd></div>
+<div><dt>왜</dt><dd>도구마다 부르는 방법이 다르면 도구를 바꿀 때 코드를 다 고쳐야 한다.</dd></div>
+<div class="when"><dt>이럴 때</dt><dd>코드에 <code>@Entity</code>, <code>EntityManager</code>를 적을 때 JPA의 약속대로 쓰는 것이다.</dd></div>
+</dl></div>
+<div class="tool"><p class="tool-name"><b>Hibernate</b><span>라이브러리</span></p><dl>
+<div><dt>무엇</dt><dd>JPA의 약속대로 <b>실제로 일하는</b> 라이브러리. 객체를 보고 SQL을 만든다.</dd></div>
+<div><dt>왜</dt><dd>비슷한 <code>INSERT</code>, <code>SELECT</code>를 기능마다 손으로 쓰지 않으려고.</dd></div>
+<div class="when"><dt>이럴 때</dt><dd>직접 부를 일은 드물다. 콘솔에 <code>Hibernate: select …</code>가 찍힐 때 일하고 있는 것이다.</dd></div>
+</dl></div>
+<div class="tool"><p class="tool-name"><b>JDBC</b><span>자바에 들어 있는 규칙</span></p><dl>
+<div><dt>무엇</dt><dd>자바가 DB와 <b>연결해서 SQL을 주고받는</b> 방법.</dd></div>
+<div><dt>왜</dt><dd>Hibernate가 만든 SQL도 누군가는 DB까지 날라야 한다. 그래서 JPA를 써도 사라지지 않는다.</dd></div>
+<div class="when"><dt>이럴 때</dt><dd>SQL을 내가 직접 쓰고 하나하나 정하고 싶을 때는 JDBC를 바로 쓴다.</dd></div>
+</dl></div>
+</div>
 
 ## 클래스와 테이블은 어떻게 짝지을까?
 

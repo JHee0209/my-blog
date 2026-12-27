@@ -47,6 +47,7 @@
 .card { padding: 1.2rem 1.1rem; border-radius: 16px; background: #fff; }
 .card h4 { margin: 0 0 .7rem; color: #19182b; font-size: 1.05rem; font-weight: 800; }
 .card p { margin: 0; font-size: .9rem; }
+.card p + p { margin-top: .55rem; }
 .card.pick { box-shadow: inset 0 0 0 2px var(--a); }
 .card.pick h4 { color: var(--a); }
 .chk { margin: 0 0 .8rem !important; padding: 0 !important; list-style: none; }

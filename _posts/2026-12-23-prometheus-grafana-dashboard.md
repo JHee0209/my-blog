@@ -17,15 +17,37 @@ look: new
 <dl class="gist">
 <div><dt>왜 쓰나</dt><dd>Actuator는 <b>지금 값</b>만 안다. 서버를 끄면 사라지고, 글자로만 나와 한눈에 안 들어온다.</dd></div>
 <div><dt>어떻게 쓰나</dt><dd>Prometheus가 앱에 정해진 간격으로 들러 숫자를 모으고, Grafana가 그것을 그래프로 그린다.</dd></div>
-<div><dt>뭐가 다른가</dt><dd><b>Actuator</b>는 내놓고, <b>Prometheus</b>는 모으고, <b>Grafana</b>는 보여 준다. 셋은 서로를 대신하지 못한다.</dd></div>
+<div><dt>뭐가 다른가</dt><dd><b>Actuator</b>는 내 앱 안에 넣는 <b>라이브러리</b>, <b>Prometheus</b>와 <b>Grafana</b>는 따로 설치해서 켜 두는 <b>서버</b>다.</dd></div>
 </dl>
 
-## 세 서버가 이어 달린다
+## 각각 어떤 프로그램일까?
+
+MySQL을 떠올리면 쉽다. MySQL은 내가 만든 Spring 앱과 **따로 설치하고 따로 켜 두는 서버**다. 앱은 `3306`번으로 말을 건다. Prometheus와 Grafana도 똑같다. 남이 만들어 둔 서버를 내려받아 켜는 것이다.
 
 <figure class="fig">
-<div class="flow"><span class="node key">Prometheus <small>9090 · 15초마다 들른다</small></span><i class="ar">→</i><span class="node">Spring 앱 <small>8080 · 숫자를 내놓는다</small></span></div>
-<div class="flow"><span class="node key">Prometheus <small>시간과 함께 저장</small></span><i class="ar">→</i><span class="node key">Grafana <small>3000 · 그래프로 그린다</small></span></div>
-<figcaption>앱이 보내는 것이 아니다. Prometheus가 15초마다 찾아와 가져간다.</figcaption>
+<div class="cards n4">
+<div class="card"><h4>Actuator</h4><p><b>라이브러리</b> · 서버가 아니다</p><p>Spring 앱 <b>안에서</b> 함께 돈다. 앱의 지금 상태를 숫자로 내놓는다.</p><p><small>켜는 법: <code>build.gradle</code>에 넣고 앱을 켠다</small></p></div>
+<div class="card pick"><h4>Prometheus</h4><p><b>서버</b> · 숫자 전용 DB에 가깝다</p><p>앱에 들러 숫자를 가져와 <b>시간과 함께 저장</b>한다. 물어보면 꺼내 준다.</p><p><small>켜는 법: 내려받아 실행 → <code>localhost:9090</code></small></p></div>
+<div class="card pick"><h4>Grafana</h4><p><b>서버</b> · 그래프를 보여 주는 웹사이트</p><p>Prometheus에 물어본 숫자를 <b>그래프로 그린다</b>. 그 숫자를 따로 모아 두지는 않는다.</p><p><small>켜는 법: 설치하고 실행 → <code>localhost:3000</code></small></p></div>
+<div class="card"><h4>k6</h4><p><b>명령어 도구</b> · 서버가 아니다</p><p>가짜 사용자를 만들어 요청을 보낸다. 끝나면 <b>스스로 꺼진다</b>.</p><p><small>켜는 법: 터미널에서 <code>k6 run 파일</code></small></p></div>
+</div>
+<figcaption>색 테두리 친 둘이 계속 켜 두는 서버다. Spring 앱까지 더하면 서버 3개를 켜 둔다.</figcaption>
+</figure>
+
+<div class="note"><b>서버인지 어떻게 구분할까?</b><p><b>켜 둔 채로 요청을 기다리면</b> 서버다. 그래서 찾아갈 번호(포트)가 있다. Prometheus는 9090, Grafana는 3000이다. 라이브러리인 Actuator는 자기 번호가 없고, 내 앱의 8080을 같이 쓴다.</p></div>
+
+| 이미 아는 것 | 비슷한 것 | 다른 점 |
+|---|---|---|
+| MySQL | Prometheus | MySQL에는 앱이 **넣어 준다**. Prometheus는 **직접 가지러 간다** |
+| MySQL Workbench | Grafana | Workbench는 표로, Grafana는 **그래프로** 보여 준다. 브라우저로 연다 |
+| Lombok | Actuator | 둘 다 `build.gradle`에 넣는 라이브러리다. 하는 일만 다르다 |
+
+## 숫자는 어떻게 옮겨 다닐까?
+
+<figure class="fig">
+<div class="flow"><span class="node key">Prometheus <small>9090 · 15초마다 들른다</small></span><i class="ar">→</i><span class="node">Spring 앱 + Actuator <small>8080 · 숫자를 내놓는다</small></span></div>
+<div class="flow"><span class="node">브라우저 <small>내가 보는 화면</small></span><i class="ar">→</i><span class="node key">Grafana <small>3000 · 그래프로 그린다</small></span><i class="ar">→</i><span class="node key">Prometheus <small>9090 · 저장한 숫자를 준다</small></span></div>
+<figcaption>화살표는 <b>물어보는 방향</b>이다. 숫자는 그 대답으로 돌아온다. 앱이 먼저 보내는 것이 아니다.</figcaption>
 </figure>
 
 검침원이 집마다 들러 계량기를 읽고(Prometheus), 사무실에서 한 달 치를 그래프로 그리는(Grafana) 것과 같다.
@@ -153,6 +175,7 @@ export default function () {
 
 <div class="quiz">
 <b>스스로 확인해 보기</b>
+<details><summary><span>셋 중 서버가 아닌 것은? Actuator, Prometheus, Grafana</span></summary><p>Actuator다. 내 Spring 앱 안에 들어가는 라이브러리라 앱이 꺼지면 같이 꺼진다.</p></details>
 <details><summary><span>Grafana를 지우면 모아 둔 숫자도 사라질까?</span></summary><p>아니다. 숫자는 Prometheus에 있다. Grafana는 그리기만 한다.</p></details>
 <details><summary><span>Prometheus를 10분 껐다 켰다. 그 10분의 그래프는?</span></summary><p>비어 있다. 들르지 않은 동안의 값은 모을 수 없다.</p></details>
 </div>

@@ -25,6 +25,8 @@ look: new
 
 자동차에 속도계와 연료계가 있듯이, Actuator는 Spring 앱에 **계기판**을 달아 준다.
 
+Actuator는 서버가 아니라 **라이브러리**다. 따로 켜는 것이 없다. 넣고 앱을 다시 켜면, 내 앱에 `/actuator`로 시작하는 주소가 몇 개 더 생긴다.
+
 <p class="code-file"><b>build.gradle</b> <span>계기판 라이브러리</span></p>
 
 ```groovy
@@ -66,6 +68,8 @@ management:
 CPU가 멀쩡해도 수강 신청이 모두 실패하고 있을 수 있다. 그래서 **서비스에서 중요한 일**을 따로 센다.
 
 ### 무엇으로 셀까?
+
+세는 일은 **Micrometer**가 한다. 이것도 라이브러리이고, Actuator를 넣으면 함께 들어온다. Micrometer가 숫자를 세고, Actuator는 그 숫자를 주소로 보여 준다. 아래 세 가지와 코드에 나오는 `MeterRegistry`가 모두 Micrometer 것이다.
 
 <figure class="fig">
 <div class="cards n3">

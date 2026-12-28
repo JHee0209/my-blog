@@ -21,7 +21,10 @@
   align-items: center;
   justify-content: space-between;
 }
-.desk7 { display: block; width: 47%; height: auto; margin-right: 2%; }
+/* 노트 그림은 Study Notes로 가는 링크. 빈 배경은 빼고 그림이 있는 곳만 눌린다 */
+.desk7 { display: block; width: 47%; margin-right: 2%; pointer-events: none; }
+.desk7 svg { display: block; width: 100%; height: auto; }
+.desk7 svg > g { pointer-events: auto; }
 
 .signature {
   font: italic bold 21px Georgia, serif;

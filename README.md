@@ -32,3 +32,9 @@
 4. `main`에 push하면 1~2분 뒤 반영된다.
 
 </details>
+
+## License
+
+Copyright © 2026 Jung Ju Hee. **All Rights Reserved.**
+
+자세한 저작권 및 이용 조건은 [LICENSE](./LICENSE) 파일을 참고해 주세요.

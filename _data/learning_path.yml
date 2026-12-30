@@ -139,3 +139,4 @@
     - { slug: prometheus-grafana-dashboard, q: "어제보다 느려졌는지 알려면?", a: "숫자를 계속 모아 두고 그래프로 봐요." }
     - { slug: loki-log-slack-alert, q: "숫자는 봤는데, 왜 실패했는지는 어디서 보지?", a: "로그를 한곳에 모아 찾아요. 문제가 생기면 Slack으로 알려 줘요." }
     - { slug: clean-architecture-port-adapter, q: "기술을 바꿔도 규칙은 안 고칠 수 없을까?", a: "규칙을 가운데 두고 DB는 바깥에 둬요. 사이는 인터페이스로 이어요." }
+    - { slug: docker-image-compose, q: "내 컴퓨터에서는 되는데, 다른 컴퓨터에서도 켜지게 하려면?", a: "앱과 필요한 것을 상자에 담아 옮겨요. 여러 상자를 한 번에 켤 수도 있어요." }

@@ -10,6 +10,8 @@ palettes:
   sky:      { bg: "#e3efff", fg: "#3168bf", text: "#235ac2" }
 
 posts:
+  clean-architecture-port-adapter: { icon: tree }
+  loki-log-slack-alert: { icon: search }
   prometheus-grafana-dashboard: { icon: table }
   spring-actuator-custom-metrics: { icon: search }
   spring-async-retry: { icon: controls }

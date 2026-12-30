@@ -137,3 +137,5 @@
     - { slug: spring-async-retry, q: "오래 걸리는 일 때문에 꼭 기다려야 할까?", a: "다른 일꾼에게 맡기고 바로 대답해요. 대신 실패했는지도 챙겨야 해요." }
     - { slug: spring-actuator-custom-metrics, q: "서버가 잘 돌고 있는지 어떻게 알지?", a: "Actuator가 서버의 계기판이 돼 줘요. 중요한 일은 직접 셀 수도 있어요." }
     - { slug: prometheus-grafana-dashboard, q: "어제보다 느려졌는지 알려면?", a: "숫자를 계속 모아 두고 그래프로 봐요." }
+    - { slug: loki-log-slack-alert, q: "숫자는 봤는데, 왜 실패했는지는 어디서 보지?", a: "로그를 한곳에 모아 찾아요. 문제가 생기면 Slack으로 알려 줘요." }
+    - { slug: clean-architecture-port-adapter, q: "기술을 바꿔도 규칙은 안 고칠 수 없을까?", a: "규칙을 가운데 두고 DB는 바깥에 둬요. 사이는 인터페이스로 이어요." }

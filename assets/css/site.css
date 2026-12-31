@@ -104,12 +104,15 @@ html { scroll-padding-top: 90px; }
     color: #16151c;
     -webkit-tap-highlight-color: transparent;
   }
-  .tab-bar a { display: flex; flex: 1; align-items: center; justify-content: center; border-radius: 999px; color: inherit; transition: background .2s; }
+  .tab-bar a { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; align-items: center; justify-content: center; border-radius: 999px; color: inherit; text-decoration: none; transition: background .2s; }
   .tab-bar a.on { background: rgba(25, 24, 43, .12); }
   .tab-bar a:active { background: rgba(25, 24, 43, .18); }
   .tab-bar a:focus-visible { outline-offset: -3px; border-radius: 999px; }
   .tab-bar svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
   .tab-bar a:active svg { transform: scale(.88); }
+  .tab-bar span { display: none; font-size: 10px; font-weight: 700; line-height: 1.2; letter-spacing: -.03em; white-space: nowrap; }
+  .tab-bar .on span { display: block; }             /* 지금 있는 메뉴만 아래에 이름을 적는다 */
+  .tab-bar .on svg { width: 22px; height: 22px; }
   .tab-bar .on .fill { fill: currentColor; }        /* 지금 있는 메뉴는 속을 채운다 */
   .tab-bar .on .cut { stroke: #f4f3f9; }
   .tab-bar .me { width: 28px; height: 28px; border-radius: 50%; stroke: none; }
@@ -126,6 +129,10 @@ html { scroll-padding-top: 90px; }
   @media (prefers-reduced-motion: reduce) {
     .tab-bar a, .tab-bar svg { transition: none; }
   }
+}
+
+@media (max-width: 350px) {
+  .tab-bar span { font-size: 8.5px; }
 }
 
 @media print { .tab-bar { display: none; } }

@@ -1,26 +1,29 @@
 {%- comment -%}
-  휴대폰 하단바 (760px 이하에서만 보인다. PC는 site-header.html의 메뉴를 쓴다)
+  휴대폰 하단바 (860px 이하에서만 보인다. PC는 site-header.html의 메뉴를 쓴다)
+  모양은 포트폴리오(zoohiz.github.io) 하단바와 같다.
   현재 메뉴는 site-header.html과 같은 방식으로 정한다. 메뉴를 바꾸면 두 파일을 함께 고친다.
 {%- endcomment -%}
 {%- assign tab_now = page.nav -%}
 {%- if page.layout == 'post' -%}{%- assign tab_now = 'notes' -%}{%- endif -%}
 <nav class="tab-bar" aria-label="하단 메뉴">
   <a href="{{ '/' | relative_url }}" aria-label="Home"{% if tab_now == 'home' %} class="on" aria-current="page"{% endif %}>
-    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="fill" d="M3.5 11 12 3.4 20.5 11v7.6a2 2 0 0 1-2 2H15v-5a3 3 0 0 0-6 0v5H5.5a2 2 0 0 1-2-2z"/></svg>
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10.5 12 3.8l8 6.7V19a1.6 1.6 0 0 1-1.6 1.6H5.6A1.6 1.6 0 0 1 4 19z"/><path class="cut" d="M12 20v-5"/></svg>
     <span>Home</span>
   </a>
   <a href="{{ '/blog/' | relative_url }}" aria-label="Study Notes"{% if tab_now == 'notes' %} class="on"{% unless page.layout == 'post' %} aria-current="page"{% endunless %}{% endif %}>
-    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect class="fill" x="4" y="3" width="16" height="18" rx="4.5"/><path class="cut" d="M8.5 9h7M8.5 13h4.5"/></svg>
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="18" rx="4.5"/><path class="cut" d="M8.5 9h7M8.5 13h4.5"/></svg>
     <span>Study Notes</span>
   </a>
   <a href="{{ '/guestbook/' | relative_url }}" aria-label="Guestbook"{% if tab_now == 'guestbook' %} class="on" aria-current="page"{% endif %}>
-    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="fill" d="M12 3.5c5 0 9 3.4 9 7.8s-4 7.8-9 7.8c-.9 0-1.8-.1-2.6-.3L5.2 21v-3.9C3.8 15.7 3 13.6 3 11.3c0-4.4 4-7.8 9-7.8z"/><path class="cut" d="M9 9.2v.6M15 9.2v.6M8.8 13c1.7 1.9 4.7 1.9 6.4 0"/></svg>
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5c5 0 9 3.4 9 7.8s-4 7.8-9 7.8c-.9 0-1.8-.1-2.6-.3L5.2 21v-3.9C3.8 15.7 3 13.6 3 11.3c0-4.4 4-7.8 9-7.8z"/><path class="cut" d="M9 9.2v.6M15 9.2v.6M8.8 13c1.7 1.9 4.7 1.9 6.4 0"/></svg>
     <span>Guestbook</span>
   </a>
-  <a href="{{ '/blog/' | relative_url }}#q" aria-label="글 검색">
+  <a href="{{ '/blog/' | relative_url }}#q" aria-label="Search 글 검색">
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.8" cy="10.8" r="7.3"/><path d="m16.2 16.2 4.8 4.8"/></svg>
+    <span>Search</span>
   </a>
   <a href="https://zoohiz.github.io/" target="_blank" rel="noopener" aria-label="Portfolio (새 창)">
-    <svg class="me" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="bg" cx="12" cy="12" r="12"/><circle class="body" cx="12" cy="9.5" r="4.3"/><path class="body" d="M4.3 21.2a8.6 8.6 0 0 1 15.4 0A12 12 0 0 1 12 24a12 12 0 0 1-7.7-2.8z"/></svg>
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.6-4 3.6-6 7.5-6s6.9 2 7.5 6z"/></svg>
+    <span>Portfolio</span>
   </a>
 </nav>

@@ -1,6 +1,8 @@
 # 글 한 줄 요약. 키는 글 파일 이름에서 날짜를 뺀 부분(slug)이다.
 # Home 최근 기록과 검색 결과 설명(meta description)에 쓴다. 없으면 본문 첫 문단이 나온다.
 docker-image-compose: 게시판을 Docker 이미지로 만들고, DB까지 이어 Compose로 한 번에 켜는 과정을 정리했다.
+aws-docker-deploy: Docker로 만든 게시판을 AWS에 올리고, 보안 그룹과 자동 배포를 잇는 과정을 정리했다.
+aws-delete-resources: 중지와 삭제가 어떻게 다른지, AWS 리소스를 어떤 순서로 지우는지 정리했다.
 clean-architecture-port-adapter: 업무 규칙을 가운데 두고 DB 같은 기술을 바깥으로 밀어내는 방법을 강좌 코드로 따라갔다.
 loki-log-slack-alert: 흩어진 로그를 Loki에 모아 찾고, 문제가 생기면 Slack으로 알리는 흐름을 정리했다.
 prometheus-grafana-dashboard: 앱이 내놓은 숫자를 Prometheus가 모으고 Grafana가 그리는 흐름을 따라갔다.

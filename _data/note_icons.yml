@@ -11,6 +11,8 @@ palettes:
 
 posts:
   docker-image-compose: { icon: upload }
+  aws-docker-deploy: { icon: lock }
+  aws-delete-resources: { icon: controls }
   clean-architecture-port-adapter: { icon: tree }
   loki-log-slack-alert: { icon: search }
   prometheus-grafana-dashboard: { icon: table }

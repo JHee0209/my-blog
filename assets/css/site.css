@@ -138,5 +138,5 @@ html { scroll-padding-top: 90px; }
   .tab-bar { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .tab-bar, .tab-bar.is-away, .tab-bar a { transition: none; }
+  .tab-bar a { transition: none; }   /* 하단바는 이 설정에서도 올라온다. 멈추면 갑자기 튀어나와 보인다 (포트폴리오와 같게) */
 }

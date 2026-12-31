@@ -167,6 +167,27 @@ S3_BUCKET=버킷이름
 
 값에 따옴표를 붙이지 않는다. 따옴표까지 비밀번호로 읽는다.
 
+### 사진을 DB에 바로 넣으면 안 될까?
+
+넣을 수는 있다. 하지만 사진은 글보다 훨씬 커서 DB가 금방 무거워진다. 그래서 둘을 나눠 둔다.
+
+| 저장하는 것 | 저장하는 곳 |
+|---|---|
+| 사진 원본 | **S3** |
+| 사진이 어디 있는지(주소) | **MySQL** |
+
+짐은 사물함에 넣고, 수첩에는 사물함 번호만 적는 것과 비슷하다. 게시글을 열면 MySQL에서 주소를 찾고, 그 주소로 S3의 사진을 불러온다.
+
+여기서 많이들 헷갈린다. **주소를 안다고 사진이 열리는 것은 아니다.** 새로 만든 버킷은 밖에서 볼 수 없게 막혀 있다. 수업에서도 "모든 퍼블릭 액세스 차단"을 켠 채로 두었다. 사진을 보여 주는 주소는 두 가지다.
+
+| | 퍼블릭 URL | presigned URL |
+|---|---|---|
+| 무엇 | 모두에게 공개한 파일의 주소 | 서버가 미리 서명해 만든 임시 주소 |
+| 언제까지 | 공개를 끌 때까지 | 정해 둔 시간까지 |
+| 이럴 때 | 로고처럼 누가 봐도 되는 사진 | 아무나 보면 안 되는 파일 |
+
+presigned URL도 시간이 남아 있으면 **주소를 받은 사람은 누구나** 연다. 그래서 시간을 짧게 잡는다. 시간이 지나면 못 쓰는 주소라서, MySQL에는 버킷 안의 파일 이름을 적어 두고 보여 줄 때마다 새로 만든다.
+
 ## 요청은 어느 서버로 갈까?
 
 EC2는 두 대를 빌린다. 하나는 화면, 하나는 백엔드다. 처음 켤 때 Docker가 깔리도록 **사용자 데이터**에 명령을 적는다. 이 명령은 처음 한 번만 실행된다.
@@ -351,6 +372,7 @@ jobs:
 <b>스스로 확인해 보기</b>
 <details><summary><span>RDS의 3306번을 "누구나"로 열면?</span></summary><p>인터넷의 누구나 DB에 접속을 시도하고 비밀번호를 맞혀 볼 수 있다. DB를 쓰는 것은 백엔드뿐이니 소스를 <code>backend</code>로 정한다.</p></details>
 <details><summary><span>Next.js 서버 액션에서 백엔드를 부르게 바꿨더니 요청이 막힌다. 왜일까?</span></summary><p>부르는 쪽이 브라우저에서 프론트엔드 서버로 바뀌었다. <code>backend</code>의 인바운드 8080번에 <code>frontend</code>를 추가한다.</p></details>
+<details><summary><span>presigned URL을 MySQL에 그대로 저장하면?</span></summary><p>정해 둔 시간이 지나면 그 주소로는 사진이 열리지 않는다. 버킷 안의 파일 이름을 저장하고, 보여 줄 때마다 주소를 새로 만든다.</p></details>
 <details><summary><span>상태 검사에서 404는 성공인데 500은 왜 실패일까?</span></summary><p>404는 서버가 살아서 "그런 주소는 없다"고 대답한 것이다. 500은 서버 안에서 문제가 생긴 것이라 요청을 보내면 안 된다.</p></details>
 </div>
 
@@ -369,6 +391,8 @@ jobs:
 <li><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html">AWS 공식 문서: IAM 보안 모범 사례</a></li>
 <li><a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html">AWS 공식 문서: ALB 상태 검사</a></li>
 <li><a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html">AWS 공식 문서: S3 스토리지 클래스</a></li>
+<li><a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html">AWS 공식 문서: presigned URL</a></li>
+<li><a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html">AWS 공식 문서: S3 퍼블릭 액세스 차단</a></li>
 <li><a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.StorageReliability.html">AWS 공식 문서: Aurora 저장 공간</a></li>
 <li><a href="https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments">GitHub 공식 문서: 배포 환경</a></li>
 <li><a href="https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-variables">GitHub 공식 문서: 변수 쓰기</a></li>

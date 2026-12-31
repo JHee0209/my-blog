@@ -84,16 +84,48 @@ html { scroll-padding-top: 90px; }
   .site-nav { max-width: none; padding: 0 max(6%, calc((100% - 1200px) / 2)); }
 }
 
+/* ---- 휴대폰: 위에는 로고만, 메뉴는 아래 유리 하단바 (_includes/tab-bar.html) ---- */
+.tab-bar { display: none; }
+
 @media (max-width: 760px) {
-  .site-header { top: -60px; }   /* 휴대폰은 두 줄이라 로고 줄은 올라가고 메뉴 줄만 남는다 */
   html { scroll-padding-top: 64px; }
-  .site-nav { height: auto; flex-wrap: wrap; gap: 13px; padding: 16px; font-size: 13px; }
-  .site-brand { width: 100%; }
+  .site-nav { height: 56px; padding: 0 16px; }
+  .site-nav a:not(.site-brand) { display: none; }
   .site-brand .word { width: 127px; }
-  .site-ext { padding-left: 9px; }
-  .site-nav .on { line-height: 26px; }
+
+  body { padding-bottom: 96px; }   /* 맨 아래 내용이 하단바에 가리지 않게 */
+
+  .tab-bar {
+    position: fixed; z-index: 900; right: 16px; bottom: 16px; left: 16px;
+    display: flex; max-width: 440px; height: 62px; margin: 0 auto; padding: 5px;
+    border: 1px solid rgba(255, 255, 255, .85); border-radius: 999px;
+    background: rgba(244, 243, 249, .94);
+    box-shadow: 0 10px 30px rgba(25, 24, 43, .18), 0 1px 4px rgba(25, 24, 43, .12), inset 0 1px 1px rgba(255, 255, 255, .9);
+    color: #16151c;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tab-bar a { display: flex; flex: 1; align-items: center; justify-content: center; border-radius: 999px; color: inherit; transition: background .2s; }
+  .tab-bar a.on { background: rgba(25, 24, 43, .12); }
+  .tab-bar a:active { background: rgba(25, 24, 43, .18); }
+  .tab-bar a:focus-visible { outline-offset: -3px; border-radius: 999px; }
+  .tab-bar svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+  .tab-bar a:active svg { transform: scale(.88); }
+  .tab-bar .on .fill { fill: currentColor; }        /* 지금 있는 메뉴는 속을 채운다 */
+  .tab-bar .on .cut { stroke: #f4f3f9; }
+  .tab-bar .me { width: 28px; height: 28px; border-radius: 50%; stroke: none; }
+  .tab-bar .me .bg { fill: #fff; }
+  .tab-bar .me .body { fill: #7f7d92; }
+
+  /* 유리: 뒤가 흐리게 비친다. 못 쓰는 브라우저와 투명 효과를 끈 기기는 위의 불투명한 배경을 쓴다 */
+  @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    .tab-bar { background: rgba(240, 239, 246, .62); -webkit-backdrop-filter: blur(16px) saturate(170%); backdrop-filter: blur(16px) saturate(170%); }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .tab-bar { background: #f4f3f9; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tab-bar a, .tab-bar svg { transition: none; }
+  }
 }
 
-@media (max-width: 340px) {
-  .site-nav { gap: 11px; }
-}
+@media print { .tab-bar { display: none; } }

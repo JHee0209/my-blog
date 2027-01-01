@@ -158,7 +158,7 @@
         if (old !== view) { show(old, false); show(view, true); }
         now = path;
         document.title = view.title;
-        if (menus.indexOf(path) >= 0) light(path);
+        light(view.tab || path);
         if (view.fresh) run(view);
         goTo(back ? view.y || 0 : menus.indexOf(path) > 0 && places[path] ? places[path].y : 0);
         var main = view.nodes.filter(function (n) { return n.tagName === 'MAIN'; })[0];
@@ -173,7 +173,8 @@
   }
 
   if (canSwap) {
-    views[now] = { nodes: between(header, bar), title: document.title, url: now };
+    var first = bar.querySelector('a.on');            // 글처럼 메뉴가 아닌 페이지도 켜 둔 메뉴가 있다. 뒤로 오면 다시 켠다
+    views[now] = { nodes: between(header, bar), title: document.title, url: now, tab: first && first.pathname };
     addEventListener('popstate', function () {
       var path = location.pathname;
       if (path === now) { order++; unfill(); return; }

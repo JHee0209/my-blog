@@ -49,14 +49,19 @@
     if (stopReturn) stopReturn();
     function go() { scrollTo({ top: y, behavior: 'instant' }); turn = last = pos(); return Math.abs(scrollY - y) < 2; }
     if (go() || !window.ResizeObserver) return;
-    var ro = new ResizeObserver(function () { if (go()) stopReturn(); }), timer = setTimeout(stop, 10000);
+    function end() { return document.documentElement.scrollHeight - innerHeight; }
+    var seen = end(), ro = new ResizeObserver(function () { seen = end(); if (go()) stopReturn(); }), timer = setTimeout(stop, 10000);
     var acts = ['touchstart', 'wheel', 'keydown', 'pointerdown'];
     function stop() {
       ro.disconnect();
+      removeEventListener('scroll', away);
       clearTimeout(timer);
       acts.forEach(function (n) { removeEventListener(n, stop); });
       stopReturn = null;
     }
+    // 안쪽 화면(방명록)을 만지면 여기서는 알 수 없다. 화면 길이는 그대로인데 위로 올라갔으면 사람이 올린 것이니 그만둔다
+    function away() { if (end() === seen && scrollY < Math.min(y, seen) - 8) stop(); seen = end(); }
+    addEventListener('scroll', away, { passive: true });
     stopReturn = stop;
     acts.forEach(function (n) { addEventListener(n, stop, { passive: true }); });
     ro.observe(document.body);
@@ -130,6 +135,15 @@
     });
   }
   function unfill() { links.forEach(function (a) { a.classList.remove('is-going'); }); }
+  /* 회색 알약이 옛 메뉴에서 새 메뉴로 미끄러진다. startViewTransition은 사파리 엔진에서 페이지가 죽을 때가 있어 쓰지 않는다 */
+  function slide(old) {
+    var a = bar.querySelector('a.on');
+    if (!old || !a || a === old || !a.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var size = bar.getBoundingClientRect().width / bar.offsetWidth || 1;      // 작아진 하단바에서도 거리가 맞게
+    var far = (old.getBoundingClientRect().left - a.getBoundingClientRect().left) / size;
+    function go(easing) { a.animate({ translate: [far + 'px 0', '0 0'] }, { duration: 390, easing: easing, pseudoElement: '::before' }); }
+    try { go('linear(0, 0.043, 0.145, 0.274, 0.41, 0.539, 0.653, 0.75, 0.828, 0.889, 0.934, 0.967, 0.989, 1.004, 1.012, 1.016, 1.017, 1.017, 1.015, 1.013, 1.01, 1.008, 1)'); } catch (e) { try { go('cubic-bezier(.3, 1.2, .4, 1)'); } catch (err) {} }   // linear()을 모르는 브라우저
+  }
   function grow(from) {          // 작아진 하단바가 커지고, 움직인 쪽으로 살짝 밀렸다 돌아온다
     requestAnimationFrame(function () { requestAnimationFrame(function () {
       bar.classList.add('is-tapped');
@@ -147,7 +161,6 @@
     load(path).then(function (view) {
       if (mine !== order) return;                     // 그 사이 다른 메뉴를 눌렀다
       function change() {
-        if (mine !== order) return;
         var old = views[now];
         if (!back) {
           old.y = scrollY;
@@ -158,17 +171,16 @@
         if (old !== view) { show(old, false); show(view, true); }
         now = path;
         document.title = view.title;
+        var pill = bar.querySelector('a.on');
         light(view.tab || path);
+        if (!back) slide(pill);
         if (view.fresh) run(view);
         goTo(back ? view.y || 0 : menus.indexOf(path) > 0 && places[path] ? places[path].y : 0);
         var main = view.nodes.filter(function (n) { return n.tagName === 'MAIN'; })[0];
         if (main) { main.tabIndex = -1; main.style.outline = 'none'; main.focus({ preventScroll: true }); }   // 화면 읽기 프로그램이 새 내용부터 읽는다
         grow(from);
       }
-      if (!back && document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        var move = document.startViewTransition(change);
-        move.ready.catch(function () {});
-      } else change();
+      change();
     }).catch(function () { if (mine === order) { if (back) location.reload(); else location.href = path; } });
   }
 

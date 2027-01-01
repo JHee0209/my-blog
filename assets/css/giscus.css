@@ -1,0 +1,43 @@
+/* 방명록(giscus) 화면 안쪽 꾸밈. giscus 기본 밝은 테마를 그대로 쓴다 (_layouts/guestbook.html의 data-theme) */
+@import url("https://giscus.app/themes/light.css");
+
+/* 로그인 버튼 글자를 「GitHub으로 로그인」에서 「로그인」으로 줄인다. GitHub 로고가 앞에 있다.
+   원래 글자는 크기만 0으로 해서 화면 읽기 프로그램은 그대로 읽는다. 로그인한 뒤의 「댓글 등록」은 a가 아니라 button이라 바뀌지 않는다 */
+.gsc-comment-box-buttons a.btn-primary { font-size: 0; }
+.gsc-comment-box-buttons a.btn-primary::after { content: "로그인"; content: "로그인" / ""; font-size: 14px; line-height: 20px; }
+
+/* ---- 로그인 전에 어디를 눌렀는지 우리 페이지에 알려 주는 신호 ----
+   우리 페이지는 giscus 안에서 어디를 눌렀는지 알 수 없지만, 높이가 바뀐 것은 전달받는다.
+   그래서 누르는 동안만 맨 아래 높이를 3000 + 100×(몇 번째 댓글) + 5×(몇 번째 답글) + 종류만큼 늘린다.
+   종류: 1 쓰기 칸, 2 반응, 3 댓글이나 답글. _layouts/guestbook.html이 이 값을 읽고, 화면 높이는 실제로 바꾸지 않는다 */
+.gsc-main:has(.gsc-comment-box-buttons a.btn-primary):has(.gsc-comment-box-write:active, .gsc-reactions-menu:active, .gsc-comment:active) {
+  --n: 0; --m: 0; --k: 3;
+  padding-bottom: calc(3000px + var(--n) * 100px + var(--m) * 5px + var(--k) * 1px);
+}
+.gsc-main:has(.gsc-comment-box-buttons a.btn-primary):has(.gsc-reactions-menu:active) { --k: 2; }
+.gsc-main:has(.gsc-comment-box-buttons a.btn-primary):has(.gsc-comment-box-write:active) { --k: 1; }
+.gsc-main:has(.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(1):active) { --n: 1 !important; }
+.gsc-main:has(.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(2):active) { --n: 2 !important; }
+.gsc-main:has(.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(3):active) { --n: 3 !important; }
+.gsc-main:has(.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(4):active) { --n: 4 !important; }
+.gsc-main:has(.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(5):active) { --n: 5 !important; }
+.gsc-main:has(.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(6):active) { --n: 6 !important; }
+.gsc-main:has(.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(7):active) { --n: 7 !important; }
+.gsc-main:has(.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(8):active) { --n: 8 !important; }
+.gsc-main:has(.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(9):active) { --n: 9 !important; }
+.gsc-main:has(.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(10):active) { --n: 10 !important; }
+.gsc-main:has(.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(11):active) { --n: 11 !important; }
+.gsc-main:has(.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(12):active) { --n: 12 !important; }
+.gsc-main:has(.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(13):active) { --n: 13 !important; }
+.gsc-main:has(.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(14):active) { --n: 14 !important; }
+.gsc-main:has(.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(15):active) { --n: 15 !important; }
+.gsc-main:has(.gsc-reply:nth-child(1):active) { --m: 1 !important; }
+.gsc-main:has(.gsc-reply:nth-child(2):active) { --m: 2 !important; }
+.gsc-main:has(.gsc-reply:nth-child(3):active) { --m: 3 !important; }
+.gsc-main:has(.gsc-reply:nth-child(4):active) { --m: 4 !important; }
+.gsc-main:has(.gsc-reply:nth-child(5):active) { --m: 5 !important; }
+.gsc-main:has(.gsc-reply:nth-child(6):active) { --m: 6 !important; }
+.gsc-main:has(.gsc-reply:nth-child(7):active) { --m: 7 !important; }
+.gsc-main:has(.gsc-reply:nth-child(8):active) { --m: 8 !important; }
+.gsc-main:has(.gsc-reply:nth-child(9):active) { --m: 9 !important; }
+.gsc-main:has(.gsc-reply:nth-child(10):active) { --m: 10 !important; }

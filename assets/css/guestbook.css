@@ -103,3 +103,29 @@
 /* 화면 크기: 방명록은 80%. 휴대폰은 원래 크기 */
 @media (min-width: 721px) { :root { --z: .8; } }
 @media (min-width: 1025px) { .zh-guest { max-width: none; width: min(88%, calc(1080px / var(--z))); padding-left: 0; padding-right: 0; } }
+
+/* 로그인 전에 쓰기 칸을 누르면 로고 줄 아래에 3초 동안 뜨는 알림 */
+.gb-toast {
+  position: fixed; z-index: 90; left: 50%; top: 84px; transform: translate(-50%, -14px);
+  display: flex; align-items: center; gap: 11px; width: max-content; max-width: calc(100% - 24px);
+  padding: 12px 18px 12px 14px; border: 1px solid #e7e4f1; border-radius: 999px; background: #fff;
+  box-shadow: 0 10px 30px rgba(40, 30, 100, .17); font-size: 14px; font-weight: 600; letter-spacing: -.02em; color: #19182b;
+  opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .2s, transform .2s ease-in, visibility .2s;
+}
+.gb-toast.is-on { opacity: 1; visibility: visible; transform: translateX(-50%); transition: opacity .2s, transform .34s cubic-bezier(.2, .8, .2, 1); }
+.gb-toast svg { flex: none; }
+@media (max-width: 860px) { .gb-toast { top: 68px; } }
+@media (prefers-reduced-motion: reduce) { .gb-toast, .gb-toast.is-on { transform: translateX(-50%); } }
+
+/* 로그인 전에 댓글을 눌렀는데 로그인 버튼이 화면 밖에 있을 때: 아래에 잠깐 뜨는 로그인 안내 */
+.gb-login {
+  position: fixed; z-index: 1001; left: 50%; bottom: 28px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 14px; width: max-content; max-width: calc(100% - 24px);
+  padding: 5px 5px 5px 18px; border: 1px solid #e0dbf7; border-radius: 999px; background: #fff;
+  box-shadow: 0 12px 34px rgba(50, 36, 130, .24); font-size: 14px; line-height: 1.4; color: #35324a; word-break: keep-all;
+}
+.gb-login[hidden] { display: none; }
+.zh-guest .gb-login a { display: flex; flex: none; align-items: center; gap: 7px; height: 36px; padding: 0 15px 0 12px; border-radius: 999px; background: #1f883d; color: #fff; font-weight: 700; }
+.zh-guest .gb-login a:hover { background: #1a7f37; }
+.gb-login a:focus-visible { outline: 3px solid #6350e9; outline-offset: 2px; }
+@media (max-width: 860px) { .gb-login { bottom: calc(92px + env(safe-area-inset-bottom)); } }   /* 하단바 위 */

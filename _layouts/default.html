@@ -14,6 +14,8 @@
   <link rel="stylesheet" as="style" crossorigin
   href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+  <!-- 휴대폰 하단바: 메뉴를 옮길 때 회색 알약이 이어서 미끄러지게 켠다 (모양은 site.css의 tab-pill) -->
+  <style>@media screen and (max-width: 860px) and (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
 </head>
 <body>
 

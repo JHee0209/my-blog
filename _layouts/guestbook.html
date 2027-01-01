@@ -54,6 +54,13 @@ layout: default
 
     <p class="minor" id="gbNote" hidden>글 수정과 삭제는 <a class="link" href="{{ gb_discussions }}" target="_blank" rel="noopener">GitHub Discussions</a>에서 할 수 있어요.</p>
   </section>
+
+  <div class="gb-toast" id="gbToast" role="status"><svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg><span>GitHub으로 로그인하면 쓸 수 있어요</span></div>
+
+  <div class="gb-login" id="gbLogin" role="status" hidden>
+    <span>댓글과 답글은 로그인하면 쓸 수 있어요</span>
+    <a href="https://giscus.app/api/oauth/authorize" aria-label="GitHub으로 로그인"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>로그인</a>
+  </div>
 </main>
 
 <script>
@@ -65,6 +72,17 @@ layout: default
   var count = document.getElementById('gbCount');
   var settled = false;
   var frameUp = false;
+  var returned = /[?&]giscus=/.test(location.search);   // 방금 로그인하고 돌아왔는지
+  var REPLY_BOX = 47;            // 로그인하면 댓글마다 생기는 답글 칸의 높이(px)
+
+  /* 로그인 전에 쓰기 칸을 누르면 위에 3초 동안 알림을 띄운다 */
+  var height = 0, toastTimer;
+  var toast = document.getElementById('gbToast');
+  function showToast() {
+    toast.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('is-on'); }, 3000);
+  }
 
   function showReady() {
     if (settled) return;
@@ -79,6 +97,7 @@ layout: default
     settled = true;
     loading.hidden = true;
     note.hidden = false;
+    resume();
   }
 
   window.addEventListener('message', function (e) {
@@ -96,7 +115,18 @@ layout: default
       if (typeof n === 'number') { count.textContent = n; count.hidden = false; }
       return;
     }
-    if (g.resizeHeight) { frameUp = true; loading.hidden = true; }
+    if (g.resizeHeight) {
+      var code = g.resizeHeight - height - 3000;      // giscus.css가 보낸 신호면 1 이상이다
+      if (settled && height && code > 0 && code < 1600) {
+        e.stopImmediatePropagation();                 // 신호일 뿐이니 화면 높이는 바꾸지 않는다
+        pressed(code);
+        return;
+      }
+      frameUp = true;
+      loading.hidden = true;
+      height = g.resizeHeight;
+      resume();
+    }
   });
 
   // 오래 응답이 없으면: 화면이 떴으면 그대로 두고, 아예 안 떴으면(차단 · 오프라인) 준비 중 안내로 바꾼다
@@ -117,11 +147,76 @@ layout: default
     'data-reactions-enabled': '1',
     'data-emit-metadata': '1',
     'data-input-position': 'top',
-    'data-theme': 'light',
+    'data-theme': location.origin + "{{ '/assets/css/giscus.css' | relative_url }}",   // 기본 밝은 테마 + 누른 곳 신호
     'data-lang': 'ko'
   };
   for (var k in attrs) s.setAttribute(k, attrs[k]);
   s.onerror = showReady;
   frame.appendChild(s);
+
+  /* 로그인 전에 누른 곳을 기억했다가, 로그인하고 돌아오면 그 자리에서 이어지게 한다 */
+  var KEY = 'gb-pressed';
+  var login = document.getElementById('gbLogin');
+  var loginTimer, pressTimer, marked = false;
+  login.querySelector('a').href += '?redirect_uri=' + encodeURIComponent(location.origin + location.pathname + '#giscus');
+  function signedIn() { try { return !!localStorage.getItem('giscus-session'); } catch (e) { return false; } }
+  function box() { return frame.querySelector('iframe'); }
+
+  // code = 100×댓글 + 5×답글 + 종류(1 쓰기 칸, 2 반응, 3 댓글 · 답글)
+  function pressed(code) {
+    if (signedIn()) return;
+    var spot = { n: Math.floor(code / 100), m: Math.floor(code % 100 / 5), kind: code % 5, top: box().getBoundingClientRect().top };
+    clearTimeout(pressTimer);
+    pressTimer = setTimeout(function () {             // 누른 게 아니라 화면을 넘기려던 것이면 아래 scroll이 취소한다
+      try { sessionStorage.setItem(KEY, JSON.stringify(spot)); } catch (e) {}
+      if (spot.kind === 1) showToast();
+      // 로그인 버튼이 위로 지나가서 안 보일 때만 아래에 안내를 띄운다. 반응 창에는 로그인 링크가 이미 있다
+      else if (spot.kind === 3 && spot.top < (innerWidth > 720 ? -230 : -320)) {
+        login.hidden = false;
+        clearTimeout(loginTimer);
+        loginTimer = setTimeout(function () { login.hidden = true; }, 6000);
+      }
+    }, 200);
+  }
+  addEventListener('scroll', function () { clearTimeout(pressTimer); }, { passive: true });
+
+  // 로그인하고 돌아온 주소에는 ?giscus=…가 붙는다 (client.js가 곧 지우므로 먼저 읽어 둔다)
+  var spot = null;
+  try {
+    if (returned) spot = JSON.parse(sessionStorage.getItem(KEY));
+    sessionStorage.removeItem(KEY);
+  } catch (e) {}
+
+  function theme(css) {
+    var url = location.origin + "{{ '/assets/css/giscus.css' | relative_url }}";
+    if (css) url = 'data:text/css,' + encodeURIComponent('@import url("' + url + '");' + css);
+    box().contentWindow.postMessage({ giscus: { setConfig: { theme: url } } }, 'https://giscus.app');
+  }
+  function resume() {
+    if (!spot || !settled || height < 300) return;
+    var s = spot, f = box(), zoom = f.getBoundingClientRect().width / f.offsetWidth || 1;
+    spot = null;
+    // 로그인하면 댓글마다 답글 칸이 생겨서 아래로 밀린다. 누른 댓글보다 위에 있는 칸만큼 더 내려간다
+    var extra = Math.max(0, s.n - 1) * REPLY_BOX * zoom;
+    setTimeout(function () {
+      f = box();
+      scrollTo({ top: scrollY + f.getBoundingClientRect().top - s.top + extra, behavior: 'instant' });
+      var at = s.n ? '.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(' + s.n + ') ' : '.gsc-reactions ';
+      var ring = '{box-shadow:0 0 0 2px #fff,0 0 0 3.5px #6652e6,0 0 0 7px rgba(102,82,230,.14)!important}';
+      if (s.kind === 2) {
+        var menu = at + (s.m ? '.gsc-reply:nth-child(' + s.m + ') ' : s.n ? '.gsc-comment-footer ' : '') + '.gsc-reactions-menu';
+        theme(menu + '::details-content{content-visibility:visible;display:contents}' + menu + ' .gsc-reactions-popover{visibility:visible;opacity:1;transform:none}');
+      } else theme((s.kind === 3 ? at + '.gsc-reply-box button' : '.gsc-comments > .gsc-comment-box textarea') + ring);
+      marked = true;
+      addEventListener('blur', unmark);               // 안쪽을 누르거나
+      addEventListener('pointerdown', unmark);        // 바깥을 누르면 표시를 거둔다
+      if (s.kind !== 2) setTimeout(unmark, 2700 - 400);
+    }, 300);
+  }
+  function unmark() {
+    if (!marked) return;
+    marked = false;
+    setTimeout(function () { theme(); }, 400);        // 누른 것이 먼저 처리되게 조금 기다린다
+  }
 })();
 </script>

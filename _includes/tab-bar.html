@@ -18,12 +18,15 @@
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5c5 0 9 3.4 9 7.8s-4 7.8-9 7.8c-.9 0-1.8-.1-2.6-.3L5.2 21v-3.9C3.8 15.7 3 13.6 3 11.3c0-4.4 4-7.8 9-7.8z"/><path class="cut" d="M9 9.2v.6M15 9.2v.6M8.8 13c1.7 1.9 4.7 1.9 6.4 0"/></svg>
     <span>Guestbook</span>
   </a>
-  <a href="{{ '/blog/' | relative_url }}#q" aria-label="Search 글 검색">
-    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.8" cy="10.8" r="7.3"/><path d="m16.2 16.2 4.8 4.8"/></svg>
-    <span>Search</span>
-  </a>
   <a href="https://zoohiz.github.io/" target="_blank" rel="noopener" aria-label="Portfolio (새 창)">
-    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.6-4 3.6-6 7.5-6s6.9 2 7.5 6z"/></svg>
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="9" width="17" height="11.5" rx="2.6"/><path d="M6 5.8h12M8.5 2.8h7"/></svg>
     <span>Portfolio</span>
   </a>
 </nav>
+{%- comment -%} Portfolio는 다른 사이트라 누르면 먼저 이 말풍선으로 알려 준다 (tab-bar.js). JavaScript가 꺼져 있으면 링크가 바로 열린다 {%- endcomment -%}
+<div class="tab-pop" id="tabPop" role="dialog" aria-label="포트폴리오로 이동">
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="9" width="17" height="11.5" rx="2.6"/><path d="M6 5.8h12M8.5 2.8h7"/></svg>
+  <p><b>포트폴리오로 이동</b><span>새 창에서 열려요</span></p>
+  <a href="https://zoohiz.github.io/" target="_blank" rel="noopener" aria-label="포트폴리오 열기 (새 창)">열기</a>
+</div>
+<script>try { if (JSON.parse(sessionStorage.getItem('bar-move')).small) document.querySelector('.tab-bar').classList.add('is-small'); } catch (e) {}</script>

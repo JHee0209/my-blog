@@ -86,8 +86,9 @@ html { scroll-padding-top: 90px; }
 
 /* ---- 휴대폰 · 좁은 화면: 위에는 로고만, 메뉴는 아래 유리 하단바 (_includes/tab-bar.html) ----
    포트폴리오(zoohiz.github.io) 하단바와 같은 값이다. 한쪽을 고치면 다른 쪽도 맞춘다.
+   크기와 모양은 인스타그램 하단바를 잰 값이다: 좌우 여백 22px, 높이 60px, 작아질 때 84%.
    screen에만 적용해서 인쇄할 때는 나오지 않는다 */
-.tab-bar { display: none; }
+.tab-bar, .tab-pop { display: none; }
 
 @media screen and (max-width: 860px) {
   html { scroll-padding-top: 64px; }
@@ -95,12 +96,12 @@ html { scroll-padding-top: 90px; }
   .site-nav a:not(.site-brand) { display: none; }
   .site-brand .word { width: 127px; }
 
-  body { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }   /* 맨 아래 내용이 하단바에 가리지 않게 */
+  body { padding-bottom: calc(94px + env(safe-area-inset-bottom)); }   /* 맨 아래 내용이 하단바에 가리지 않게 */
 
   .tab-bar {
-    position: fixed; z-index: 1000; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom));
-    display: flex; width: min(100% - 24px, 430px); height: 64px; padding: 5px;
-    transform: translateX(-50%); transition: transform .32s cubic-bezier(.3, .7, .2, 1);
+    position: fixed; z-index: 1000; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom));
+    display: flex; width: min(100% - 44px, 430px); height: 60px; padding: 5px;
+    transform: translateX(-50%); transition: transform 620ms linear(0, 0.052, 0.175, 0.328, 0.485, 0.63, 0.752, 0.85, 0.923, 0.974, 1.008, 1.027, 1.036, 1.038, 1.036, 1.031, 1.025, 1.019, 1.013, 1.009, 1.005, 1.003, 1);
     border: 1px solid rgba(255, 255, 255, .75); border-radius: 999px;
     background: linear-gradient(180deg, rgba(255, 255, 255, .7), rgba(246, 244, 252, .56));
     -webkit-backdrop-filter: blur(14px) saturate(1.7);
@@ -110,8 +111,10 @@ html { scroll-padding-top: 90px; }
   }
   /* 아래로 내리면 작아지고 위로 올리면 원래 크기로 돌아온다 (assets/js/tab-bar.js). 작아져도 누를 수 있고, 키보드로 메뉴를 고르면 다시 커진다 */
   .tab-bar.is-small { transform: translateX(-50%) scale(.84); }
+  .tab-bar.is-tapped { transition: transform 440ms linear(0, 0.074, 0.244, 0.449, 0.646, 0.813, 0.938, 1.022, 1.069, 1.087, 1.087, 1.075, 1.057, 1.039, 1.023, 1.01, 1.001, 0.995, 0.993, 0.992, 0.993, 0.994, 1); }   /* 메뉴를 눌러서 커질 때는 더 빠르다 */
   .tab-bar.is-small:has(:focus-visible) { transform: translateX(-50%); }
   .tab-bar a {
+    position: relative; isolation: isolate;
     display: flex; flex: 1 1 0; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
     min-width: 0; height: 100%; border-radius: 999px;
     color: #17151f; font-size: 10.5px; font-weight: 600; line-height: 1.2; letter-spacing: -.2px;
@@ -119,16 +122,51 @@ html { scroll-padding-top: 90px; }
     -webkit-tap-highlight-color: transparent;
     transition: background .2s, transform .16s ease-out;
   }
-  .tab-bar a.on { background: rgba(28, 24, 48, .13); }
-  .tab-bar a:active { transform: scale(.94); }
+  .tab-bar a:not(.on) span { display: none; }   /* 글씨는 지금 보고 있는 메뉴에만. 나머지 이름은 aria-label로 읽힌다 */
+  .tab-bar a.on::before { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: 999px; background: rgba(28, 24, 48, .13); view-transition-name: tab-pill; }
   .tab-bar a:focus-visible { outline: 2px solid #6935ed; outline-offset: -2px; border-radius: 999px; }
+  /* Portfolio는 다른 사이트라 앞에 얇은 선을 긋는다 (PC 상단 메뉴와 같게) */
+  .tab-bar a[target] { margin-left: 9px; }
+  .tab-bar a[target]::before { content: ""; position: absolute; left: -5px; top: 12px; bottom: 12px; width: 1px; background: rgba(28, 24, 48, .18); }
+  .tab-bar a[aria-expanded="true"] svg { fill: currentColor; }
+
+  /* Portfolio를 누르면 아이콘에서 올라오는 말풍선. 꼬리는 마지막 칸의 가운데를 가리킨다 */
+  .tab-pop {
+    position: fixed; z-index: 1001; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom));
+    --tail: calc(6px + (100% - 21px) / 8);
+    display: flex; align-items: center; gap: 12px; width: min(100% - 44px, 430px); padding: 10px 10px 10px 16px;
+    border-radius: 20px; background: #fff; color: #17151f;
+    box-shadow: 0 14px 40px rgba(28, 22, 60, .2), 0 0 0 .5px rgba(28, 22, 60, .14);
+    transform: translateX(-50%) translateY(8px) scale(.86); transform-origin: calc(100% - 50px) calc(100% + 8px);
+    opacity: 0; visibility: hidden; transition: opacity .16s, transform .16s ease-in, visibility .16s;
+  }
+  .tab-pop.is-open { opacity: 1; visibility: visible; transform: translateX(-50%); transition: opacity .14s, transform 440ms linear(0, 0.074, 0.244, 0.449, 0.646, 0.813, 0.938, 1.022, 1.069, 1.087, 1.087, 1.075, 1.057, 1.039, 1.023, 1.01, 1.001, 0.995, 0.993, 0.992, 0.993, 0.994, 1); }
+  .tab-pop::after { content: ""; position: absolute; z-index: -1; right: calc(var(--tail) - 7px); bottom: -6px; width: 14px; height: 14px; border-radius: 0 0 4px; background: #fff; transform: rotate(45deg); }
+  .tab-pop svg { flex: none; width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .tab-pop p { flex: 1; min-width: 0; margin: 0; line-height: 1.35; letter-spacing: -.03em; white-space: nowrap; }
+  .tab-pop b { display: block; font-size: 14.5px; font-weight: 700; }
+  .tab-pop p span { font-size: 12.5px; color: #767584; }
+  .tab-pop a { display: grid; place-items: center; height: 40px; padding: 0 18px; border-radius: 12px; background: #19182b; color: #fff; font-size: 14px; font-weight: 600; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+  .tab-pop a:active { background: #35324a; }
+  .tab-pop a:focus-visible { outline: 2px solid #6935ed; outline-offset: 2px; }
   .tab-bar svg { display: block; width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .tab-bar a:not(.on) svg { width: 28px; height: 28px; stroke-width: 1.8; }   /* 글씨가 없는 메뉴는 그림을 키운다 */
   /* 지금 페이지: 그림을 채운다 (.cut은 채운 그림 위에 밝게 남기는 선) */
-  .tab-bar .on svg { fill: currentColor; }
-  .tab-bar .on .cut { stroke: #f1eff6; fill: none; }
+  .tab-bar :is(.on, .is-going) svg { fill: currentColor; }
+  .tab-bar :is(.on, .is-going) .cut { stroke: #f1eff6; fill: none; }
+}
+/* 메뉴를 옮기면 회색 알약이 새 메뉴 자리로 미끄러진다 (다른 페이지로 넘어갈 때도 이어진다. 지원하지 않는 브라우저는 그냥 넘어간다).
+   켜는 줄(@view-transition)은 새 페이지가 열리자마자 읽혀야 해서 _layouts/default.html에 있다 */
+@media screen and (max-width: 860px) and (prefers-reduced-motion: no-preference) {
+  ::view-transition { pointer-events: none; }
+  ::view-transition-old(root) { display: none; }
+  ::view-transition-new(root) { animation: none; }
+  ::view-transition-group(tab-pill) { animation-duration: 390ms; animation-timing-function: linear(0, 0.043, 0.145, 0.274, 0.41, 0.539, 0.653, 0.75, 0.828, 0.889, 0.934, 0.967, 0.989, 1.004, 1.012, 1.016, 1.017, 1.017, 1.015, 1.013, 1.01, 1.008, 1); }
+  ::view-transition-old(tab-pill) { display: none; }
+  ::view-transition-new(tab-pill) { animation: none; width: 100%; height: 100%; }
 }
 @media screen and (max-width: 350px) {
-  .tab-bar a { font-size: 9.5px; letter-spacing: -.4px; }   /* 다섯 칸이라 가장 좁은 휴대폰에서만 줄인다 */
+  .tab-bar a { font-size: 9.5px; letter-spacing: -.4px; }   /* 가장 좁은 휴대폰에서만 줄인다 */
 }
 /* 유리 효과를 쓸 수 없거나 투명도를 줄인 기기: 불투명한 흰색 */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
@@ -138,5 +176,6 @@ html { scroll-padding-top: 90px; }
   .tab-bar { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .tab-pop, .tab-pop.is-open { transform: translateX(-50%); transition: opacity .15s, visibility .15s; }
   .tab-bar a { transition: none; }   /* 하단바 크기는 이 설정에서도 부드럽게 바뀐다. 멈추면 갑자기 튀어 보인다 (포트폴리오와 같게) */
 }

@@ -139,7 +139,7 @@ layout: default
   overflow-x: auto;
   color: #d9d5ee;
   font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco,
-    Consolas, "D2Coding", monospace;
+    Consolas, "D2Coding", "Apple SD Gothic Neo", "Malgun Gothic", monospace;
   font-size: 0.86rem; line-height: 1.85;
   tab-size: 2;
 }
@@ -178,7 +178,11 @@ layout: default
 .post-content .highlight .cm,
 .post-content .highlight .c1,
 .post-content .highlight .cs,
-.post-content .highlight .cd  { color: #6f6b8c; font-style: italic; }
+.post-content .highlight .cd  { color: #a09bbf; }
+/* 코드 옆 설명 번호(①②③): 영문 코드 글꼴에서는 너무 작아서 한글 글꼴로 키운다 */
+.post-content .code-num {
+  color: #fff; font: 700 1.15em/1 "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
 .post-content .highlight .cp  { color: #8f8ab0; }
 
 .post-content .highlight .k,
@@ -522,6 +526,13 @@ mermaid.initialize({
 </script>
 
 <script>
+// 코드 주석 속 번호(①~⑳)를 따로 감싸 크고 밝게 보이게 한다
+document.querySelectorAll('.post-content .highlight').forEach(function (box) {
+  box.querySelectorAll('.c, .c1, .cm, .cs, .cd').forEach(function (c) {
+    if (!c.children.length) c.innerHTML = c.innerHTML.replace(/[①-⑳]/g, '<span class="code-num">$&</span>');
+  });
+});
+
 // 코드 복사 버튼 (mermaid 블록은 제외)
 document.querySelectorAll('.post-content pre').forEach(function (pre) {
   if (pre.closest('.mermaid') || pre.closest('.code-block')) return;

@@ -281,7 +281,8 @@ ALB는 서버가 살아 있는지 계속 물어본다. 이것이 **상태 검사
 ```yaml
 on:
   push:
-    branches: [main]                 # ①
+    # ① main에 합칠 때만
+    branches: [main]
 env:
   REPOSITORY: ${{ vars.SERVICE_NAME }}-backend
 
@@ -290,22 +291,28 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - run: ./gradlew test          # ②
+      # ② 테스트 실행
+      - run: ./gradlew test
 
   deploy:
-    needs: test                      # ③
+    # ③ 테스트가 통과해야 시작
+    needs: test
     runs-on: ubuntu-latest
-    environment: production          # ④
+    # ④ 사람이 승인하면 계속
+    environment: production
     steps:
+      # ⑤ AWS에 로그인
       - uses: aws-actions/configure-aws-credentials@v6
-        with:                        # ⑤
+        with:
           aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           aws-region: ap-northeast-2
-      - run: |                       # ⑥
+      # ⑥ 이미지를 만들어 ECR에 올리기
+      - run: |
           docker build -t "$IMAGE" .
           docker push "$IMAGE"
-      - run: bash deploy/deploy.sh   # ⑦
+      # ⑦ EC2에 배포
+      - run: bash deploy/deploy.sh
 ```
 {% endraw %}
 

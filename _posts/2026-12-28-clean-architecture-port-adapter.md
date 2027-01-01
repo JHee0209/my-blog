@@ -177,9 +177,12 @@ class CourseRepositoryAdapter implements CourseRepository {
 
 ```java
 public void reserveSeat(Long courseId) {
-    Course course = getCourseForUpdate(courseId);   // ① 읽는다
-    course.reserveSeat();                           // ② 규칙은 Course가 판단한다
-    courseRepository.save(course);                  // ③ 저장해 달라고 한다
+    // ① 읽는다
+    Course course = getCourseForUpdate(courseId);
+    // ② 규칙은 Course가 판단한다
+    course.reserveSeat();
+    // ③ 저장해 달라고 한다
+    courseRepository.save(course);
 }
 ```
 

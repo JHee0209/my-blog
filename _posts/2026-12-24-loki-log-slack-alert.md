@@ -245,15 +245,19 @@ MDC는 스레드마다 따로 있다. [@Async로 일을 맡기면]({{ site.baseu
 @Bean
 public TaskDecorator mdcTaskDecorator() {
     return task -> {
-        Map<String, String> mdc = MDC.getCopyOfContextMap();  // ① 요청 스레드에서 복사
+        // ① 요청 스레드에서 복사
+        Map<String, String> mdc = MDC.getCopyOfContextMap();
         return () -> {
             if (mdc != null) {
-                MDC.setContextMap(mdc);                       // ② 새 스레드에 넣기
+                // ② 새 스레드에 넣기
+                MDC.setContextMap(mdc);
             }
             try {
-                task.run();                                   // ③ 맡긴 일 하기
+                // ③ 맡긴 일 하기
+                task.run();
             } finally {
-                MDC.clear();                                  // ④ 끝나면 비우기
+                // ④ 끝나면 비우기
+                MDC.clear();
             }
         };
     };

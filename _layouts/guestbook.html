@@ -7,7 +7,7 @@ layout: default
   giscus 앱이 설치되지 않았거나 불러오지 못하면 빈 상자 대신 준비 중 안내와 Discussions 링크를 보인다.
 {%- endcomment -%}
 {%- assign gb_discussions = "https://github.com/zoohiz/TIL/discussions" -%}
-<link rel="stylesheet" href="{{ '/assets/css/guestbook.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/guestbook.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
 <main class="zh-guest">
   <header class="gb-hero">
@@ -132,6 +132,7 @@ layout: default
         clearTimeout(pressTimer);
         pressTimer = setTimeout(function () { openReply(n, true); }, 60);
       }
+      if (quiet > Date.now() + 600) quiet = Date.now() + 600;
       if (switching) { clearTimeout(switching); switching = setTimeout(reveal, 120); }
       resume();
     }
@@ -155,7 +156,7 @@ layout: default
     'data-reactions-enabled': '0',   // 방명록 전체에 다는 반응은 뺀다. 댓글마다 다는 반응은 그대로 있다
     'data-emit-metadata': '1',
     'data-input-position': 'top',
-    'data-theme': location.origin + "{{ '/assets/css/giscus.css' | relative_url }}",   // 기본 밝은 테마 + 누른 곳 신호
+    'data-theme': location.origin + "{{ '/assets/css/giscus.css' | relative_url }}?v={{ site.time | date: '%s' }}",   // 기본 밝은 테마 + 누른 곳 신호
     'data-lang': 'ko'
   };
   for (var k in attrs) s.setAttribute(k, attrs[k]);
@@ -201,7 +202,6 @@ layout: default
     if (push) { listY = scrollY; history.pushState({ gbReply: n }, ''); }
     opened = n;
     mode = '.gsc-main{--re:block}.gsc-header,.gsc-reactions,.gsc-pagination,.gsc-comments>.gsc-comment-box,.gsc-timeline~.gsc-timeline,.gsc-timeline>.gsc-comment:not(:nth-child(' + n + ')){display:none!important}'
-      + '.gsc-main:has(.gsc-comment-replies-count:hover){animation:none!important}'
       + '.gsc-comment-replies-count{pointer-events:none}.gsc-comment-replies-count span{color:#656d76}.gsc-comment-replies-count span::after{content:none}';
     goTo = function () { return Math.max(0, scrollY + thread.getBoundingClientRect().top - (innerWidth > 860 ? 110 : 84)); };
     change();
@@ -220,7 +220,7 @@ layout: default
     replyLogin.hidden = !opened || signedIn();
     note.hidden = !!opened;
     frame.classList.add('is-switch');
-    quiet = Date.now() + 900;                         // 바뀌는 동안 높이가 오가는 것은 누른 신호로 보지 않는다
+    quiet = Date.now() + 4000;                        // 화면이 다 바뀌고 0.6초 뒤까지는 높이가 오가도 누른 신호로 보지 않는다 (느린 통신에서도)
     clearTimeout(switching);
     switching = setTimeout(reveal, 700);
     theme();
@@ -237,7 +237,9 @@ layout: default
   addEventListener('tab-again', function () {          // 답글 화면에서 하단바의 Guestbook을 또 누르면 목록 맨 위로 간다 (tab-bar.js)
     if (location.pathname !== here || !opened) return;
     listY = 0;
-    toList();
+    var step = history.state && history.state.gbReply;
+    closeReply();                                     // 뒤로 가기가 끝나기를 기다리지 않고 바로 닫는다
+    if (step) history.back();
   });
   addEventListener('popstate', function () {
     if (location.pathname !== here || !settled) return;
@@ -257,7 +259,7 @@ layout: default
   } catch (e) {}
 
   function theme(css) {
-    var url = location.origin + "{{ '/assets/css/giscus.css' | relative_url }}";
+    var url = location.origin + "{{ '/assets/css/giscus.css' | relative_url }}?v={{ site.time | date: '%s' }}";
     css = mode + (css || '');
     if (css) url = 'data:text/css,' + encodeURIComponent('@import url("' + url + '");' + css);
     box().contentWindow.postMessage({ giscus: { setConfig: { theme: url } } }, 'https://giscus.app');

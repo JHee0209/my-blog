@@ -197,6 +197,7 @@
       e.preventDefault();
       if (a.pathname === now) {                                              // 지금 보고 있는 메뉴를 누르면 맨 위로
         order++; unfill();
+        dispatchEvent(new Event('tab-again'));                               // 방명록은 답글 화면을 닫고 목록으로 간다
         scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
         return;
       }

@@ -1,7 +1,7 @@
 ---
 layout: default
 ---
-<link rel="stylesheet" href="{{ '/assets/css/notes.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/notes.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 {% comment %} 내용은 _data/learning_path.yml. 지도에서 고른 단계 하나만 보인다 (JavaScript가 꺼져 있으면 전부) {% endcomment %}
 {% assign path = site.data.learning_path %}
 {% assign listed = "|" %}

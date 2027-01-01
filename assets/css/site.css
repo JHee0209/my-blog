@@ -84,6 +84,15 @@ html { scroll-padding-top: 90px; }
   .site-nav { max-width: none; padding: 0 max(6%, calc((100% - 1200px) / 2)); }
 }
 
+/* 「맨 위로」 버튼 (assets/js/to-top.js). 휴대폰에서는 하단바 위에 놓인다 */
+.to-top { position: fixed; z-index: 890; right: 28px; bottom: 28px; display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 1px solid #e4e1ef; border-radius: 50%; background: rgba(255, 255, 255, .94); color: #2b2838; box-shadow: 0 6px 20px rgba(40, 30, 100, .14); cursor: pointer; opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .2s, transform .2s, visibility .2s, border-color .2s, color .2s; -webkit-tap-highlight-color: transparent; }
+.to-top.is-on { opacity: 1; visibility: visible; transform: none; }
+.to-top svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.to-top:hover { border-color: #b9b0ee; color: #6251e5; }
+.to-top:focus-visible { outline: 2px solid #6350e9; outline-offset: 2px; }
+@media (max-width: 860px) { .to-top { right: 16px; bottom: calc(96px + env(safe-area-inset-bottom)); width: 44px; height: 44px; } }
+@media print { .to-top { display: none; } }
+
 /* 당겨서 새로고침할 때 로고 줄 아래에 보이는 표시 (assets/js/tab-bar.js). 당긴 만큼 살이 하나씩 켜지고, 놓으면 돈다 */
 .pull-spin { position: fixed; z-index: 5; left: 50%; width: 24px; height: 24px; margin-left: -12px; opacity: 0; pointer-events: none; }
 .pull-spin i { position: absolute; left: 11px; top: 0; width: 2.5px; height: 7px; border-radius: 2px; background: #6b6880; transform-origin: 50% 12px; transform: rotate(calc(var(--i) * 45deg)); opacity: clamp(0, var(--on, 0) - var(--i), 1); }

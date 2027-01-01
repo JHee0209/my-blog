@@ -1,7 +1,7 @@
 ---
 layout: default
 ---
-<link rel="stylesheet" href="{{ '/assets/css/notes.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/notes.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
 {% comment %} 최근 글 순서대로 영역을 모으면 '최근에 배운 영역' 순서가 된다 {% endcomment %}
 {% assign recent_ids = "|" %}

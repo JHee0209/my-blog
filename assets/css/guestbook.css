@@ -129,3 +129,18 @@
 .zh-guest .gb-login a:hover { background: #1a7f37; }
 .gb-login a:focus-visible { outline: 3px solid #6350e9; outline-offset: 2px; }
 @media (max-width: 860px) { .gb-login { bottom: calc(92px + env(safe-area-inset-bottom)); } }   /* 하단바 위 */
+
+/* 답글 화면: 「답글 N개」를 누른 댓글 하나와 그 답글만 보인다 */
+.gb-back { display: none; align-items: center; gap: 6px; margin: -8px 0 -8px -8px; padding: 8px 10px 8px 6px; border: 0; border-radius: 10px; background: none; color: #1a1a2e; font: inherit; font-size: 16px; font-weight: 700; letter-spacing: -.02em; cursor: pointer; }
+.gb-back:hover { background: #f5f3fd; }
+.gb-back:focus-visible { outline: 2px solid #6350e9; }
+.thread.is-reply .gb-back { display: flex; }
+.thread.is-reply .sec-head :is(.sec-dot, h2) { display: none; }
+.zh-guest:has(.thread.is-reply) .gb-hero { display: none; }   /* 그 댓글로 들어간 화면이라 위쪽 소개는 뺀다 */
+.thread.is-reply { margin-top: 16px; }
+.gb-frame { transition: opacity .18s; }
+.gb-frame.is-switch { opacity: 0; transition: none; }
+.zh-guest .gb-reply-login { display: flex; align-items: center; gap: 9px; margin-top: 12px; padding: 12px 14px; border: 1px solid #d9d6e6; border-radius: 10px; background: #faf9fd; font-size: 14px; color: #56536a; }
+.zh-guest .gb-reply-login[hidden] { display: none; }
+.zh-guest .gb-reply-login b { margin-left: auto; color: #1a7f37; font-weight: 700; }
+.zh-guest .gb-reply-login:hover { border-color: #b9b0ee; }

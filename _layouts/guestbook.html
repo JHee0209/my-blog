@@ -32,6 +32,7 @@ layout: default
 
   <section class="thread" id="gbThread" tabindex="-1" aria-labelledby="gbHead">
     <div class="sec-head">
+      <button class="gb-back" id="gbBack" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>방명록으로</button>
       <span class="sec-dot" aria-hidden="true"></span>
       <h2 id="gbHead">방명록<span class="count" id="gbCount" hidden></span></h2>
     </div>
@@ -51,6 +52,7 @@ layout: default
     </noscript>
 
     <div class="gb-frame giscus" id="giscus"></div>
+    <a class="gb-reply-login" id="gbReplyLogin" href="https://giscus.app/api/oauth/authorize" hidden><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg><span>로그인하고 답글 작성하기</span><b>로그인</b></a>
 
     <p class="minor" id="gbNote" hidden>글 수정과 삭제는 <a class="link" href="{{ gb_discussions }}" target="_blank" rel="noopener">GitHub Discussions</a>에서 할 수 있어요.</p>
   </section>
@@ -118,12 +120,13 @@ layout: default
       var code = g.resizeHeight - height - 3000;      // giscus.css가 보낸 신호면 1 이상이다
       if (settled && height && code > 0 && code < 1600) {
         e.stopImmediatePropagation();                 // 신호일 뿐이니 화면 높이는 바꾸지 않는다
-        pressed(code);
+        if (Date.now() > quiet) pressed(code);
         return;
       }
       frameUp = true;
       loading.hidden = true;
       height = g.resizeHeight;
+      if (switching) { clearTimeout(switching); switching = setTimeout(reveal, 120); }
       resume();
     }
   });
@@ -157,20 +160,26 @@ layout: default
   var KEY = 'gb-pressed';
   var login = document.getElementById('gbLogin');
   var loginTimer, pressTimer, marked = false;
-  login.querySelector('a').href += '?redirect_uri=' + encodeURIComponent(location.origin + location.pathname + '#giscus');
+  var replyLogin = document.getElementById('gbReplyLogin');
+  [login.querySelector('a'), replyLogin].forEach(function (a) { a.href += '?redirect_uri=' + encodeURIComponent(location.origin + location.pathname + '#giscus'); });
   function signedIn() { try { return !!localStorage.getItem('giscus-session'); } catch (e) { return false; } }
   function box() { return frame.querySelector('iframe'); }
 
-  // code = 100×댓글 + 5×답글 + 종류(1 쓰기 칸, 2 반응, 3 댓글 · 답글)
+  // code = 100×댓글 + 5×답글 + 종류(1 쓰기 칸, 2 반응, 3 댓글 · 답글, 4 「답글 N개」)
   function pressed(code) {
+    if (code % 5 === 4) {
+      clearTimeout(pressTimer);
+      if (!opened) pressTimer = setTimeout(function () { openReply(Math.floor(code / 100), true); }, 120);
+      return;
+    }
     if (signedIn()) return;
-    var spot = { n: Math.floor(code / 100), m: Math.floor(code % 100 / 5), kind: code % 5, top: box().getBoundingClientRect().top };
+    var spot = { open: opened, n: Math.floor(code / 100), m: Math.floor(code % 100 / 5), kind: code % 5, top: box().getBoundingClientRect().top };
     clearTimeout(pressTimer);
     pressTimer = setTimeout(function () {             // 누른 게 아니라 화면을 넘기려던 것이면 아래 scroll이 취소한다
       try { sessionStorage.setItem(KEY, JSON.stringify(spot)); } catch (e) {}
       if (spot.kind === 1) showToast();
-      // 댓글이나 답글 칸을 누르면 아래에 로그인 안내를 띄운다. 반응 창에는 로그인 링크가 이미 있다
-      else if (spot.kind === 3) {
+      // 로그인 버튼이 위로 지나가서 안 보일 때만 아래에 안내를 띄운다. 반응 창과 답글 화면에는 로그인 링크가 이미 있다
+      else if (spot.kind === 3 && !opened && spot.top < (innerWidth > 720 ? -230 : -320)) {
         login.hidden = false;
         clearTimeout(loginTimer);
         loginTimer = setTimeout(function () { login.hidden = true; }, 6000);
@@ -178,6 +187,57 @@ layout: default
     }, 200);
   }
   addEventListener('scroll', function () { clearTimeout(pressTimer); }, { passive: true });
+
+  /* 답글 화면: n번째 댓글만 남기고 숨긴 다음 답글을 펼친다. 뒤로 가기로도 목록에 돌아온다 */
+  var thread = document.getElementById('gbThread');
+  var opened = 0, mode = '', quiet = 0, switching = 0, listY = null, goTo = null;
+  function openReply(n, push) {
+    if (!n) { mode = '.gsc-main{--re:block}'; theme(); return; }     // 몇 번째인지 모르면(15개 넘게 있을 때) 그 자리에서 모두 펼친다
+    if (push) { listY = scrollY; history.pushState({ gbReply: n }, ''); }
+    opened = n;
+    mode = '.gsc-main{--re:block}.gsc-header,.gsc-reactions,.gsc-pagination,.gsc-comments>.gsc-comment-box,.gsc-timeline~.gsc-timeline,.gsc-timeline>.gsc-comment:not(:nth-child(' + n + ')){display:none!important}'
+      + '.gsc-comment-replies-count{pointer-events:none}.gsc-comment-replies-count span{color:#656d76}.gsc-comment-replies-count span::after{content:none}';
+    goTo = function () { return Math.max(0, scrollY + thread.getBoundingClientRect().top - (innerWidth > 860 ? 110 : 84)); };
+    change();
+  }
+  function closeReply() {
+    if (!opened) return;
+    opened = 0;
+    mode = '';
+    var y = listY;
+    goTo = function () { return y === null ? scrollY : y; };
+    change();
+  }
+  function change() {
+    login.hidden = true;
+    thread.classList.toggle('is-reply', !!opened);
+    replyLogin.hidden = !opened || signedIn();
+    note.hidden = !!opened;
+    frame.classList.add('is-switch');
+    quiet = Date.now() + 900;                         // 바뀌는 동안 높이가 오가는 것은 누른 신호로 보지 않는다
+    clearTimeout(switching);
+    switching = setTimeout(reveal, 700);
+    theme();
+  }
+  function reveal() {
+    switching = 0;
+    frame.classList.remove('is-switch');
+    if (goTo) scrollTo({ top: goTo(), behavior: 'instant' });
+    goTo = null;
+  }
+  document.getElementById('gbBack').addEventListener('click', function () {
+    if (history.state && history.state.gbReply) history.back(); else closeReply();
+  });
+  var here = location.pathname;
+  addEventListener('popstate', function () {
+    if (location.pathname !== here || !settled) return;
+    var n = history.state && history.state.gbReply;
+    if (n && n !== opened) openReply(n); else if (!n) closeReply();
+  });
+  if (history.state && history.state.gbReply) history.replaceState(null, '');   // 새로고침하면 목록부터 보인다
+  replyLogin.addEventListener('click', function () {
+    try { sessionStorage.setItem(KEY, JSON.stringify({ n: opened, m: 0, kind: 3, open: opened, top: 0 })); } catch (e) {}
+  });
 
   // 로그인하고 돌아온 주소에는 ?giscus=…가 붙는다 (client.js가 곧 지우므로 먼저 읽어 둔다)
   var spot = null;
@@ -188,6 +248,7 @@ layout: default
 
   function theme(css) {
     var url = location.origin + "{{ '/assets/css/giscus.css' | relative_url }}";
+    css = mode + (css || '');
     if (css) url = 'data:text/css,' + encodeURIComponent('@import url("' + url + '");' + css);
     box().contentWindow.postMessage({ giscus: { setConfig: { theme: url } } }, 'https://giscus.app');
   }
@@ -195,9 +256,10 @@ layout: default
     if (!spot || !settled || height < 300) return;
     var s = spot, f = box();
     spot = null;
+    if (s.open || s.kind === 3 && s.n) openReply(s.open || s.n, true);      // 답글을 달려던 것이면 그 댓글의 답글 화면을 연다
     setTimeout(function () {
       f = box();
-      scrollTo({ top: scrollY + f.getBoundingClientRect().top - s.top, behavior: 'instant' });
+      if (!opened) scrollTo({ top: scrollY + f.getBoundingClientRect().top - s.top, behavior: 'instant' });
       var at = s.n ? '.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(' + s.n + ') ' : '.gsc-reactions ';
       var ring = '{box-shadow:0 0 0 2px #fff,0 0 0 3.5px #6652e6,0 0 0 7px rgba(102,82,230,.14)!important}';
       if (s.kind === 2) {
@@ -208,7 +270,7 @@ layout: default
       addEventListener('blur', unmark);               // 안쪽을 누르거나
       addEventListener('pointerdown', unmark);        // 바깥을 누르면 표시를 거둔다
       if (s.kind !== 2) setTimeout(unmark, 2700 - 400);
-    }, 300);
+    }, opened ? 900 : 300);
   }
   function unmark() {
     if (!marked) return;

@@ -126,6 +126,12 @@ layout: default
       frameUp = true;
       loading.hidden = true;
       height = g.resizeHeight;
+      if (waiting) {                                  // 「답글 N개」에서 손을 뗐다
+        var n = waiting - 1;
+        waiting = 0;
+        clearTimeout(pressTimer);
+        pressTimer = setTimeout(function () { openReply(n, true); }, 60);
+      }
       if (switching) { clearTimeout(switching); switching = setTimeout(reveal, 120); }
       resume();
     }
@@ -146,7 +152,7 @@ layout: default
     'data-mapping': 'specific',
     'data-term': 'guestbook',
     'data-strict': '1',
-    'data-reactions-enabled': '1',
+    'data-reactions-enabled': '0',   // 방명록 전체에 다는 반응은 뺀다. 댓글마다 다는 반응은 그대로 있다
     'data-emit-metadata': '1',
     'data-input-position': 'top',
     'data-theme': location.origin + "{{ '/assets/css/giscus.css' | relative_url }}",   // 기본 밝은 테마 + 누른 곳 신호
@@ -168,8 +174,7 @@ layout: default
   // code = 100×댓글 + 5×답글 + 종류(1 쓰기 칸, 2 반응, 3 댓글 · 답글, 4 「답글 N개」)
   function pressed(code) {
     if (code % 5 === 4) {
-      clearTimeout(pressTimer);
-      if (!opened) pressTimer = setTimeout(function () { openReply(Math.floor(code / 100), true); }, 120);
+      if (!opened) waiting = Math.floor(code / 100) + 1;      // 손을 떼면(높이가 돌아오면) 연다
       return;
     }
     if (signedIn()) return;
@@ -186,16 +191,17 @@ layout: default
       }
     }, 200);
   }
-  addEventListener('scroll', function () { clearTimeout(pressTimer); }, { passive: true });
+  addEventListener('scroll', function () { waiting = 0; clearTimeout(pressTimer); }, { passive: true });
 
   /* 답글 화면: n번째 댓글만 남기고 숨긴 다음 답글을 펼친다. 뒤로 가기로도 목록에 돌아온다 */
   var thread = document.getElementById('gbThread');
-  var opened = 0, mode = '', quiet = 0, switching = 0, listY = null, goTo = null;
+  var opened = 0, waiting = 0, mode = '', quiet = 0, switching = 0, listY = null, goTo = null;
   function openReply(n, push) {
     if (!n) { mode = '.gsc-main{--re:block}'; theme(); return; }     // 몇 번째인지 모르면(15개 넘게 있을 때) 그 자리에서 모두 펼친다
     if (push) { listY = scrollY; history.pushState({ gbReply: n }, ''); }
     opened = n;
     mode = '.gsc-main{--re:block}.gsc-header,.gsc-reactions,.gsc-pagination,.gsc-comments>.gsc-comment-box,.gsc-timeline~.gsc-timeline,.gsc-timeline>.gsc-comment:not(:nth-child(' + n + ')){display:none!important}'
+      + '.gsc-main:has(.gsc-comment-replies-count:hover){animation:none!important}'
       + '.gsc-comment-replies-count{pointer-events:none}.gsc-comment-replies-count span{color:#656d76}.gsc-comment-replies-count span::after{content:none}';
     goTo = function () { return Math.max(0, scrollY + thread.getBoundingClientRect().top - (innerWidth > 860 ? 110 : 84)); };
     change();

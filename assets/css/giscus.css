@@ -13,6 +13,19 @@
 .gsc-comment-replies-count span { color: #6251e5; font-size: 13px; font-weight: 600; }
 .gsc-comment-replies-count span::after { content: " ›"; content: " ›" / ""; }
 
+/* 반응 창: 이모지 8개를 한 줄로 놓아 낮게 만든다 (두 줄이면 답글 화면 맨 위 댓글에서 위가 잘린다).
+   「반응을 고르세요」 글자는 눈에만 안 보인다. 로그인 전에는 누를 수 없는 이모지 대신 로그인 안내만 보인다 */
+.gsc-reactions-menu .gsc-reactions-popover { width: max-content; max-width: none; border-radius: 999px; }
+.gsc-reactions-popover > .border-t { display: none; }
+.gsc-reactions-popover > p { margin: 7px 14px; }
+.gsc-reactions-popover > div:last-child { display: flex; margin: 4px 6px; }
+.gsc-reactions-popover .gsc-emoji-button { flex: none; width: 32px; height: 34px; margin: 0; padding: 0; font-size: 17px; }
+.gsc-reactions-popover:has(.no-token) > div:last-child { display: none; }
+.gsc-reactions-popover:not(:has(.no-token)) > p { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+.gsc-reactions-popover::before, .gsc-reactions-popover::after { display: none; }
+@media (max-width: 345px) { .gsc-comment .gsc-reactions-popover { left: -34px; } .gsc-reply .gsc-reactions-popover { left: -30px; } }
+@media (max-width: 290px) { .gsc-reactions-popover .gsc-emoji-button { width: 27px; font-size: 16px; } }
+
 /* ---- 로그인 전에 어디를 눌렀는지 우리 페이지에 알려 주는 신호 ----
    우리 페이지는 giscus 안에서 어디를 눌렀는지 알 수 없지만, 높이가 바뀐 것은 전달받는다.
    그래서 누르는 동안만 맨 아래 높이를 3000 + 100×(몇 번째 댓글) + 5×(몇 번째 답글) + 종류만큼 늘린다.
@@ -49,23 +62,53 @@
 .gsc-main:has(.gsc-reply:nth-child(9):active) { --m: 9 !important; }
 .gsc-main:has(.gsc-reply:nth-child(10):active) { --m: 10 !important; }
 
-/* 「답글 N개」를 누른 신호 (종류 4). 로그인한 뒤에도 보낸다 */
+/* 「답글 N개」를 누른 신호 (종류 4). 로그인한 뒤에도 보낸다. 손을 떼어 높이가 돌아오면 guestbook.html이 답글 화면을 연다 */
 .gsc-main:has(.gsc-comment-replies-count:active) { --n: 0; --m: 0; --k: 4 !important; padding-bottom: calc(3000px + var(--n) * 100px + 4px); }
-/* 손가락으로 톡 누르면 :active가 안 생기는 휴대폰이 있다. 그때는 누른 뒤에 남는 :hover로 한 번만 보낸다 */
-@media (hover: none) { .gsc-main:has(.gsc-comment-replies-count:hover) { --n: 0; --m: 0; --k: 4 !important; animation: gb-signal .4s; } }
-@keyframes gb-signal { from, to { padding-bottom: calc(3000px + var(--n) * 100px + 4px); } }
-.gsc-main:has(.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(1) .gsc-comment-replies-count:is(:active, :hover)) { --n: 1 !important; }
-.gsc-main:has(.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(2) .gsc-comment-replies-count:is(:active, :hover)) { --n: 2 !important; }
-.gsc-main:has(.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(3) .gsc-comment-replies-count:is(:active, :hover)) { --n: 3 !important; }
-.gsc-main:has(.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(4) .gsc-comment-replies-count:is(:active, :hover)) { --n: 4 !important; }
-.gsc-main:has(.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(5) .gsc-comment-replies-count:is(:active, :hover)) { --n: 5 !important; }
-.gsc-main:has(.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(6) .gsc-comment-replies-count:is(:active, :hover)) { --n: 6 !important; }
-.gsc-main:has(.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(7) .gsc-comment-replies-count:is(:active, :hover)) { --n: 7 !important; }
-.gsc-main:has(.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(8) .gsc-comment-replies-count:is(:active, :hover)) { --n: 8 !important; }
-.gsc-main:has(.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(9) .gsc-comment-replies-count:is(:active, :hover)) { --n: 9 !important; }
-.gsc-main:has(.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(10) .gsc-comment-replies-count:is(:active, :hover)) { --n: 10 !important; }
-.gsc-main:has(.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(11) .gsc-comment-replies-count:is(:active, :hover)) { --n: 11 !important; }
-.gsc-main:has(.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(12) .gsc-comment-replies-count:is(:active, :hover)) { --n: 12 !important; }
-.gsc-main:has(.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(13) .gsc-comment-replies-count:is(:active, :hover)) { --n: 13 !important; }
-.gsc-main:has(.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(14) .gsc-comment-replies-count:is(:active, :hover)) { --n: 14 !important; }
-.gsc-main:has(.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(15) .gsc-comment-replies-count:is(:active, :hover)) { --n: 15 !important; }
+.gsc-main:has(.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(1) .gsc-comment-replies-count:active) { --n: 1 !important; }
+.gsc-main:has(.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(2) .gsc-comment-replies-count:active) { --n: 2 !important; }
+.gsc-main:has(.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(3) .gsc-comment-replies-count:active) { --n: 3 !important; }
+.gsc-main:has(.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(4) .gsc-comment-replies-count:active) { --n: 4 !important; }
+.gsc-main:has(.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(5) .gsc-comment-replies-count:active) { --n: 5 !important; }
+.gsc-main:has(.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(6) .gsc-comment-replies-count:active) { --n: 6 !important; }
+.gsc-main:has(.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(7) .gsc-comment-replies-count:active) { --n: 7 !important; }
+.gsc-main:has(.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(8) .gsc-comment-replies-count:active) { --n: 8 !important; }
+.gsc-main:has(.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(9) .gsc-comment-replies-count:active) { --n: 9 !important; }
+.gsc-main:has(.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(10) .gsc-comment-replies-count:active) { --n: 10 !important; }
+.gsc-main:has(.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(11) .gsc-comment-replies-count:active) { --n: 11 !important; }
+.gsc-main:has(.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(12) .gsc-comment-replies-count:active) { --n: 12 !important; }
+.gsc-main:has(.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(13) .gsc-comment-replies-count:active) { --n: 13 !important; }
+.gsc-main:has(.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(14) .gsc-comment-replies-count:active) { --n: 14 !important; }
+.gsc-main:has(.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(15) .gsc-comment-replies-count:active) { --n: 15 !important; }
+/* 손가락으로 톡 누르면 :active가 안 생기는 휴대폰이 있다. 그때는 누른 뒤에 남는 :hover로 잠깐만 보낸다 */
+@media (hover: none) {
+  .gsc-main:has(.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(1) .gsc-comment-replies-count:hover) { animation: gb-tap-1 .2s; }
+  .gsc-main:has(.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(2) .gsc-comment-replies-count:hover) { animation: gb-tap-2 .2s; }
+  .gsc-main:has(.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(3) .gsc-comment-replies-count:hover) { animation: gb-tap-3 .2s; }
+  .gsc-main:has(.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(4) .gsc-comment-replies-count:hover) { animation: gb-tap-4 .2s; }
+  .gsc-main:has(.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(5) .gsc-comment-replies-count:hover) { animation: gb-tap-5 .2s; }
+  .gsc-main:has(.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(6) .gsc-comment-replies-count:hover) { animation: gb-tap-6 .2s; }
+  .gsc-main:has(.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(7) .gsc-comment-replies-count:hover) { animation: gb-tap-7 .2s; }
+  .gsc-main:has(.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(8) .gsc-comment-replies-count:hover) { animation: gb-tap-8 .2s; }
+  .gsc-main:has(.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(9) .gsc-comment-replies-count:hover) { animation: gb-tap-9 .2s; }
+  .gsc-main:has(.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(10) .gsc-comment-replies-count:hover) { animation: gb-tap-10 .2s; }
+  .gsc-main:has(.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(11) .gsc-comment-replies-count:hover) { animation: gb-tap-11 .2s; }
+  .gsc-main:has(.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(12) .gsc-comment-replies-count:hover) { animation: gb-tap-12 .2s; }
+  .gsc-main:has(.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(13) .gsc-comment-replies-count:hover) { animation: gb-tap-13 .2s; }
+  .gsc-main:has(.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(14) .gsc-comment-replies-count:hover) { animation: gb-tap-14 .2s; }
+  .gsc-main:has(.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(15) .gsc-comment-replies-count:hover) { animation: gb-tap-15 .2s; }
+}
+@keyframes gb-tap-1 { from, to { padding-bottom: 3104px; } }
+@keyframes gb-tap-2 { from, to { padding-bottom: 3204px; } }
+@keyframes gb-tap-3 { from, to { padding-bottom: 3304px; } }
+@keyframes gb-tap-4 { from, to { padding-bottom: 3404px; } }
+@keyframes gb-tap-5 { from, to { padding-bottom: 3504px; } }
+@keyframes gb-tap-6 { from, to { padding-bottom: 3604px; } }
+@keyframes gb-tap-7 { from, to { padding-bottom: 3704px; } }
+@keyframes gb-tap-8 { from, to { padding-bottom: 3804px; } }
+@keyframes gb-tap-9 { from, to { padding-bottom: 3904px; } }
+@keyframes gb-tap-10 { from, to { padding-bottom: 4004px; } }
+@keyframes gb-tap-11 { from, to { padding-bottom: 4104px; } }
+@keyframes gb-tap-12 { from, to { padding-bottom: 4204px; } }
+@keyframes gb-tap-13 { from, to { padding-bottom: 4304px; } }
+@keyframes gb-tap-14 { from, to { padding-bottom: 4404px; } }
+@keyframes gb-tap-15 { from, to { padding-bottom: 4504px; } }

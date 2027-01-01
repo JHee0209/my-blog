@@ -73,7 +73,6 @@ layout: default
   var settled = false;
   var frameUp = false;
   var returned = /[?&]giscus=/.test(location.search);   // 방금 로그인하고 돌아왔는지
-  var REPLY_BOX = 47;            // 로그인하면 댓글마다 생기는 답글 칸의 높이(px)
 
   /* 로그인 전에 쓰기 칸을 누르면 위에 3초 동안 알림을 띄운다 */
   var height = 0, toastTimer;
@@ -170,8 +169,8 @@ layout: default
     pressTimer = setTimeout(function () {             // 누른 게 아니라 화면을 넘기려던 것이면 아래 scroll이 취소한다
       try { sessionStorage.setItem(KEY, JSON.stringify(spot)); } catch (e) {}
       if (spot.kind === 1) showToast();
-      // 로그인 버튼이 위로 지나가서 안 보일 때만 아래에 안내를 띄운다. 반응 창에는 로그인 링크가 이미 있다
-      else if (spot.kind === 3 && spot.top < (innerWidth > 720 ? -230 : -320)) {
+      // 댓글이나 답글 칸을 누르면 아래에 로그인 안내를 띄운다. 반응 창에는 로그인 링크가 이미 있다
+      else if (spot.kind === 3) {
         login.hidden = false;
         clearTimeout(loginTimer);
         loginTimer = setTimeout(function () { login.hidden = true; }, 6000);
@@ -194,13 +193,11 @@ layout: default
   }
   function resume() {
     if (!spot || !settled || height < 300) return;
-    var s = spot, f = box(), zoom = f.getBoundingClientRect().width / f.offsetWidth || 1;
+    var s = spot, f = box();
     spot = null;
-    // 로그인하면 댓글마다 답글 칸이 생겨서 아래로 밀린다. 누른 댓글보다 위에 있는 칸만큼 더 내려간다
-    var extra = Math.max(0, s.n - 1) * REPLY_BOX * zoom;
     setTimeout(function () {
       f = box();
-      scrollTo({ top: scrollY + f.getBoundingClientRect().top - s.top + extra, behavior: 'instant' });
+      scrollTo({ top: scrollY + f.getBoundingClientRect().top - s.top, behavior: 'instant' });
       var at = s.n ? '.gsc-timeline:not(.gsc-timeline ~ .gsc-timeline) > .gsc-comment:nth-child(' + s.n + ') ' : '.gsc-reactions ';
       var ring = '{box-shadow:0 0 0 2px #fff,0 0 0 3.5px #6652e6,0 0 0 7px rgba(102,82,230,.14)!important}';
       if (s.kind === 2) {

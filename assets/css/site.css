@@ -84,6 +84,12 @@ html { scroll-padding-top: 90px; }
   .site-nav { max-width: none; padding: 0 max(6%, calc((100% - 1200px) / 2)); }
 }
 
+/* 당겨서 새로고침할 때 로고 줄 아래에 보이는 표시 (assets/js/tab-bar.js). 당긴 만큼 살이 하나씩 켜지고, 놓으면 돈다 */
+.pull-spin { position: fixed; z-index: 5; left: 50%; width: 24px; height: 24px; margin-left: -12px; opacity: 0; pointer-events: none; }
+.pull-spin i { position: absolute; left: 11px; top: 0; width: 2.5px; height: 7px; border-radius: 2px; background: #6b6880; transform-origin: 50% 12px; transform: rotate(calc(var(--i) * 45deg)); opacity: clamp(0, var(--on, 0) - var(--i), 1); }
+.pull-spin.is-busy i { animation: pull-spin .8s linear infinite; animation-delay: calc(var(--i) * .1s - .8s); }
+@keyframes pull-spin { from { opacity: 1; } to { opacity: .2; } }
+
 /* ---- 휴대폰 · 좁은 화면: 위에는 로고만, 메뉴는 아래 유리 하단바 (_includes/tab-bar.html) ----
    포트폴리오(zoohiz.github.io) 하단바와 같은 값이다. 한쪽을 고치면 다른 쪽도 맞춘다.
    크기와 모양은 인스타그램 하단바를 잰 값이다: 좌우 여백 22px, 높이 60px, 작아질 때 84%.

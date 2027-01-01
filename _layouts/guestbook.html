@@ -240,7 +240,7 @@ layout: default
     var n = history.state && history.state.gbReply;
     if (n && n !== opened) openReply(n); else if (!n) closeReply();
   });
-  if (history.state && history.state.gbReply) history.replaceState(null, '');   // 새로고침하면 목록부터 보인다
+  var again = history.state && history.state.gbReply;      // 답글 화면에서 새로고침했으면 다시 그 답글 화면을 연다
   replyLogin.addEventListener('click', function () {
     try { sessionStorage.setItem(KEY, JSON.stringify({ n: opened, m: 0, kind: 3, open: opened, top: 0 })); } catch (e) {}
   });
@@ -259,6 +259,7 @@ layout: default
     box().contentWindow.postMessage({ giscus: { setConfig: { theme: url } } }, 'https://giscus.app');
   }
   function resume() {
+    if (again && settled && height >= 300) { var n = again; again = 0; openReply(n); return; }
     if (!spot || !settled || height < 300) return;
     var s = spot, f = box();
     spot = null;

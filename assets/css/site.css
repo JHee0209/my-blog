@@ -100,7 +100,7 @@ html { scroll-padding-top: 90px; }
   .tab-bar {
     position: fixed; z-index: 1000; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom));
     display: flex; width: min(100% - 24px, 430px); height: 64px; padding: 5px;
-    transform: translateX(-50%); transition: transform .62s cubic-bezier(.3, .4, .2, 1), opacity .34s linear;   /* 나올 때: 아래에서 천천히 올라온다 */
+    transform: translateX(-50%); transition: transform .32s cubic-bezier(.3, .7, .2, 1);
     border: 1px solid rgba(255, 255, 255, .75); border-radius: 999px;
     background: linear-gradient(180deg, rgba(255, 255, 255, .7), rgba(246, 244, 252, .56));
     -webkit-backdrop-filter: blur(14px) saturate(1.7);
@@ -108,9 +108,9 @@ html { scroll-padding-top: 90px; }
     box-shadow: 0 10px 30px rgba(28, 22, 60, .18), 0 0 0 .5px rgba(28, 22, 60, .14),
       inset 0 1px 1px rgba(255, 255, 255, .95), inset 0 -1px 2px rgba(255, 255, 255, .5);
   }
-  /* 아래로 내리는 동안 살짝 내려가며 사라진다. 나올 때보다 빠르다 (assets/js/tab-bar.js). 키보드로 메뉴를 고르면 다시 나온다 */
-  .tab-bar.is-away { transform: translate(-50%, 60px); opacity: 0; pointer-events: none; transition: transform .28s ease-out, opacity .22s ease-out; }
-  .tab-bar.is-away:has(:focus-visible) { transform: translateX(-50%); opacity: 1; pointer-events: auto; }
+  /* 아래로 내리면 작아지고 위로 올리면 원래 크기로 돌아온다 (assets/js/tab-bar.js). 작아져도 누를 수 있고, 키보드로 메뉴를 고르면 다시 커진다 */
+  .tab-bar.is-small { transform: translateX(-50%) scale(.84); }
+  .tab-bar.is-small:has(:focus-visible) { transform: translateX(-50%); }
   .tab-bar a {
     display: flex; flex: 1 1 0; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
     min-width: 0; height: 100%; border-radius: 999px;
@@ -138,5 +138,5 @@ html { scroll-padding-top: 90px; }
   .tab-bar { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .tab-bar a { transition: none; }   /* 하단바는 이 설정에서도 올라온다. 멈추면 갑자기 튀어나와 보인다 (포트폴리오와 같게) */
+  .tab-bar a { transition: none; }   /* 하단바 크기는 이 설정에서도 부드럽게 바뀐다. 멈추면 갑자기 튀어 보인다 (포트폴리오와 같게) */
 }

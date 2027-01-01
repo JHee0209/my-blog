@@ -231,10 +231,14 @@ layout: default
     if (goTo) scrollTo({ top: goTo(), behavior: 'instant' });
     goTo = null;
   }
-  document.getElementById('gbBack').addEventListener('click', function () {
-    if (history.state && history.state.gbReply) history.back(); else closeReply();
-  });
+  function toList() { if (history.state && history.state.gbReply) history.back(); else closeReply(); }
+  document.getElementById('gbBack').addEventListener('click', toList);
   var here = location.pathname;
+  addEventListener('tab-again', function () {          // 답글 화면에서 하단바의 Guestbook을 또 누르면 목록 맨 위로 간다 (tab-bar.js)
+    if (location.pathname !== here || !opened) return;
+    listY = 0;
+    toList();
+  });
   addEventListener('popstate', function () {
     if (location.pathname !== here || !settled) return;
     var n = history.state && history.state.gbReply;

@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "잠그고 기다렸는데 왜 옛날 값이 보일까? 트랜잭션 격리 수준"
+title: "3석 남았는데 왜 나는 10석으로 보일까? 트랜잭션 격리 수준"
 date: 2027-01-02 13:00:00 +0900
 categories: [개념]
 area: database
@@ -14,77 +14,143 @@ snippet: |
 look: new
 ---
 
-콘서트 좌석이 10석 남은 것을 봤다. 고민하는 사이 다른 사람이 7석을 사 갔다. 다시 조회하면 10석일까, 3석일까? 놀랍게도 **DB 설정에 따라 답이 다르다.** 그 설정이 격리 수준이다.
+콘서트 좌석이 10석 남은 것을 봤다. 고민하는 사이 다른 사람이 7석을 사 갔다. 다시 조회하면 10석일까, 3석일까? **DB 설정에 따라 둘 다 나올 수 있다.** 이 글은 그 설정 이야기다.
 
 <dl class="gist">
-<div><dt>왜 쓰나</dt><dd>여러 사람이 동시에 읽고 쓰면 <b>남이 바꾸는 중인 값</b>이 내 작업에 섞일 수 있다.</dd></div>
-<div><dt>어떻게 쓰나</dt><dd>네 단계 중에서 고른다. MySQL은 아무것도 안 정하면 <code>REPEATABLE READ</code>다.</dd></div>
-<div><dt>뭐가 다른가</dt><dd><code>REPEATABLE READ</code>는 <b>처음 본 모습</b>을 계속 보여 주고, <code>READ COMMITTED</code>는 볼 때마다 <b>가장 최근에 확정된 값</b>을 보여 준다.</dd></div>
+<div><dt>왜 쓰나</dt><dd>여러 사람이 동시에 쓰면, 내가 일하는 도중에 <b>남이 바꾼 값</b>이 끼어든다.</dd></div>
+<div><dt>어떻게 쓰나</dt><dd>남이 바꾼 값을 어디까지 볼지 네 단계 중에서 고른다. 이 설정이 <b>격리 수준</b>이다.</dd></div>
+<div><dt>뭐가 다른가</dt><dd>MySQL 기본값은 처음 본 화면을 <b>캡처</b>해 두고 계속 본다. 한 단계 낮추면 볼 때마다 <b>새로고침</b>한다.</dd></div>
 </dl>
 
-## 동시에 쓰면 무슨 일이 생길까?
+## 트랜잭션이 뭘까?
 
-[트랜잭션]({{ site.baseurl }}{% post_url 2026-10-12-mysql-select-view-index-transaction %})은 여러 작업을 하나로 묶는다. 그런데 내 트랜잭션이 끝나기 전에 **다른 사람의 트랜잭션도 같이 돌아간다.** 그래서 이런 일이 생긴다.
+[트랜잭션]({{ site.baseurl }}{% post_url 2026-10-12-mysql-select-view-index-transaction %})은 **모두 성공하거나 모두 없던 일이 되어야 하는 작업 묶음**이다. 표를 살 때 "좌석 줄이기"와 "결제 기록하기"는 하나만 되면 안 된다. 그래서 둘을 묶는다.
 
-<figure class="fig">
-<div class="cards n3">
-<div class="card"><h4>확정 전 값을 본다</h4><p>누가 7석을 결제하다 <b>취소</b>했다. 나는 취소되기 전의 3석을 이미 봐 버렸다.</p><span class="big">더티 리드</span></div>
-<div class="card"><h4>같은 것을 두 번 봤는데 다르다</h4><p>처음엔 10석이었는데 다시 보니 3석이다.</p><span class="big">반복 불가능한 읽기</span></div>
-<div class="card"><h4>없던 것이 생겼다</h4><p>공연이 1개였는데 다시 세니 2개다.</p><span class="big">팬텀 리드</span></div>
-</div>
-<figcaption>첫 번째는 확정되지 않은 값을 본 것이고, 나머지 둘은 확정된 값이 도중에 바뀐 것이다.</figcaption>
-</figure>
+묶음은 둘 중 하나로 끝난다.
 
-여기서 **확정**은 `COMMIT`을 뜻한다. 게임에서 저장 버튼을 누른 순간과 같다.
+- **확정**(`COMMIT`): 바꾼 것을 진짜로 저장한다.
+- **취소**(`ROLLBACK`): 바꾼 것을 모두 되돌린다.
 
-## 어디까지 보여 줄지 누가 정할까?
+그러니 트랜잭션이 끝나기 전의 값은 **아직 어떻게 될지 모르는 값**이다. 그리고 DB는 여러 사람의 트랜잭션을 동시에 실행한다. 이 두 가지 때문에 다음 문제가 생긴다.
 
-**격리 수준**(isolation level)이 정한다. 시험 볼 때 세우는 칸막이와 비슷하다. 높이 세울수록 옆 사람에게 덜 흔들린다. 다만 시험과 달리, 가장 높은 칸막이에서는 **서로 기다리는 일**이 생긴다.
+## 동시에 실행하면 어떤 문제가 생길까?
 
-내가 남은 좌석 10석을 보는 동안, 다른 사람이 7석을 사서 3석이 됐다. 새 공연도 하나 등록됐다. MySQL 8.4에서 수준만 바꿔 다시 조회하면 좌석이 이렇게 보인다.
+내 트랜잭션이 읽는 도중에 남의 트랜잭션이 값을 바꾸면 생기는 문제다. 세 가지가 있다.
 
-| 격리 수준 | 확정 전 | 확정 뒤 |
+### 더티 리드(dirty read)
+
+**남이 아직 확정하지 않은 값을 읽는 것**이다. 더티는 "아직 정리되지 않은"이라는 뜻으로 보면 된다.
+
+| 순서 | 다른 사람 | 내가 본 좌석 |
+|---|---|---|
+| 1 | 7석을 사는 중 (확정 전) | **3석** |
+| 2 | 취소했다 | |
+| 3 | | 진짜는 **10석** |
+
+확정 전 값은 취소되면 사라진다. 그래서 나는 **한 번도 진짜였던 적이 없는 값**으로 판단하게 된다.
+
+### 반복 불가능한 읽기(non-repeatable read)
+
+**한 트랜잭션에서 같은 줄을 두 번 읽었는데 값이 다른 것**이다. 두 번 읽는 사이에 남이 그 줄을 바꾸고 확정하면 생긴다.
+
+| 순서 | 다른 사람 | 내가 본 좌석 |
+|---|---|---|
+| 1 | | **10석** |
+| 2 | 7석을 사고 확정했다 | |
+| 3 | | **3석** |
+
+더티 리드와 달리 3석은 진짜 값이다. 문제는 **내 작업 도중에 기준이 바뀐 것**이다. 앞에서 10석으로 한 계산과 뒤에서 3석으로 한 계산이 안 맞는다.
+
+### 팬텀 리드(phantom read)
+
+**같은 조건으로 두 번 조회했는데 줄의 개수가 다른 것**이다. 두 번 조회하는 사이에 남이 줄을 추가하거나 지우고 확정하면 생긴다. 팬텀은 유령이라는 뜻이다. 없던 줄이 유령처럼 나타나서 붙은 이름이다.
+
+| 순서 | 다른 사람 | 내가 센 공연 |
+|---|---|---|
+| 1 | | **1개** |
+| 2 | 새 공연을 등록하고 확정했다 | |
+| 3 | | **2개** |
+
+셋은 이렇게 구분한다.
+
+| 문제 | 남이 확정했나 | 무엇이 달라지나 |
+|---|---|---|
+| 더티 리드 | 아니다 | 취소될 수도 있는 값을 본다 |
+| 반복 불가능한 읽기 | 했다 | 있던 줄의 **값** |
+| 팬텀 리드 | 했다 | 줄의 **개수** |
+
+## 격리 수준이 뭘까?
+
+**격리 수준**(isolation level)은 **동시에 실행되는 트랜잭션이 서로의 변경을 어디까지 볼 수 있는지 정하는 설정**이다. 격리는 떼어 놓는다는 뜻이다. 많이 떼어 놓을수록 앞의 문제가 줄어든다.
+
+그럼 항상 가장 높게 두면 되지 않을까? 높일수록 서로 기다리는 일이 늘어날 수 있다. **정확함과 속도 사이에서 고르는 것**이라 단계가 네 개다.
+
+- **`READ UNCOMMITTED`**: 확정하지 않은 값도 읽는다. 막아 주는 것이 없다.
+- **`READ COMMITTED`**: 확정한 값만 읽는다. 다만 조회할 때마다 그때의 최신 값을 읽어서, 다시 보면 달라질 수 있다.
+- **`REPEATABLE READ`**: 처음 조회한 때를 기준으로 계속 읽는다. 몇 번을 읽어도 같다. MySQL의 기본값이다.
+- **`SERIALIZABLE`**: 내가 읽은 줄을 내가 끝날 때까지 남이 못 바꾼다. 트랜잭션을 한 줄로 세워 하나씩 실행한 것과 같은 결과를 낸다.
+
+MySQL에서 그냥 `SELECT`로 조회할 때 생기는 문제는 이렇다.
+
+| 격리 수준 | 생기는 문제 |
+|---|---|
+| `READ UNCOMMITTED` | 더티 리드, 반복 불가능한 읽기, 팬텀 리드 |
+| `READ COMMITTED` | 반복 불가능한 읽기, 팬텀 리드 |
+| `REPEATABLE READ` | 없음 |
+| `SERIALIZABLE` | 없음 |
+
+MySQL 8.4에서 좌석으로 확인해 보니 정말 달랐다. 다른 사람이 7석을 산 뒤 내가 다시 조회한 결과다.
+
+| 격리 수준 | 상대가 확정하기 전 | 상대가 확정한 뒤 |
 |---|---|---|
 | `READ UNCOMMITTED` | **3** | 3 |
 | `READ COMMITTED` | 10 | **3** |
-| `REPEATABLE READ` (기본) | 10 | **10** |
+| `REPEATABLE READ` | 10 | **10** |
 
-공연 개수도 비슷했다. 위의 두 수준에서는 1개가 2개로 늘었고, `REPEATABLE READ`에서는 **계속 1개**였다.
+`SERIALIZABLE`은 표에 없다. 내가 끝날 때까지 **상대가 좌석을 바꾸지 못하고 기다려서** 바뀐 값이 없기 때문이다.
 
-남은 하나인 `SERIALIZABLE`에서는 내가 끝날 때까지 **상대가 바꾸지 못하고 기다린다.** 그래서 표에 적을 바뀐 값이 없다.
+<div class="note"><b>팬텀 리드는 SERIALIZABLE에서만 막힌다고 배웠다면?</b><p>여러 DB가 함께 따르는 SQL 표준은 <code>REPEATABLE READ</code>에서 팬텀 리드가 생겨도 된다고 정했다. MySQL은 표준보다 더 막아 준다. 그냥 <code>SELECT</code>로 세면 공연이 계속 1개였다.</p></div>
 
-이름을 그대로 읽으면 외우기 쉽다.
+## 스냅숏이 뭘까?
 
-- `READ UNCOMMITTED`: 확정 안 된 것도 읽는다
-- `READ COMMITTED`: 확정된 것만 읽는다
-- `REPEATABLE READ`: 반복해서 읽어도 같다
-- `SERIALIZABLE`: 한 줄로 선 것처럼 한다
+**스냅숏**(snapshot)은 **어느 한 순간까지 확정된 데이터의 모습**이다. `REPEATABLE READ`에서 3석인데 10석이 보이는 이유가 이것이다. 예매 화면을 **캡처**해 두고 그것만 보는 것과 비슷하다.
 
-<div class="note"><b>팬텀 리드는 SERIALIZABLE에서만 막히는 것 아닌가?</b><p>SQL 표준만 보면 그렇다. 그런데 MySQL은 <code>REPEATABLE READ</code>에서도 그냥 <code>SELECT</code>로는 새 행이 보이지 않는다. 앞의 결과에서도 공연이 계속 1개였다. 이유는 바로 다음에 나오는 스냅숏이다.</p></div>
+다만 DB가 데이터를 통째로 복사하는 것은 아니다. 이렇게 동작한다.
 
-## 3으로 바뀌었는데 왜 10이 보일까?
+1. 누가 값을 바꾸면 MySQL은 **바꾸기 전 값도 따로 남겨 둔다.** 3석으로 바꿔도 10석이라는 기록이 남는다.
+2. 내가 조회하면 **"어느 순간까지 확정된 것을 보여 줄지"** 기준을 정한다. 이 기준이 스냅숏이다.
+3. 기준보다 나중에 바뀐 값이면, 남겨 둔 **옛날 값**을 찾아 보여 준다.
 
-`REPEATABLE READ`는 **처음 조회한 순간의 모습**을 기억해 두고 끝날 때까지 그것을 보여 준다. 이 모습을 **스냅숏**(snapshot)이라고 한다. 예매 화면을 **캡처**해 두고, 그 사진만 보는 것과 같다. 실제 좌석이 팔려도 사진 속 숫자는 그대로다.
+이렇게 한 데이터의 여러 버전을 두고 골라 보여 주는 방식을 **MVCC**(Multi-Version Concurrency Control)라고 한다. 덕분에 남이 바꾸는 중에도 기다리지 않고 읽을 수 있다.
+
+두 격리 수준은 **기준을 언제 정하느냐**가 다르다. `REPEATABLE READ`는 처음 조회할 때 한 번만 정한다. `READ COMMITTED`는 조회할 때마다 새로 정한다. 캡처와 **새로고침**의 차이다.
 
 <figure class="fig">
 <div class="duo">
-<div class="pane"><small>REPEATABLE READ</small><div class="flow down"><span class="node">처음 조회 <small>10. 사진을 찍는다</small></span><i class="ar">↓</i><span class="node off">다른 사람 <small>7석을 사고 확정</small></span><i class="ar">↓</i><span class="node">다시 조회 <small>사진을 본다</small></span></div><span class="big">10</span></div>
-<div class="pane good"><small>READ COMMITTED</small><div class="flow down"><span class="node">처음 조회 <small>10</small></span><i class="ar">↓</i><span class="node off">다른 사람 <small>7석을 사고 확정</small></span><i class="ar">↓</i><span class="node key">다시 조회 <small>화면을 새로 고친다</small></span></div><span class="big ok">3</span></div>
+<div class="pane"><small>REPEATABLE READ = 캡처</small><div class="flow down"><span class="node">처음 조회 <small>10. 캡처한다</small></span><i class="ar">↓</i><span class="node off">다른 사람 <small>7석을 사고 확정</small></span><i class="ar">↓</i><span class="node">다시 조회 <small>캡처를 본다</small></span></div><span class="big">10</span></div>
+<div class="pane good"><small>READ COMMITTED = 새로고침</small><div class="flow down"><span class="node">처음 조회 <small>10</small></span><i class="ar">↓</i><span class="node off">다른 사람 <small>7석을 사고 확정</small></span><i class="ar">↓</i><span class="node key">다시 조회 <small>새로고침한다</small></span></div><span class="big ok">3</span></div>
 </div>
 <figcaption>둘 중 하나가 틀린 것이 아니다. 무엇을 보여 주기로 했는지가 다르다.</figcaption>
 </figure>
 
-사진이 더 좋을 때도 있다. 오늘 팔린 표를 정산하는 동안 예매가 계속 들어오면, 합계와 목록이 서로 안 맞을 수 있다. 같은 사진을 보면 끝까지 맞는다.
+옛날 값을 보는 것이 왜 좋을까? 오늘 판 표를 정산한다고 하자. 합계를 구한 뒤 목록을 뽑는 사이에 표가 또 팔리면 둘이 안 맞는다. 같은 캡처를 보면 끝까지 맞는다.
 
-**사진은 언제 찍힐까?** 여기서 많이들 헷갈린다. `START TRANSACTION`을 쓴 순간이 아니라 **처음 `SELECT` 한 순간**이다. 트랜잭션만 열어 두고 기다리다가, 상대가 확정한 뒤 처음 조회하면 3석이 보인다.
+**캡처는 언제 찍힐까?** `START TRANSACTION`을 쓴 순간이 아니라 **처음 `SELECT` 한 순간**이다. 트랜잭션만 열어 두고 기다리다가, 상대가 확정한 뒤 처음 조회하면 3석이 보인다.
 
-## 잠그고 기다렸는데 왜 옛날 값일까?
+## 잠갔는데 왜 옛날 값이 보일까?
 
-내가 바꾸는 동안 다른 사람이 못 바꾸게 하려면 행을 **잠근다.** 화장실 문을 잠그는 것처럼, 먼저 잠근 사람이 끝나야 다음 사람이 들어온다. `SELECT` 뒤에 `FOR UPDATE`를 붙이면 된다.
+**잠금**(lock)은 **내 트랜잭션이 끝날 때까지 남이 그 줄을 바꾸지 못하게 막는 것**이다. 남이 같은 줄을 바꾸거나 잠그려고 하면 내가 끝날 때까지 기다린다. `SELECT` 뒤에 `FOR UPDATE`를 붙이면 잠근다.
 
-그런데 잠근 다음에 그냥 조회하면 이상한 일이 생긴다.
+조회는 두 종류다. 여기서 많이들 헷갈린다.
 
-<p class="code-file"><b>예시 코드</b> <span>10석을 본 다음 다른 사람이 7석을 사고 확정한 뒤, 같은 트랜잭션에서 이어서 실행</span></p>
+- **그냥 `SELECT`**: 스냅숏을 읽는다. 잠그지 않고, 기다리지도 않는다. 단, `SERIALIZABLE`에서는 그냥 조회해도 잠근다.
+- **`SELECT ... FOR UPDATE`**: 스냅숏이 아니라 **지금 확정된 최신 값**을 읽고 잠근다. 옛날 값을 잠그는 것은 의미가 없기 때문이다. `UPDATE`도 최신 값을 바꾼다.
+
+그래서 한 트랜잭션 안에서 두 조회의 결과가 다를 수 있다.
+
+기본값 <code>REPEATABLE READ</code>에서 확인해 보자. 내가 10석을 본 다음, 다른 사람이 7석을 사고 확정했다. 그 뒤에 이어서 실행한 결과다.
+
+<p class="code-file"><b>예시 코드</b> <span>같은 트랜잭션 안에서 위에서부터 차례로 실행</span></p>
 
 ```sql
 -- ① 그냥 조회: 10
@@ -105,64 +171,64 @@ SELECT seats FROM concert WHERE id = 1;
 
 | 번호 | 무엇을 보나 | 왜 |
 |---|---|---|
-| ① ③ | 사진 | 그냥 `SELECT`는 사진을 본다. 잠근 뒤에도 사진은 새로 찍히지 않는다 |
-| ② | 진짜 값 | 잠그려면 지금 그 행을 잡아야 한다 |
-| ④ | 진짜 값 | 바꾸는 것도 지금 값에서 한다. 10이 아니라 3에서 1을 뺀다 |
-| ⑤ | 내가 바꾼 값 | 내가 한 변경은 사진 위에 겹쳐 보인다 |
+| ① ③ | 캡처 | 그냥 `SELECT`는 캡처를 본다. 잠가도 캡처를 새로 찍지 않는다 |
+| ② | 진짜 값 | 잠그려면 지금 있는 진짜 줄을 잡아야 한다 |
+| ④ | 진짜 값 | 바꿀 때도 진짜 값을 쓴다. 10이 아니라 3에서 1을 뺀다 |
+| ⑤ | 내가 바꾼 값 | 내가 바꾼 것은 나에게 바로 보인다 |
 
-**줄은 제대로 섰는데, 손에 든 캡처가 옛날 것**이다. 캡처에는 10석인데 진짜는 3석이라, 한 석을 사면 9가 아니라 2가 된다.
+**그냥 보면 캡처, 잠그거나 바꾸면 진짜 값**이다. 줄은 제대로 섰는데 손에 든 캡처가 옛날 것이라 헷갈린다.
 
-<div class="note stuck"><b>잠갔는데도 같은 기록이 두 번 저장됐다</b><p>프로젝트에서 손님이 추천을 거절하면 한 번만 기록해야 했다. "기록이 있나 보고, 없으면 저장"하게 만들고, 동시에 와도 한 줄로 서게 행을 잠갔다. 그런데 <b>결과가 그대로</b>였다.</p><p>잠그기 전에 "이 손님의 추천이 맞나"를 먼저 조회하고 있었다. 그때 사진이 찍혔다. 뒤에 온 요청은 차례를 기다렸지만, 옛날 사진에서 "기록 없음"을 보고 또 저장했다.</p><p>이 작업만 <code>READ COMMITTED</code>로 바꾸니 한 건만 남았다. 자세한 과정은 <a href="https://zoohiz.github.io/2027/01/02/locori-lock-and-snapshot.html">잠갔는데도 두 번 저장됐다</a>에 적었다.</p></div>
+<div class="note stuck"><b>잠갔는데도 같은 기록이 두 번 저장됐다</b><p>프로젝트에서 손님이 추천을 거절하면 한 번만 기록해야 했다. "기록이 있나 보고, 없으면 저장"하게 만들었다. 요청 두 개가 동시에 와도 한 줄로 서게 잠금도 걸었다. 그런데 <b>여전히 두 번</b> 저장됐다.</p><p>잠그기 전에 "이 손님의 추천이 맞나"를 먼저 조회한 것이 문제였다. 그때 캡처가 찍혔다. 뒤에 온 요청은 차례를 잘 기다렸지만, 옛날 캡처에서 "기록 없음"을 보고 또 저장했다.</p><p>이 작업만 <code>READ COMMITTED</code>로 바꾸니 한 건만 남았다. 기다린 뒤에 새로고침해서 보기 때문이다. 자세한 과정은 <a href="https://zoohiz.github.io/2027/01/02/locori-lock-and-snapshot.html">잠갔는데도 두 번 저장됐다</a>에 적었다.</p></div>
 
 ## 그럼 무엇을 골라야 할까?
 
-전체 설정을 바꾸면 다른 기능까지 달라진다. Spring에서는 **필요한 메서드 하나만** 바꿀 수 있다.
+대부분은 기본값을 그대로 둔다. 전체 설정을 바꾸면 다른 기능까지 달라지니, 꼭 필요하면 **그 메서드 하나만** 바꾼다. Spring에서는 `@Transactional`에 적는다.
 
 <p class="code-file"><b>FeedbackService.java</b> <span>예시 코드. 이 메서드만 READ COMMITTED로 실행한다</span></p>
 
 ```java
 @Transactional(isolation = Isolation.READ_COMMITTED)
 public void saveOnce(Long id) {
-    // ① 먼저 조회한다
+    // ① 내 추천이 맞는지 본다
     checkOwner(id);
     // ② FOR UPDATE로 줄을 선다
     repository.lock(id);
-    // ③ 방금 확정된 기록도 보인다
+    // ③ 새로고침해서 본다
     if (!repository.exists(id)) {
         repository.save(id);
     }
 }
 ```
 
-`READ COMMITTED`만 쓰고 ②를 빼면 안 된다. 둘이 동시에 ③을 보면 아직 둘 다 저장하기 전이라 **둘 다 "없음"**이다. 격리 수준은 **무엇을 볼지**를 정하고, 잠금은 **누가 먼저 할지**를 정한다.
+②를 빼면 안 된다. 둘이 동시에 ③을 보면 아직 아무도 저장하기 전이라 **둘 다 "없음"**을 본다. 격리 수준은 **무엇을 볼지**를 정하고, 잠금은 **누가 먼저 할지**를 정한다.
 
 <div class="choose"><b>언제 무엇을 쓸까</b><ul>
 <li><span>특별한 이유가 없다</span><b>기본값 <code>REPEATABLE READ</code>를 그대로 둔다</b></li>
-<li><span>여러 번 조회한 값이 서로 맞아야 한다</span><b><code>REPEATABLE READ</code></b></li>
-<li><span>차례를 기다린 뒤 최신 값을 보고 판단한다</span><b>잠금 + <code>READ COMMITTED</code></b></li>
+<li><span>정산처럼 여러 번 본 값이 서로 맞아야 한다</span><b><code>REPEATABLE READ</code></b></li>
+<li><span>차례를 기다린 뒤 최신 값을 보고 정한다</span><b>잠금 + <code>READ COMMITTED</code></b></li>
 <li><span>최신 값이 필요한 조회가 딱 하나다</span><b>그 조회에만 <code>FOR UPDATE</code></b></li>
 </ul></div>
 
-`READ UNCOMMITTED`는 취소될 값까지 보여 줘서 좌석이나 돈처럼 정확해야 하는 일에는 맞지 않는다. `SERIALIZABLE`은 그냥 조회만 해도 상대를 기다리게 해서, 동시에 쓰는 사람이 많으면 느려질 수 있다.
+양쪽 끝의 둘은 조심해서 고른다. `READ UNCOMMITTED`는 취소될 숫자까지 보여 줘서 좌석이나 돈에는 맞지 않는다. `SERIALIZABLE`은 내가 보기만 해도 상대가 바꾸지 못하고 기다려서, 쓰는 사람이 많으면 느려질 수 있다.
 
-<div class="note"><b>바꿨는데 그대로라면?</b><p>이미 열린 트랜잭션 안에서 이 메서드를 부르면 새로 열지 않고 그 안에 들어간다. 그러면 <b>먼저 열린 쪽의 격리 수준</b>을 따르고, 여기 적은 설정은 쓰이지 않는다.</p></div>
+<div class="note"><b>바꿨는데 그대로라면?</b><p>이미 열린 트랜잭션 안에서 이 메서드를 불렀을 수 있다. 그러면 새로 열지 않고 그 안에 들어가서, <b>먼저 열린 쪽의 격리 수준</b>을 따른다. 여기 적은 설정은 쓰이지 않는다.</p></div>
 
 <section class="recap">
 <h2>한 번에 정리하면</h2>
-<p>격리 수준은 <b>무엇을 볼지</b>, 잠금은 <b>누가 먼저 할지</b> 정한다.</p>
+<p>기본값은 <b>캡처</b>를 보고, <code>READ COMMITTED</code>는 <b>새로고침</b>해서 본다.</p>
 <ol>
-<li><span>다시 조회하니 값이 바뀌어 헷갈린다</span><b><code>REPEATABLE READ</code>는 처음 찍은 사진을 계속 보여 준다</b></li>
-<li><span>잠그고 기다렸는데 옛날 값이 보인다</span><b>잠그기 전에 조회해서 사진이 먼저 찍혔다</b></li>
+<li><span>3석인데 10석으로 보인다</span><b>처음 조회할 때 찍은 캡처를 보고 있다</b></li>
+<li><span>잠그고 기다렸는데 옛날 값이 보인다</span><b>잠그기 전에 조회해서 캡처가 먼저 찍혔다</b></li>
 <li><span>기다린 뒤 최신 값을 봐야 한다</span><b>그 작업만 <code>READ COMMITTED</code>로 바꾼다</b></li>
-<li><span>격리 수준을 바꿨는데도 중복된다</span><b>잠금도 함께 있는지 본다</b></li>
+<li><span>격리 수준을 바꿨는데도 중복된다</span><b>줄을 세우는 잠금도 함께 있는지 본다</b></li>
 </ol>
 </section>
 
 <div class="quiz">
 <b>스스로 확인해 보기</b>
-<details><summary><span>MySQL의 기본 격리 수준은?</span></summary><p><code>REPEATABLE READ</code>다. 같은 트랜잭션에서 그냥 <code>SELECT</code>하면 몇 번을 봐도 같은 값이 나온다.</p></details>
-<details><summary><span><code>START TRANSACTION</code>만 하고 기다리는 동안 남이 값을 바꾸고 확정했다. 처음 조회하면 무엇이 보일까?</span></summary><p>바뀐 값이다. 사진은 처음 조회할 때 찍힌다.</p></details>
-<details><summary><span>사진에는 10석인데 실제로는 3석이다. <code>seats - 1</code>로 바꾸면 얼마가 될까?</span></summary><p>2다. 바꿀 때는 사진이 아니라 지금 값을 쓴다.</p></details>
+<details><summary><span>공연이 1개였는데 다시 세니 2개다. 숫자가 바뀐 것과 무엇이 다를까?</span></summary><p>있던 줄의 값이 바뀐 것이 아니라 줄의 개수가 달라졌다. 이것이 팬텀 리드다. 있던 줄의 값이 바뀌면 반복 불가능한 읽기다.</p></details>
+<details><summary><span><code>START TRANSACTION</code>만 하고 기다리는 동안 남이 7석을 사고 확정했다. 처음 조회하면 몇 석일까?</span></summary><p>3석이다. 캡처는 처음 조회할 때 찍힌다.</p></details>
+<details><summary><span>캡처에는 10석인데 진짜는 3석이다. <code>seats - 1</code>로 바꾸면 몇 석이 될까?</span></summary><p>2석이다. 바꿀 때는 캡처가 아니라 진짜 값을 쓴다.</p></details>
 <details><summary><span><code>READ COMMITTED</code>로 바꾸면 중복 저장이 저절로 막힐까?</span></summary><p>아니다. 둘이 동시에 확인하면 둘 다 "없음"을 본다. 한 줄로 세우는 잠금이 따로 필요하다.</p></details>
 </div>
 
@@ -180,6 +246,7 @@ public void saveOnce(Long id) {
 <ul>
 <li><a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html">MySQL 8.4: 트랜잭션 격리 수준</a></li>
 <li><a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-consistent-read.html">MySQL 8.4: 스냅숏으로 읽기</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-multi-versioning.html">MySQL 8.4: 여러 버전 관리(MVCC)</a></li>
 <li><a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html">MySQL 8.4: 잠그면서 읽기</a></li>
 <li><a href="https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html">Spring: @Transactional 설정</a></li>
 </ul>

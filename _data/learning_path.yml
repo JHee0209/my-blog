@@ -91,6 +91,7 @@
   notes:
     - { slug: jpa-entity-persistence-context, q: "SQL과 옮겨 담는 코드를 줄일 수 없을까?", a: "JDBC로 할 때 불편한 네 가지를 먼저 보고, JPA가 어떻게 덜어 주는지 따라가요." }
     - { slug: jpa-entity-mapping-transactional, q: "테이블도 Java로 만들 수 있을까?", a: "클래스를 만들면 JPA가 그 모양대로 테이블을 만들어요. 회원 등록을 한 덩어리로 묶는 법도 배워요." }
+    - { slug: transaction-readonly-propagation, q: "읽기 전용이라고 적었는데 왜 그대로 통과하지?", a: "먼저 열린 트랜잭션이 있으면 그 안에 들어가요. 그래서 먼저 연 쪽의 설정을 따라요." }
 
 - id: project
   palette: mint

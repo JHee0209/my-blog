@@ -37,6 +37,7 @@ posts:
   spring-aop-advice-pointcut: { icon: controls }
   spring-ioc-container-di: { icon: tree }
   # JPA
+  pessimistic-optimistic-lock: { icon: lock }
   transaction-readonly-propagation: { icon: arrows }
   jpa-entity-mapping-transactional: { icon: table }
   jpa-entity-persistence-context: { icon: database }

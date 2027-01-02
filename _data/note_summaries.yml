@@ -1,5 +1,6 @@
 # 글 한 줄 요약. 키는 글 파일 이름에서 날짜를 뺀 부분(slug)이다.
 # Home 최근 기록과 검색 결과 설명(meta description)에 쓴다. 없으면 본문 첫 문단이 나온다.
+pessimistic-optimistic-lock: 표 예매처럼 몰릴 때 쓰는 비관적 락과, 글 수정처럼 가끔 겹칠 때 쓰는 낙관적 락을 비교했다.
 transaction-readonly-propagation: 트랜잭션 안에서 또 열면 먼저 연 쪽의 설정을 따르는 이유와, 테스트만 통과하는 상황을 정리했다.
 mysql-isolation-level-snapshot: 여럿이 동시에 쓸 때 무엇을 보여 줄지 정하는 격리 수준과, 잠가도 옛날 값이 보이는 이유를 정리했다.
 docker-image-compose: 게시판을 Docker 이미지로 만들고, DB까지 이어 Compose로 한 번에 켜는 과정을 정리했다.

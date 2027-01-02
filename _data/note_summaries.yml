@@ -1,5 +1,6 @@
 # 글 한 줄 요약. 키는 글 파일 이름에서 날짜를 뺀 부분(slug)이다.
 # Home 최근 기록과 검색 결과 설명(meta description)에 쓴다. 없으면 본문 첫 문단이 나온다.
+mysql-isolation-level-snapshot: 여럿이 동시에 쓸 때 무엇을 보여 줄지 정하는 격리 수준과, 잠가도 옛날 값이 보이는 이유를 정리했다.
 docker-image-compose: 게시판을 Docker 이미지로 만들고, DB까지 이어 Compose로 한 번에 켜는 과정을 정리했다.
 aws-docker-deploy: Docker로 만든 게시판을 AWS에 올리고, 보안 그룹과 자동 배포를 잇는 과정을 정리했다.
 aws-delete-resources: 중지와 삭제가 어떻게 다른지, AWS 리소스를 어떤 순서로 지우는지 정리했다.

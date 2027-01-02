@@ -52,6 +52,7 @@ posts:
   java-data-types: { icon: table }
   java-byte-overflow: { icon: search }
   # Database
+  mysql-isolation-level-snapshot: { icon: lock }
   java-jdbc-getfloat-null: { icon: search }
   java-jdbc-basics: { icon: arrows }
   mysql-select-view-index-transaction: { icon: table }
